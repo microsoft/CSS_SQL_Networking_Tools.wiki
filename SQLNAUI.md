@@ -8,9 +8,18 @@ The application consists of two forms, the main GUI and a Preferences form for s
 
 ![SQL Network Analyzer UI Main Form](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNAUI/SQLNAUI.jpg)
 
-![SQLNAUI.EXE Main Form|/Documents/Images/SQLNAUI/SQLNAUI.jpg]
+In this form:
+* Select File | Preferences to set your preferences. These are remembered across sessions.
+* Select File | Open to open a network file to parse. If you have chained traces, just select the first file. You can add a wildcard after the dialog closes. Make sure the wildcard does not terminate the string, otherwise, SQL Network Analyzer will try to read your log files, too. If there is no file extension, terminate with a period ( . ). Files do not have to end in .CAP, .PCAP, or .PCAPNG, SQL Network Analyzer will recognize their format automatically. NMCAP traces must end in .ETL, though as there is no "magic number" to identify the file type.
+* If you want the output file to be located other than in the trace folder, you can specify a path and file name.
+* SQL Network Analyzer recognizes SQL Server traffic by specific packet types. If there are too few packets in the trace, e.g. it is mainly open, idle connections, SQL Network Analyzer may not recognize the traffic. You can force this by adding one or more hints in the format 10.10.10.10,1433 separated by spaces.
+
+As you type, the command-line will be built in the lower area of the form. Press the **Parse** button to launch SQL Network Analyzer with the command-line.
 
 ### Preferences Form
 
 ![SQL Network Analyzer UI Preferences Form](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNAUI/Preferences.jpg)
 
+In this form:
+* Set whether you want the option "Successful Connections" report displayed. This can be rather length for long traces and is off by default.
+* Choose your IP Address and Port # display format. Default results in each being displayed in its own column. Select **Netmon** if you use that to view network traces. Select **WireShark** if you use that to display network traces. This will cause a filter string to be generated for easy filtering.
