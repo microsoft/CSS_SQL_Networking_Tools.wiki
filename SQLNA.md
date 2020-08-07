@@ -90,7 +90,7 @@ Download the SQLNA.EXE executable to a folder of your choice. It is ready to use
 
 ### Ephemeral Ports Report
 
-
+![Ephemeral Ports Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_EPHEMERAL_PORTS.jpg)
 
 ### SSRP Report
 
