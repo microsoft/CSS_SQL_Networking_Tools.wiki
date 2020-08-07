@@ -16,6 +16,8 @@ In this form:
 
 As you type, the command-line will be built in the lower area of the form. Press the **Parse** button to launch SQL Network Analyzer with the command-line.
 
+Note: If the path is too long for the textbox, just drag the window wider and the controls will resize.
+
 ### Preferences Form
 
 ![SQL Network Analyzer UI Preferences Form](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNAUI/Preferences.jpg)
