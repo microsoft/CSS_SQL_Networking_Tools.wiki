@@ -21,7 +21,7 @@ As you type, the command-line will be built in the lower area of the form. Press
 ![SQL Network Analyzer UI Preferences Form](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNAUI/Preferences.jpg)
 
 In this form:
-* Set whether you want the optional "Successful Connections" report displayed. This can be rather lengthy for long traces and is off by default.
+* Set whether you want the optional "Successful Conversations" report displayed. This can be rather lengthy for long traces and is off by default.
 * Choose your IP Address and Port # display format. **Default** results in each being displayed in its own column. Select **NETMON Filter String** if you use that tool to view network traces. Select **WireShark Filter String** if you use that tool to display network traces. This will cause a filter string to be generated for easy filtering.
 
 ### Installation
