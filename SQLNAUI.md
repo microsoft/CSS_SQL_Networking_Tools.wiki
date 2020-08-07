@@ -23,3 +23,7 @@ As you type, the command-line will be built in the lower area of the form. Press
 In this form:
 * Set whether you want the optional "Successful Connections" report displayed. This can be rather lengthy for long traces and is off by default.
 * Choose your IP Address and Port # display format. **Default** results in each being displayed in its own column. Select **NETMON Filter String** if you use that tool to view network traces. Select **WireShark Filter String** if you use that tool to display network traces. This will cause a filter string to be generated for easy filtering.
+
+### Build Alignment
+
+SQL Network Analyzer UI changes a lot more slowly than SQL Network Analyzer. You only need to download a new version of SQL Network Analyzer UI if the command-line switches change.
