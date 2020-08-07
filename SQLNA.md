@@ -45,3 +45,14 @@ Download the SQLNA.EXE executable to a folder of your choice. It is ready to use
 * Listing failed DNS requests.
 * A CSV file with statistics on each TCP and UDP conversation that you can filter and pivot in Excel.
 * A diagnostic file containing the console window output plus additional information.
+
+### Reports In-Depth
+
+![Report Header](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_HEADER.jpg)
+
+![Traffic Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_TRAFFIC.jpg)
+
+
+
+
+
