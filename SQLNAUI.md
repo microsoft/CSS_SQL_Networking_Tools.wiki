@@ -10,7 +10,7 @@ The application consists of two forms, the main GUI and a Preferences form for s
 
 In this form:
 * Select File | Preferences to set your preferences. These are remembered across sessions.
-* Select File | Open to open a network file to parse. If you have chained traces, just select the first file. You can add a wildcard after the dialog closes. Make sure the wildcard does not terminate the string, otherwise, SQL Network Analyzer will try to read your log files, too. If there is no file extension, terminate with a period ( . ). Files do not have to end in .CAP, .PCAP, or .PCAPNG, SQL Network Analyzer will recognize their format automatically. NMCAP traces must end in .ETL, though as there is no "magic number" to identify the file type.
+* Select File | Open to open a network file to parse. If you have chained traces, just select the first file. You can add a wildcard after the dialog closes. Make sure the wildcard does not terminate the string, otherwise, SQL Network Analyzer will try to read your log files, too. If there is no file extension, terminate with a period ( . ). Files do not have to end in .CAP, .PCAP, or .PCAPNG, SQL Network Analyzer will recognize their format automatically. NETSH trace files must end in .ETL, as there is no "magic number" to identify the file type.
 * If you want the output file to be located other than in the trace folder, you can specify a path and file name.
 * SQL Network Analyzer recognizes SQL Server traffic by specific packet types. If there are too few packets in the trace, e.g. it is mainly open, idle connections, SQL Network Analyzer may not recognize the traffic. You can force this by adding one or more hints in the format 10.10.10.10,1433 separated by spaces.
 
