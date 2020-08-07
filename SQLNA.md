@@ -46,11 +46,63 @@ Download the SQLNA.EXE executable to a folder of your choice. It is ready to use
 * A CSV file with statistics on each TCP and UDP conversation that you can filter and pivot in Excel.
 * A diagnostic file containing the console window output plus additional information.
 
-### Reports In-Depth
+## Reports In-Depth
+
+### Report Header
 
 ![Report Header](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_HEADER.jpg)
 
+### Traffic Report
+
 ![Traffic Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_TRAFFIC.jpg)
+
+### Files Report
+
+![Files Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_FILES.jpg)
+
+### SQL Servers Report
+
+![SQL Servers Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_SQL_SERVERS.jpg)
+
+### Successful Conversations Report (Off by default)
+
+![Successful Conversations Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_SUCCESFUL.jpg)
+
+### Reset Conversations Report
+
+![Reset Conversations Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_RESETS.jpg)
+
+![Clustered Resets Example Histogram](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_RESETS_HISTOGRAM.jpg)
+
+### Login Failures and Connection Timeouts Report
+
+![Login Failures Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_LOGIN_FAILURE.jpg)
+
+![Login Progress Flags](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_LOGIN_PROGRESS_FLAGS.jpg)
+
+### Attention Report
+
+![Attention Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_ATTENTION.jpg)
+
+### TLS Report
+
+![TLS Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_TLS.jpg)
+
+### Ephemeral Ports Report
+
+
+
+### SSRP Report
+
+![SSRP Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_SSRP.jpg)
+
+### Kerberos Report
+
+![Kerberos Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_KERBEROS.jpg)
+
+### DNS Report
+
+![DNS Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_DNS.jpg)
 
 
 
