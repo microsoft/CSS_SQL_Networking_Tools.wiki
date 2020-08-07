@@ -22,7 +22,7 @@ Supported link types:    Ethernet
 ### Installation
 
 This is a C# application and requires the full .NET 4.x framework on Windows.
-Download to SQLNA.EXE executable to a folder of your choice. It is ready to use.
+Download the SQLNA.EXE executable to a folder of your choice. It is ready to use.
 
 ### Graphical Command Builder
 
