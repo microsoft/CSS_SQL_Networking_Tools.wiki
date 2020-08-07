@@ -24,6 +24,12 @@ In this form:
 * Set whether you want the optional "Successful Connections" report displayed. This can be rather lengthy for long traces and is off by default.
 * Choose your IP Address and Port # display format. **Default** results in each being displayed in its own column. Select **NETMON Filter String** if you use that tool to view network traces. Select **WireShark Filter String** if you use that tool to display network traces. This will cause a filter string to be generated for easy filtering.
 
+### Installation
+
+Copy SQL Network Analyzer (SQLNA.EXE) and the UI (SQLNAUI.EXE) into the same folder. In general, copy the files to the desktop for easy access, or locate in a "Tools" folder. You do not have to copy the files into the network capture folder. Launch by double-clicking on SQLNAUI.EXE in Windows Explorer or on the desktop.
+
+The applications are written in C# and target the full .NET 4.x Framework on Windows.
+
 ### Build Alignment
 
 SQL Network Analyzer UI changes a lot more slowly than SQL Network Analyzer. You only need to download a new version of SQL Network Analyzer UI if the command-line switches change.
