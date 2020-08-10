@@ -106,35 +106,61 @@ This histogram shows clustered resets. This could be due to an overloaded switch
 
 ### Login Failures and Connection Timeouts Report
 
+This report lists all conversations for which a login sequence was found, but SQL Network analyzer was not able to find the LoginAck packet, i.e. the server response packet containing the LoginAck token. This could represent a login failure, i.e. the connection was closed before the login could be completed, or perhaps a probe connection.
+
+The histogram lets you visually get a feel for the distribution of the login timeouts.
+
 ![Login Failures Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_LOGIN_FAILURE.jpg)
+
+The login progress flags indicate which types of login packets were found in the connections. For example, if you just see S PL PR, then SQL Server has likely run out of available worker threads at the moment, especially if there are a cluster of similar failures.
 
 ![Login Progress Flags](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_LOGIN_PROGRESS_FLAGS.jpg)
 
+Note: Some false positives may also be displayed:
+* Encrypted logins will have the LoginAck packet encrypted so the application cannot detect it.
+* The login continues after the trace stopped.
+
 ### Attention Report
+
+The client generally raises an Attention to the server if it times out a query and needs to cancel it.
 
 ![Attention Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_ATTENTION.jpg)
 
 ### TLS Report
 
+TLS 1.2 is supported by SQL Server 2008 and later, as well as related driver versions. This report can show if any SQL Servers or clients have not been updated to the latest security standards.
+
 ![TLS Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_TLS.jpg)
 
 ### Ephemeral Ports Report
+
+Normally, Windows 2008 and later allows for 16K outgoing connections from any particular client. If a client makes 70 connections/sec in a sustained manner to SQL Server or any other service, it could potentially exhaust the port pool and fail new connections because a new port could not be granted to the application.
+
+It can also be a sign the application is not using connection pooling. This is time consuming and resource intensive on the server and could result in connection delays or timeouts.
 
 ![Ephemeral Ports Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_EPHEMERAL_PORTS.jpg)
 
 ### SSRP Report
 
+This report shows whether any SQL Browser traffic is reported. SSRP is a UDP-based protocol. It is connectionless in nature.
+
+It will show one of three states:
+* There was no SSRP traffic at all for the SQL Server. This is normal if listening on port 1433 or if the port is hard-coded or specified in a SQL Alias.
+* There is SSRP traffic and all requests were responded to.
+* There is SSRP traffic and only some requests were responded to. This can indicate an issue with the SQL Browser service itself, and probably should be restarted at a minimum.
+
 ![SSRP Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_SSRP.jpg)
 
 ### Kerberos Report
+
+This report shows Kerberos SPNs that could not be found or produced some other error. SQL SPNs normally have the MSSQLSvc service type, but since you can specify a custom SPN that could have any service type in the connection string, or even the SQL Server service account in place of an SPN, the report shows all failures.
+
+The report also shows whether delegation was requested, which is the norm for SQL SPNs.
 
 ![Kerberos Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_KERBEROS.jpg)
 
 ### DNS Report
 
+This report shows all DNS requests that resulted in an error response. This could affect connectivity if your SQL Server name appears in the list.
+
 ![DNS Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_DNS.jpg)
-
-
-
-
-
