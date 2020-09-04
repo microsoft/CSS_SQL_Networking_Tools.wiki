@@ -14,6 +14,11 @@ When troubleshooting SQL connectivity issues, the thing most often being debugge
 * Antivirus and other filter drivers
 * Communication bottlenecks between a VM and the host server
 
+### Public Articles, Troubleshooters, and Issues Handled by Other Teams
+
+* [[0015 Self-Help Articles]]
+* [[0020 Issues Handled by Other Teams]]
+
 ### Initial Data Collection and Narrowing
 
 This section contains data about the client machine, server machine, and user to gather and have on-hand that will help kick-start any troubleshooting. It also goes over some important questions to narrow the scope of the issue, such as whether it only affects a single machine to being a data-center-wide issue, and some features about your data center, such as whether the issue is local to a single domain or only occurs cross-domain, etc. Knowing these things can rapidly rule out a number of scenarios and narrow the focus of troubleshooting.
