@@ -13,19 +13,19 @@ Note: Not all questions may be applicable to all issues but serve as a list of t
 
 ### Client Machine
 
-Operating System name, edition, and version (Winver):
-SQL Server Driver or Provider name and version:
-Machine Name:
-IP address:
-Domain joined to:
-Application run-time environment (IIS, Windows Forms, Web Sphere, SSIS Job, etc.):
-Application language:
-Connection String:
-What type of authentication is used to connect to the server? NTLM, Kerberos, SQL, AAD, other?
-If the application is a server/service, does it delegate user credentials to the back-end database?
-Is constrained delegation being used?
-Application service account and domain:
-Physical, virtual, cloud (e.g. IaaS vs Web App vs Web Role vs Power BI, etc.):
+* Operating System name, edition, and version (Winver):
+* SQL Server Driver or Provider name and version:
+* Machine Name:
+* IP address:
+* Domain joined to:
+* Application run-time environment (IIS, Windows Forms, Web Sphere, SSIS Job, etc.):
+* Application language:
+* Connection String:
+* What type of authentication is used to connect to the server? NTLM, Kerberos, SQL, AAD, other?
+* If the application is a server/service, does it delegate user credentials to the back-end database?
+* Is constrained delegation being used?
+* Application service account and domain:
+* Physical, virtual, cloud (e.g. IaaS vs Web App vs Web Role vs Power BI, etc.):
 
 * Is the client driver JDBC or running on Linux or Mac? The workflows are more Windows-oriented at the moment.
 * Does the issue only affect legacy providers, such as Provider=SQLOLEBD or Driver={SQL Server} and not SQL Native client and newer drivers or vice versa?
@@ -37,21 +37,21 @@ Physical, virtual, cloud (e.g. IaaS vs Web App vs Web Role vs Power BI, etc.):
 
 ### Server Machine
 
-Operating System name, edition, and version (Winver):
-Database Server Name and Version:
-Machine Name:
-IP address:
-Domain joined to:
-SQL Server service account and domain:
-SQL Server instance name:
-Protocols enabled:
-Port the server listens on:
-Server pipe name (from ERRORLOG):
-Physical, virtual, cloud (e.g. IaaS (SQL in an Azure VM) or PaaS (Azure SQL Database)):
-Is the database stand-alone, clustered, mirrored, Always On?
--Failover Partner name and IP:
--Virtual cluster name or Listener name and port:
--Virtual IP/Listener IP:
+* Operating System name, edition, and version (Winver):
+* Database Server Name and Version:
+* Machine Name:
+* IP address:
+* Domain joined to:
+* SQL Server service account and domain:
+* SQL Server instance name:
+* Protocols enabled:
+* Port the server listens on:
+* Server pipe name (from ERRORLOG):
+* Physical, virtual, cloud (e.g. IaaS (SQL in an Azure VM) or PaaS (Azure SQL Database)):
+* Is the database stand-alone, clustered, mirrored, Always On?
+* Failover Partner name and IP:
+* Virtual cluster name or Listener name and port:
+* Virtual IP/Listener IP:
 
 * Is the database on Windows or on Linux or Mac? This may affect data collection.
 * Is the database located in Azure?
@@ -62,23 +62,26 @@ Is the database stand-alone, clustered, mirrored, Always On?
 * Is the issue service-account specific? If you run the server using a different service account, does the problem go away?
 
 For a Linked Server, collect Server information for both the mid-tier server and the back-end server.
+
 For an IIS-to-SQL delegation issue, collect information on the web server, including the web.config and authentication settings.
 
 ### User Information
 
-Does the user log into the client machine directly or do they access it remotely, e.g. via browser?
-Is the user a service, such as SQL Agent? Is the process identity being used, or a stored credential?
-What type of authentication is used to connect to the client application? Windows, Form's auth, Azure Active Directory?
-Does the user connect to the server using integrated security?
--If so, user name and domain name:
+* Does the user log into the client machine directly or do they access it remotely, e.g. via browser?
+* Is the user a service, such as SQL Agent? Is the process identity being used, or a stored credential?
+* What type of authentication is used to connect to the client application? Windows, Form's auth, Azure Active Directory?
+* Does the user connect to the server using integrated security?
+* User name and domain name:
+
 If the user is remote to the client application, get:
--Machine name:
--IP address:
--Domain joined to:
-Is the user connecting over a VPN or via a proxy server? Does the issue happen if connecting directly?
-If connecting to a web server, is it load balanced?
--Are sticky sessions/session affinity being used?
-Is the user logging into a terminal server and running the application from there?
+* Machine name:
+* IP address:
+* Domain joined to:
+
+* Is the user connecting over a VPN or via a proxy server? Does the issue happen if connecting directly?
+* If connecting to a web server, is it load balanced?
+* Are sticky sessions/session affinity being used?
+* Is the user logging into a terminal server and running the application from there?
 
 * Does the issue only affect users in particular organizational units (OUs)?
 * Has the user, client, or server moved to a different Organization Unit in Active Directory?
@@ -88,17 +91,18 @@ Is the user logging into a terminal server and running the application from ther
 
 ### Logs
 
-Exact error message and call stack:
-Collect SQL Server ERRORLOG, ERRORLOG.1, etc.
-Collect Application and System event logs from client and server.
-Collect the client application's log files and configuration file, e.g. web.config, rsreportserver.config, <appname>.config or .ini, etc.
-Get a network diagram showing computers, routers, etc.
+* Exact error message and call stack:
+* Collect SQL Server ERRORLOG, ERRORLOG.1, etc.
+* Collect Application and System event logs from client and server.
+* Collect the client application's log files and configuration file, e.g. web.config, rsreportserver.config, <appname>.config or .ini, etc.
+* Get a network diagram showing computers, routers, etc.
 
 ### Big Picture Questions / Actions
 
-* Does the issue only affect database connections (SQL, Oracle, etc.) or does it affect web and file share connections as well? Many cases come to the SQL team because it is seen on the database server, but the problem may not be database related at all. The number one job of scoping is to determine whether we are the right team for the job.
+* Does the issue only affect database connections or does it affect web and file share connections as well? Many cases come to the SQL team because it is seen on the database server, but the problem may not be database related at all and require more general Windows or Active Directory support.
 	
 * If the User domain, client domain, or server domain are different, what is the trust relationship between them? External, Forest, one-way, two-way, none?
+* Does the connection work correctly if all the resources are in the same domain?
 	
 * Is the issue intermittent (or periodic) or consistent?
 * Does the issue only occur if more than one user is using the application? Does it occur more often if more users?
