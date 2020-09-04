@@ -16,8 +16,8 @@ When troubleshooting SQL connectivity issues, the thing most often being debugge
 
 ### Public Articles, Troubleshooters, and Issues Handled by Other Teams
 
+* [[0010 Specific Error Messages and What They Mean]]
 * [[0015 Self-Help Articles]]
-* [[0020 Issues Handled by Other Teams]]
 
 ### Initial Data Collection and Narrowing
 
