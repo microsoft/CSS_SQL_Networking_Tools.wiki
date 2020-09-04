@@ -1,6 +1,6 @@
 # 0100 Initial Data Collection and Scoping Questions
 
-Narrowing the issue as much as possible and having user and machine available at your fingertips will help the troubleshooting process.
+Narrowing the issue as much as possible and having user and machine details available at your fingertips will help the troubleshooting process.
 
 Note: Not all questions may be applicable to all issues but serve as a list of things to consider.
 
