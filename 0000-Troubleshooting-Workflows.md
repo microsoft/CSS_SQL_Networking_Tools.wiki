@@ -14,6 +14,8 @@ When troubleshooting SQL connectivity issues, the thing most often being debugge
 * Antivirus and other filter drivers
 * Communication bottlenecks between a VM and the host server
 
+![Moving Parts](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/MovingParts.png)
+
 ### Error Messages, Public Articles and Troubleshooters
 
 Before you start a troubleshooting workflow, understand what your error message means and what to do about it. You can also check out public articles and troubleshooters that have already been published.
