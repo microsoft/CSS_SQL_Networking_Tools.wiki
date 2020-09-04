@@ -1,4 +1,4 @@
-* 0015 Self-Help Articles and Troubleshooters
+# 0015 Self-Help Articles and Troubleshooters
 
 This is an interactive troubleshooter: 
 [Solving Connectivity Errors to SQL Server](https://support.microsoft.com/en-us/help/4009936/solving-connectivity-errors-to-sql-server)
