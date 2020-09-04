@@ -14,6 +14,23 @@ When troubleshooting SQL connectivity issues, the thing most often being debugge
 * Antivirus and other filter drivers
 * Communication bottlenecks between a VM and the host server
 
+### Initial Data Collection and Narrowing
+
+This section contains data about the client machine, server machine, and user to gather and have on-hand that will help kick-start any troubleshooting. It also goes over some important questions to narrow the scope of the issue, such as whether it only affects a single machine to being a data-center-wide issue, and some features about your data center, such as whether the issue is local to a single domain or only occurs cross-domain, etc. Knowing these things can rapidly rule out a number of scenarios and narrow the focus of troubleshooting.
+
+* [[0100 Initial Data Collection and Narrowing Question]]
+
+### Issue Category
+
+Most issues fall into one of a few types. It is important to determine which category of issue you are experiencing as the workflows can be quite different, for, example, a consistent issue vs. an intermittent issue.
+
+* [[0200 Consistent Network Issue]]
+* [[0300 Intermittent or Intermittent Network Issue, including connection timeouts|0300 Intermittent or Intermittent Network Issue]]
+* [[0400 Consistent Authentication Issue]]
+* [[0500 Intermittent or Periodic Authentication Issue]]
+* [[0600 Credential Delegation Issue|0600 Credential Delegation (double-hop) Issue]]
+* [[0700 Driver Install Checking]]
+
 ### Disclaimer
 
 The workflow may not help you resolve your issue completely but should serve to narrow the issue as much as possible and, should you need to contact Microsoft Support, serve to make your support experience more focused and efficient.
@@ -23,3 +40,5 @@ A workflow may ask you to use some existing tools on your machine, to download s
 The workflows are for client-server connection issues using SQL Server drivers and providers to connect to SQL Server. Networking issues related to log shipping, Service Broker, and Always On replication are not covered as they do not use these drivers.
 
 The workflows do not deal with API programming but with driver and infrastructure issues that may cause connectivity issues between your application and Microsoft SQL Server.
+
+Your network may or may not have advanced monitoring systems. These workflows assume that you do not.
