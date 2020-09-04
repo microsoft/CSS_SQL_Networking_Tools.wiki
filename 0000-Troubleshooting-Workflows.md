@@ -18,11 +18,11 @@ When troubleshooting SQL connectivity issues, the thing most often being debugge
 
 This section contains data about the client machine, server machine, and user to gather and have on-hand that will help kick-start any troubleshooting. It also goes over some important questions to narrow the scope of the issue, such as whether it only affects a single machine to being a data-center-wide issue, and some features about your data center, such as whether the issue is local to a single domain or only occurs cross-domain, etc. Knowing these things can rapidly rule out a number of scenarios and narrow the focus of troubleshooting.
 
-* [[0100 Initial Data Collection and Narrowing Question]]
+* [[0100 Initial Data Collection and Scoping Questions]]
 
 ### Issue Category
 
-Most issues fall into one of a few types. It is important to determine which category of issue you are experiencing as the workflows can be quite different, for, example, a consistent issue vs. an intermittent issue.
+Most issues fall into one of a few types. It is important to determine which category of issue you are experiencing as the workflows can be quite different, for example, a consistent issue vs. an intermittent issue.
 
 * [[0200 Consistent Network Issue]]
 * [[0300 Intermittent or Intermittent Network Issue, including connection timeouts|0300 Intermittent or Intermittent Network Issue]]
