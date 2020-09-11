@@ -51,7 +51,7 @@ TDS is only parsed over TCP. TDS over Named Pipes is rare and not handled by thi
 
 Unlike the other readers, it is not based on ReaderBase.cs. This is because it does not read from a file (pull model), but calls a Windows API to open the ETL file and receives CALLBACK events (push model). This happens on a background thread, and a buffer is written to, asynchronously, with locking, that the foreground thread can read from, turning the push model into a pull model.
 
-The ETLFileReader also tries to combine NetEvent fragments into a coherent frame. However, the NetEvent parser for the other reader types does not.
+The ETLFileReader also tries to combine NetEvent fragments into a coherent frame and surfaces an Ethernet or Wifi Link Layer directly. The NetEvent parser implemented in Parser.cs does not try to combine fragments but throws them away.
 
 ## Data Classes
 
