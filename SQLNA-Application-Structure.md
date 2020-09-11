@@ -30,7 +30,7 @@ In the main parsing routines in Parser.cs, the following actions are performed.
 3. For each file:  
 3.1. Determine the type of file. For *.ETL, assume ETL, for all others, open and look at the magic number.  
 3.2. Load the appropriate reader and examine the timestamp of the first frame in the file.  
-4. Sort files based on the timestamps.  
+4. Sort the list of files to process based on the timestamps.  
 
 Note: We don't use file time as that can be changed by various activities, and file extensions aren't always reliable.
 
