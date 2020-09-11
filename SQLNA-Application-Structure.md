@@ -26,7 +26,7 @@ Program.cs .... this is the main routine
 
 In the main parsing routines in Parser.cs, the following actions are performed.  
 1. If the filespec is a relative path, identify the absolute path.  
-2. If the filespac contains wildcards, generate a list of files.  
+2. If the filespec contains wildcards, generate a list of files.  
 3. For each file:  
 3.1. Determine the type of file. For *.ETL, assume ETL, for all others, open and look at the magic number.  
 3.2. Load the appropriate reader and examine the timestamp of the first frame in the file.  
