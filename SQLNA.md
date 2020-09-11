@@ -165,3 +165,9 @@ The report also shows whether delegation was requested, which is the norm for SQ
 This report shows all DNS requests that resulted in an error response. This could affect connectivity if your SQL Server name appears in the list.
 
 ![DNS Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_DNS.jpg)
+
+## Application Structure
+
+For anyone interested in checking out the code, the following page goes over the basic application structure.
+
+[[SQLNA Application Structure]]
