@@ -66,7 +66,7 @@ NetworkTrace contains ...
 ... an ArrayList of sqlServers (each TDS conversation may link to one)  
 ... an ArrayList of SSRPRequests  
 ... an ArrayList of DNSResponses  
-... an ArrayList of KerbResponses
+... an ArrayList of KerbResponses  
 ... a system to quickly locate a conversation. This is a 64K-element array of ArrayLists of conversations. The element number is determined by XOR-ing the source and destination port numbers. Without this feature, large trace files would take many minutes to process, instead of just a handful of seconds.
   
 Each conversation has a series of flags that make post processing easier, such as isIPV6, isSQL, isUDP, resetcount, etc., including flags for different TDS message types, so it is easy to determine the login progress, etc. The message types are used to "guess" whether a conversation is really a TDS/SQL conversation.
