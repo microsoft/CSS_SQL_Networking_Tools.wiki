@@ -53,6 +53,8 @@ Unlike the other readers, it is not based on ReaderBase.cs. This is because it d
 
 The ETLFileReader also tries to combine NetEvent fragments into a coherent frame and surfaces an Ethernet or Wifi Link Layer directly. The NetEvent parser implemented in Parser.cs does not try to combine fragments but throws them away.
 
+Since the NETSH TRACE command does not generate chained .ETL files, they should be processed separately and wildcards should not be used in the filespec.
+
 ## Data Classes
 
 The main data class, NetworkTrace, is defined in NetworkTrace.cs.
