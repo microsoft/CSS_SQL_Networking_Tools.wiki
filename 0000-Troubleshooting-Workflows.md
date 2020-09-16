@@ -34,10 +34,10 @@ This section contains data about the client machine, server machine, and user to
 Most issues fall into one of a few types. It is important to determine which category of issue you are experiencing as the workflows can be quite different, for example, a consistent issue vs. an intermittent issue.
 
 * [[0200 Consistent Network Issue]]
-* [[0300 Intermittent or Intermittent Network Issue, including connection timeouts|0300 Intermittent or Intermittent Network Issue]]
+* [[0300 Intermittent or Periodic Network Issue, including connection timeouts|0300 Intermittent or Periodic Network Issue]]
 * [[0400 Consistent Authentication Issue]]
 * [[0500 Intermittent or Periodic Authentication Issue]]
-* [[0600 Credential Delegation Issue|0600 Credential Delegation (double-hop) Issue]]
+* [[0600 Credential Delegation (double-hop) Issue|0600 Credential Delegation Issue]]
 * [[0700 Driver Install Checking]]
 
 ### Disclaimer
