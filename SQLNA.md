@@ -41,6 +41,7 @@ Download the SQLNA.EXE executable to a folder of your choice. It is ready to use
 * Listing all SQL conversations that do not complete a login, or where the LoginAck comes after the connection was closed.
 * Listing all SQL conversations that had an Attention packet.
 * Listing all SQL conversations that did not use TLS 1.2 and whether requested by the client or forced by the server.
+* Listing Application Intent = readonly conversations that were redirected to another server.
 * Listing ephemeral port usage.
 * Listing SQL Browser traffic.
 * Listing failed Kerberos SPN requests.
@@ -71,6 +72,8 @@ While SQL Network Analyzer can read files larger than 2GB, but many analysis too
 ### Traffic Report
 
 This report shows the total amount of TCP traffic in the trace and the total amount of SQL traffic in the trace. If the amount of SQL traffic is a low % of the overall traffic and there are connection reliability issues, it could be an indication of a large amount of other traffic, such as a backup, flooding the network and reducing reliability.
+
+This report also lists the IP address of the machine the network capture was taken on. This is based on having a "Bad checksum" when the machine is sending packets and Checksum Offloading is enabled. If Checksum Offloading is not enabled, then the IP address cannot be identified.
 
 ![Traffic Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_TRAFFIC.jpg)
 
@@ -108,7 +111,9 @@ This histogram shows clustered resets. This could be due to an overloaded switch
 
 This report lists all conversations for which a login sequence was found, but SQL Network analyzer was not able to find the LoginAck packet, i.e. the server response packet containing the LoginAck token. This could represent a login failure, i.e. the connection was closed before the login could be completed, or perhaps a probe connection.
 
-The histogram lets you visually get a feel for the distribution of the login timeouts.
+It also lists any conversations that received a login failure response, along with the error message.
+
+The histogram lets you visually get a feel for the distribution of the login timeouts and failures.
 
 ![Login Failures Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_LOGIN_FAILURE.jpg)
 
@@ -132,11 +137,17 @@ TLS 1.2 is supported by SQL Server 2008 and later, as well as related driver ver
 
 ![TLS Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_TLS.jpg)
 
+### Application Intent Read-Only Connection Redirection Report
+
+In an Always-On cluster, you can offload read-only traffic from the primary server. This report displays information about any connections that are redirected to another server.
+
 ### Ephemeral Ports Report
 
 Normally, Windows 2008 and later allows for 16K outgoing connections from any particular client. If a client makes 70 connections/sec in a sustained manner to SQL Server or any other service, it could potentially exhaust the port pool and fail new connections because a new port could not be granted.
 
 It can also be a sign the application is not using connection pooling. This is time consuming and resource intensive on the server and could result in connection delays or timeouts.
+
+The table is only displayed when 1000 connections/minute are reached.
 
 ![Ephemeral Ports Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_EPHEMERAL_PORTS.jpg)
 
