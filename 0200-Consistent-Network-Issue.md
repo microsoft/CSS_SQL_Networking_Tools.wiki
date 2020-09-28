@@ -59,9 +59,9 @@ Validate the service process (sqlserver.exe) is running in Task Manager. If you 
 
 Validate the expected protocols are enabled in the SQL Server Configuration Manager and in the SQL Server ERRORLOG file (see sample below). If not, enable them and restart the SQL Server. TCP should always be enabled if remote connections are allowed.
 
-`2013-11-20 09:42:03.90 Server Server is listening on [ 'any' <ipv6> 1433].`
-`2013-11-20 09:42:03.90 Server Server is listening on [ 'any' <ipv4> 1433].`
-`2013-11-20 09:42:03.94 Server Server local connection provider is ready to accept connection on [ \\.\pipe\SQLLocal\KJ ].`
+`2013-11-20 09:42:03.90 Server Server is listening on [ 'any' <ipv6> 1433].`  
+`2013-11-20 09:42:03.90 Server Server is listening on [ 'any' <ipv4> 1433].`  
+`2013-11-20 09:42:03.94 Server Server local connection provider is ready to accept connection on [ \\.\pipe\SQLLocal\KJ ].`  
 `2013-11-20 09:42:03.94 Server Server named pipe provider is ready to accept connection on [ \\.\pipe\MSSQL$KJ\sql\query ].`
 
 
