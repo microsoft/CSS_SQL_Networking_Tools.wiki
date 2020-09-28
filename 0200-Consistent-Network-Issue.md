@@ -50,4 +50,18 @@ Note: **tcp** must be **lower case** when added before the server name.
 **YES** = Problem with firewall, network, TLS 1.2, or server.  
 **NO** = Problem with firewall, network, or TLS 1.2.
 
+### 0200.5 Basic Isolation
+
+Use the following isolation steps to move backward from the SQL Server machine to try to see what is failing.
+
+**0200.5.1 SQL Server Service**
+Validate the service process (sqlserver.exe) is running in Task Manager. If you have multiple instances installed, you can check via SQL Server configuration Manager or services.msc. If it is not, try starting the instance. If it is a mirrored or clustered configuration, make sure you are on the primary/active node. Use the cluster manager for fail-over clusters or always-on clusters to make sure the resources are on-line. Validate whether the Application Event log, cluster logs, or the SQL Server ERRORLOG file indicates a fatal error that is actionable. If you cannot start the service, the Microsoft database engine team can assist.
+
+Validate the expected protocols are enabled in the SQL Server Configuration Manager and in the SQL Server ERRORLOG file (see sample below). If not, enable them and restart the SQL Server. TCP should always be enabled if remote connections are allowed.
+
+`2013-11-20 09:42:03.90 Server Server is listening on [ 'any' <ipv6> 1433].`
+`2013-11-20 09:42:03.90 Server Server is listening on [ 'any' <ipv4> 1433].`
+`2013-11-20 09:42:03.94 Server Server local connection provider is ready to accept connection on [ \\.\pipe\SQLLocal\KJ ].`
+`2013-11-20 09:42:03.94 Server Server named pipe provider is ready to accept connection on [ \\.\pipe\MSSQL$KJ\sql\query ].`
+
 
