@@ -64,4 +64,8 @@ Validate the expected protocols are enabled in the SQL Server Configuration Mana
 `2013-11-20 09:42:03.94 Server Server local connection provider is ready to accept connection on [ \\.\pipe\SQLLocal\KJ ].`  
 `2013-11-20 09:42:03.94 Server Server named pipe provider is ready to accept connection on [ \\.\pipe\MSSQL$KJ\sql\query ].`
 
+In an SSMS, UDL, or ODBC Administrator connection, bypass the SQL Browser by specifying the server name in the following format: _tcp:SQLProd01.Contoso.com,1433_. By using the fully qualified name and tcp: and the port number, this should be the most reliable and resilient connection. Note: tcp: must be lower case. If this test works:
+* Validate SQL Browser is running. If SQL is the default instance listening on port 1433, it does not have to be running. You should be able to leave off the port number and have it still work.
+* If leaving off the tcp: prefix causes it to fail, you may be connecting via Named Pipes by default. You can validate by using _np:hostname\instancename_ as the server name.
+* if using the NETBIOS name fails, you may have a SQL Alias (SQL Server configuration Manager) or an incorrect DNS suffix in the network configuration. Check 32-bit Aliases, too.
 
