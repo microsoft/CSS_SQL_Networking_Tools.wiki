@@ -11,7 +11,7 @@ These errors are consistent and repeatable every time. They point to a configura
 
 ### 0200.2 Moving Parts
 
-The initial goal is to try to isolate which of the moving parts is causing the problem.
+The initial goal is to try to isolate which of the moving parts is causing the problem. High level isolation will be Client, Server, or Network.
 
 ![Moving Parts](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/MovingParts.png)
 
@@ -50,7 +50,7 @@ Note: **tcp** must be **lower case** when added before the server name.
 **YES** = Problem with firewall, network, TLS 1.2, or server.  
 **NO** = Problem with firewall, network, or TLS 1.2.
 
-### 0200.5 Basic Isolation
+### 0200.5 Isolation Steps and Hints
 
 Use the following isolation steps to move backward from the SQL Server machine to try to see what is failing.
 
@@ -68,4 +68,48 @@ In an SSMS, UDL, or ODBC Administrator connection, bypass the SQL Browser by spe
 * Validate SQL Browser is running. If SQL is the default instance listening on port 1433, it does not have to be running. You should be able to leave off the port number and have it still work.
 * If leaving off the tcp: prefix causes it to fail, you may be connecting via Named Pipes by default. You can validate by using _np:hostname\instancename_ as the server name.
 * if using the NETBIOS name fails, you may have a SQL Alias (SQL Server configuration Manager) or an incorrect DNS suffix in the network configuration. Check 32-bit Aliases, too.
+
+If SSMS fails to connect, try connecting with a UDL file or via the ODBC Administrator.
+* Try using the IP address of the server instead of the host name, or even 127.0.0.1 if non clustered (Server is listening on 'any').
+* Try different drivers. Newer drivers support TLS 1.2 and give better error messages.
+* Try different protocols: tcp:SQLProd01.contoso.com,1433 or np:SQLProd01.contoso.com\instancename or lpc:SQLProd01.contoso.com\instancename. Use the SQL Server Configuration Manager to change. Restart SQL Server afterwards and use the ERORLOG to confirm the changes.
+* Has the SQL Server been upgraded to support TLS 1.2? Has the client? Are these protocols enabled?
+* Check for a SQL Alias in SQL Server Configuration Manager or CLICONFG.EXE (on all Windows machines). Check 64-bit and 32-bit.
+* Check the ERRORLOG file for failure messages, such as the database may not be available or in recovery, etc.
+* Check NETSTAT output to validate SQL is owning the expected port. e.g. NETSTAT -abon > c:\temp\pots.txt  ... from an Admin command prompt.
+
+If SQL is using a port other than 1433: if you can connect by hard-coding the port number but not when it is omitted, then this is a SQL Browser issue, if it happens on the server, or more likely, a firewall issue if it only happens remotely. The SQL Browser service may have to be restarted.
+
+If using Always On, connecting to the Listener does not use SQL Browser, so you have to hard-code the port number in the connection string. If that doesn't work, try connecting directly to the Primary node on its regular SQL port. If that works, then the Listener may be bad for some reason. Engage SQL High Availability to check the cluster and Listener configuration.
+
+If none of the above works, restart the SQL Server computer. If the problem persists after that, you may want to engage the SQL Server database engine team.
+
+The worst case scenario would be to stop the SQL Server Service and install a new instance or potentially rebuild the machine, then reattach the databases or restore from backup. If using TDE encryption, e.g. the SSISDB database, make sure the encryption keys are saved before doing this step. It is offered as an option as rebuilding can sometimes be faster than a root cause analysis for intractable problems. For clustered installations, the impact can be less as you can rebuild a node while it is running on the alternate node.
+
+
+**0200.5.2. Firewall**
+In general, the firewall default behavior is to block the SQL Server and SQL Browser ports. If this is the case, remote connections will fail while local ones will succeed. Test by using TELNET or PORTQRY:
+
+	`TELNET SQLProd01 1433`  
+	`PORTQRY -n SQLPROD01 -p udp -e 1434`          SQL Browser uses UDP Port 1434
+
+Make sure you checked which port SQL Server is listening on in the ERRORLOG file.  
+You may have to enable TELNET by adding it as a Windows Feature. This does not require a reboot. SQL Server must also be listening on TCP.  
+PORTQRY can be downloaded from the Microsoft download site.
+
+If using the SQL Browser, make sure the **UDP** port 1434 is opened in the firewall, as well as the SQL Server **TCP** port.
+
+
+**0200.5.3 Network**
+The client or app server can connect to a SQL Server on a different machine.  
+Perhaps multiple clients on a particular network or subnet have trouble connecting to a server outside the subnet or in a specific other subnet.  
+We have seen issues where a network firewall blocked a specific client from connecting to a specific SQL Server, i.e. the client could connect to other SQL Servers and other clients could connect to the problem SQL Server.
+
+
+**0200.5.3.1 VPN**
+If the issue only happens over a VPN and not when the laptop is brought in-house, then the VPN vendor needs to resolve the issue. You can get a client and server network trace and that may help show what type of problem the VPN is causing, e.g. dropped packets are most likely. The VPN may also change the internal route between the client and server, exposing it to some other network device that is blocking the connection. Collecting network traces on intermediate devices will help isolate the issue by subdividing the network.
+
+
+
+
 
