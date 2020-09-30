@@ -157,4 +157,4 @@ Use SQL Network Analyzer (on this site) for the initial report.
 
 
 ### 0200.6.2 BID Trace
-Microsoft can help you connect an internal driver trace and interpret the results. For JDBC drivers, this page has instructions: https://docs.microsoft.com/en-us/sql/connect/jdbc/tracing-driver-operation?view=sql-server-ver15
+Microsoft can help you collect an internal driver trace and interpret the results. For JDBC drivers, this page has instructions: https://docs.microsoft.com/en-us/sql/connect/jdbc/tracing-driver-operation?view=sql-server-ver15
