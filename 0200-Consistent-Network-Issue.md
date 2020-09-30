@@ -110,6 +110,51 @@ We have seen issues where a network firewall blocked a specific client from conn
 If the issue only happens over a VPN and not when the laptop is brought in-house, then the VPN vendor needs to resolve the issue. You can get a client and server network trace and that may help show what type of problem the VPN is causing, e.g. dropped packets are most likely. The VPN may also change the internal route between the client and server, exposing it to some other network device that is blocking the connection. Collecting network traces on intermediate devices will help isolate the issue by subdividing the network.
 
 
+**0200.5.4 Client**
+Other confirming indicators:
+* Other clients can connect to the server just fine.
+* No applications can connect from this machine.
+* A UDL cannot connect, nor can a connection made from the ODBC Administrator.
+This could be an outbound firewall rule.
+This could be bad default DNS suffixes. Try the fully qualified server name to test, e.g.
+
+	`TELNET SQLProd01 1433                     and    TELENET SQLProd01.Contoso.com 1433`  
+	`PORTQRY -n SQLPROD01 -p udp -e 1434       and    PORTQRY -n SQLPROD01.Contoso.com -p udp -e 1434`  
+	`PING SQLProd01                            and    PING SQLProd01.Contoso.com`
+
+This could be a TLS issue, e.g. the server uses TLS 1.2 and the client drivers have not been upgraded for it.  
+There could be a HOSTS file entry or a SQL Alias or a DNS Alias that directs the connection to another server. Use PING and TELNET. If they work and the driver fails, suspect a SQL Alias or TLS issue.
 
 
+**0200.5.5 Driver**
+Try different drivers. If some work and others fail, suspect a TLS issue. Download the latest driver, such as MSOLEDBSQL or the ODBC Driver 17 for SQL Server and try that. If using .NET, make sure you are on the latest version of the framework. If it still fails, it should give a better error message.
+You can also download the latest version of SQL Server Management Studio independent of SQL Server and install on any client. This uses the SqlClient .NET Class.
 
+
+**0200.5.6 User**
+Have another user log into this machine. If they can connect, see what is different about the failing user, such as a bad Windows user profile, or perhaps they belong to a different OU or domain. If there are users from multiple domains, try one from the same domain that the server belongs to. Typically, user issues result in authentication errors and have a different troubleshooting workflow. If not an authentication issue, a Process Monitor log may help identify local permission issues that might be affecting connectivity, e.g. the user has a User DSN or some sort of registry redirect to a different driver or a local permission restriction or something that may explain the connectivity failure.
+
+
+**0200.5.7 Application**
+If only a particular application fails and a UDL file succeeds, then it may be a driver issue or the application has a bad connection string. Have the application development team or 3rd-party vendor check the connection string. You can use Process Explorer from www.sysinternals.com to see what driver is being used if the customer is not sure.
+
+
+### 0200.6 Advanced Isolation
+
+Capture a client and server network trace. You can use NETSH. For this situation, the following should suffice for a consistent issue:
+
+	`NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\mycap.etl`  
+	-reproduce the issue-  
+	`NETSH TRACE STOP`
+
+*** run on both the client and server at the same time ***
+
+If on Windows 2012 R2 or windows 8.1 or later, you can use NETSH to trace network traffic between processes on the same machine. Make sure you force the tcp: protocol in the connection string.
+
+Your organization may have its own network infrastructure team that you can engage and may have a preferred tracing tool to perform the capture. They can use any tool as long as it saves in a format compatible with NETMON or WireShark. PCAP format is the most popular.
+
+Use SQL Network Analyzer (on this site) for the initial report.
+
+
+### 0200.6.2 BID Trace
+Microsoft can help you connect an internal driver trace and interpret the results. For JDBC drivers, this page has instructions: https://docs.microsoft.com/en-us/sql/connect/jdbc/tracing-driver-operation?view=sql-server-ver15
