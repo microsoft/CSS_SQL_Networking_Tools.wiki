@@ -32,7 +32,7 @@ The initial goal is to try to isolate which of the moving parts is causing the p
 
 **0300.3.3** For intermittent connections to non-Microsoft databases, such as Oracle, DB/2, or MySQL, you may need to engage the appropriate vendor. Microsoft can only provide limited support in this area, such as substituting a different application or driver for the vendor's one and comparing results. Do not ask Microsoft to debug a vendor's product as that may reveal proprietary information. The vendor should be the first point of contact for issues with their product, and can work together with Microsoft on a case, should that be necessary.
 
-**0300.3.4** This workflow is designed for SQL Server client/server connections. Other communications, such asSQL Server Mirroring, Always-On, and Service Broker synchronization traffic over port 5022, are not addressed.
+**0300.3.4** This workflow is designed for SQL Server client/server connections. Other communications, such as SQL Server Mirroring, Always-On, and Service Broker synchronization traffic over port 5022, are not addressed.
 
 ### 0300.4 Pre-Work
 
