@@ -8,9 +8,9 @@ This page provides a tutorial on performing certain standard actions that are re
 |data11|data12|
 |data21|data22|
 
-This has a footer [1]  
+This has a footer [^1]  
 another line  
-[1]: Explanatory note
+[^1]: Explanatory note
 
 ```
 Code line 1
