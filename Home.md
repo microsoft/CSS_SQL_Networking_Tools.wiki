@@ -7,6 +7,10 @@ As part of the larger Microsoft push into Open Source and of making some of our 
 
 [[0000 Troubleshooting Workflows]] 
 
+## Cookbook - How Do I?
+
+[[Cookbook - How Do I]]
+
 ## Tools
 
 ### [[SQL Network Analyzer (SQLNA)|SQLNA]]
