@@ -72,5 +72,5 @@ NMCAP can also be used to process existing files, such as joining several captur
 | Description | Command |
 | :---------- | :------ |
 | Extract a conversation | **NMCAP /inputcapture mytrace.cap /capture ipv4.address==10.10.10.10 AND tcp.port==1433 /file filteredoutput.cap** |
-| Extract a conversation in several files | **NMCAP /inputcapture mytrace.cap mytrace(1).cap mytrace(2).cap /capture ipv4.address==10.10.10.10 AND tcp.port==1433 /file filteredoutput.cap**<br>Wildcards are not summported for /inputcapture, files must be specified individually. |
+| Extract a conversation in several files | **NMCAP /inputcapture mytrace.cap mytrace(1).cap mytrace(2).cap /capture ipv4.address==10.10.10.10 AND tcp.port==1433 /file filteredoutput.cap**<br>Wildcards are not supported for /inputcapture, files must be specified individually. |
 | Split a large file into smaller ones | **NMCAP /inputcapture mybigtrace.cap /capture /file mysmallfiles.chn:100M** |
