@@ -17,6 +17,6 @@ How to use the ODBC Administrator to test a connection and try different ODBC Dr
 A sample PowerShell script that allows you to test a System.Data.SqlClient.SqlConnection.
 
 ```
-This is a code block     another column
+This is a code block     **another column**
 First column             second column
 ```
