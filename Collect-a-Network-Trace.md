@@ -39,19 +39,19 @@ Note: Using the SCENARIO=NETCONNECTION command-line options results in a CAB fil
 **NETSH TRACE STOP**  
 Stops the capture. Some post processing must be performed and may take a minute or two, so do not close the window until the command prompt appears again.
 
-**NETSH SHOW STATUS**
+**NETSH SHOW STATUS**  
 Displays whether a capture is running or not.
 
-**NETSH TRACE START CAPTURE=YES MAXSIZE=0**
+**NETSH TRACE START CAPTURE=YES MAXSIZE=0**  
 Basic capture with unlimited growth. The CAPTURE=YES argument must be specified for packet capture to occur.
 
-**NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\%computername%.etl**
+**NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\%computername%.etl**  
 Capture with socket events and explicitly specifies a location for the capture file.
 
-**NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\%computername%.etl FILEMODE=CIRCULAR MAXSIZE=2048 PACKETTRUNCATEBYTES=250**
+**NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\%computername%.etl FILEMODE=CIRCULAR MAXSIZE=2048 PACKETTRUNCATEBYTES=250**  
 Capture with socket events, circular capture, max file size of 2GB. Truncating the data portion of packets that is generally not required to allow the file to hold more frames. I would generally advise not to set the lower limit on the capture size below 180 as it can result in difficulties identifying what is going on.
 
-**NETSH TRACE START CAPTURE=YES IPv4.Address=10.10.10.10 Protocol=!DNS MAXSIZE=0**
+**NETSH TRACE START CAPTURE=YES IPv4.Address=10.10.10.10 Protocol=!DNS MAXSIZE=0**  
 Using a filter to limit what packets are recorded. Note the use of '=' instead of '==' in the filter. For more help on filtering options: NETSH TRACE SHOW CAPTUREFILTERHELP
 
 
