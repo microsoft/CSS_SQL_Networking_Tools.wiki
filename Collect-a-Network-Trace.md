@@ -59,9 +59,9 @@ Using a filter to limit what packets are recorded. Note the use of '=' instead o
 Note: NMCAP gets installed with NETMON.
 
 **CTRL+C**  
-Terminates the trace. Do not close the windows until the command-prompt reappears. Doing so will prevent the frame table from being written and the file will contain no identifiable frame data. If you capture a chained trace and the last file is bad, closing the window is usually the cause.
+Terminates the trace. Do not close the window until the command-prompt reappears. Doing so will prevent the frame table from being written and the file will contain no identifiable frame data. If you capture a chained trace and the last file is bad, closing the window too soon is usually the cause.
 
-**NMCAP /network * /capture /file c:\data\%computername%.cap /captureprocesses**
+**NMCAP /network * /capture /file c:\data\%computername%.cap /captureprocesses**  
 Starts a basic non-chained capture to a named file and records the process information along with the trace data.
 
 **NMCAP /network * /capture /file c:\data\%computername%.chn:100M**  
