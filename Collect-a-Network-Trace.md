@@ -36,6 +36,13 @@ Note: NETSH does not allow for chained captures.
 Note: Unless explicitly specified, the trace file ends up in %LocalAppData%\temp\NetTraces\NetTrace.etl  
 Note: Using the SCENARIO=NETCONNECTION command-line option results in a CAB file with the ETL trace file in it, plus some other files containing the basic network configuration of the machine.
 
+| Description | Command |
+| :---------- | :------ |
+| Stops the capture | NETSH TRACE STOP |
+| Shows if a trace is running | SETSH SHOW STATUS |
+| Basic capture, unlimited growth | NETSH TRACE START CAPTURE=YES MAXSIZE=0 |
+| Capture with socket events | NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\%computername%.etl |
+
 **NETSH TRACE STOP**  
 Stops the capture. Some post processing must be performed and may take a minute or two, so do not close the window until the command prompt appears again.
 
