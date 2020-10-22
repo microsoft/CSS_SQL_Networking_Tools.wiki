@@ -30,7 +30,7 @@ WireShark: www.wireshark.org
 NETSH: Built into Windows 7 and Windows 2008 R2 and later.
 
 
-###Sample NETSH Commands
+### Sample NETSH Commands
 Note: NETSH must be run from the Admin command prompt.  
 Note: NETSH does not allow for chained captures.  
 Note: Unless explicitly specified, the trace file ends up in %LocalAppData%\temp\NetTraces\NetTrace.etl  
@@ -53,6 +53,10 @@ Capture with socket events, circular capture, max file size of 2GB. Truncating t
 
 **NETSH TRACE START CAPTURE=YES IPv4.Address=10.10.10.10 Protocol=!DNS MAXSIZE=0**  
 Using a filter to limit what packets are recorded. Note the use of '=' instead of '==' in the filter. For more help on filtering options: NETSH TRACE SHOW CAPTUREFILTERHELP
+
+
+### Sample NMCAP Commands
+Note: NMCAP gets installed with NETMON.
 
 
 
