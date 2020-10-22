@@ -4,7 +4,7 @@ This page provides a tutorial on performing certain standard actions that are re
 [[Collect a Network Trace]]   
 Different ways to collect a network trace for different circumstances.
 
-[[Determine If You Are Connected to SQL Server using Kerberos Authentication]]  
+[[Determine If I Am Connected to SQL Server using Kerberos Authentication]]  
 Different methods to determine your authentication type. Kerberos is required for delegated credentials to work.
 
 [[Test a Connection via a UDL File]]  
