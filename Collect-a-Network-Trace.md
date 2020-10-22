@@ -50,35 +50,18 @@ Note: Using the SCENARIO=NETCONNECTION command-line option results in a CAB file
 Note: NMCAP gets installed with NETMON.  
 Note: NMCAP must be run from an Admin command prompt.
 
-**CTRL+C**  
-Terminates the trace. Do not close the window until the command-prompt reappears. Doing so will prevent the frame table from being written and the file will contain no identifiable frame data. If you capture a chained trace and the last file is bad, closing the window too soon is usually the cause.
-
-**NMCAP /network * /capture /file c:\data\%computername%.cap /captureprocesses**  
-Starts a basic non-chained capture to a named file and records the process information along with the trace data.
-
-**NMCAP /network * /capture /file c:\data\%computername%.chn:100M**  
-Starts a basic chained capture (note **CHN** file extension in the command) with multiple files of 100MB each.
-
-**MCAP /network * /capture /file c:\data\%computername%.chn:100M /maxframelength 180**  
-Starts a capture and truncates the frames to reduce the amount of storage required.
-
-**NMCAP /network * /capture /file c:\data\%computername%.chn:100M /maxframelength 180 /stopwhen /timeafter 240 min**  
-Auto-stop after 4 hours.
-
-**NMCAP /network * /capture /file c:\data\%computername%.chn:100M /maxframelength 180 /stopwhen /time 3:00:00 PM 9/10/2020**  
-Auto-stop at a stated time and date.
-
-**NMCAP /network *  /startwhen /time 3:00:00 AM 9/10/2016 /capture /file c:\data\%computername%.chn:100M /stopwhen /timeafter 120Min**  
-Auto-start at 3 AM and stop 2 hours later.
-
-**NMCAP /network * /capture  (!ARP AND !ICMP AND !NBTNS AND !BROWSER) /file NoNoise.cap**  
-Filter out packets we may not want to ignore.
-
-**NMCAP /network * /capture contains(.Property.Description, \"Continuation\") /File TCPContinuations.cap**  
-Filter on words in the frame description.
-
-**NMCAP /network * /startwhen /frame tcp.flags.syn==true and ipv4.address=10.10.10.10 /capture /file c:\data\%computername%.chn:100M /stopwhen /frame (tcp.flags.fin==true or tcp.flags.reset==true) and ipv4.address==10.10.10.10**  
-Start and stop the capture on a filter condition.
+| Description | Command |
+| :---------- | :------ |
+| Stop the capture | **CTRL+C**<br>Do not close the window until the command-prompt reappears. Doing so will prevent the frame table from being written and the file will contain no identifiable frame data. If you capture a chained trace and the last file is bad, closing the window too soon is usually the cause. |
+| Basic non-chained capture with Process names | **NMCAP /network * /capture /file c:\data\%computername%.cap /captureprocesses** |
+| Basic chained capture | **NMCAP /network * /capture /file c:\data\%computername%.chn:100M**<br>Nnote **CHN** file extension in the command. Produces multiple files of 100MB each. |
+| Chained capture with packet truncation | **MCAP /network * /capture /file c:\data\%computername%.chn:100M /maxframelength 180** |
+| Auto-stop after 4 hours | **NMCAP /network * /capture /file c:\data\%computername%.chn:100M /maxframelength 180 /stopwhen /timeafter 240 min** |
+| Auto-stop at a set time | **NMCAP /network * /capture /file c:\data\%computername%.chn:100M /maxframelength 180 /stopwhen /time 3:00:00 PM 9/10/2020** |
+| Auto-start at 3 AM and stop 2 hours later | **NMCAP /network * /startwhen /time 3:00:00 AM 9/10/2016 /capture /file c:\data\%computername%.chn:100M /stopwhen /timeafter 120Min** |
+| Filter packets during capture | **NMCAP /network * /capture  (!ARP AND !ICMP AND !NBTNS AND !BROWSER) /file NoNoise.cap** |
+| Filter words in Frame description | **NMCAP /network * /capture contains(.Property.Description, \"Continuation\") /File TCPContinuations.cap** |
+| Start and stop on a filter condition | **NMCAP /network * /startwhen /frame tcp.flags.syn==true and ipv4.address=10.10.10.10 /capture /file c:\data\%computername%.chn:100M /stopwhen /frame (tcp.flags.fin==true or tcp.flags.reset==true) and ipv4.address==10.10.10.10** |
 
 Note: In Auto-start scenarios, NMCAP will begin capturing immediately, but will throw away packets until the capture start condition is met.
 
