@@ -38,12 +38,12 @@ Note: Using the SCENARIO=NETCONNECTION command-line option results in a CAB file
 
 | Description | Command |
 | :---------- | :------ |
-| Stops the capture | NETSH TRACE STOP<br>Some post processing must be performed and may take a minute or two, so do not close the window until the command prompt appears again. |
-| Shows if a trace is running | SETSH SHOW STATUS |
-| Basic capture, unlimited growth | NETSH TRACE START CAPTURE=YES MAXSIZE=0 |
-| Capture with socket events | NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\%computername%.etl |
-| Circular capture and truncate packets | NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\%computername%.etl FILEMODE=CIRCULAR MAXSIZE=2048 PACKETTRUNCATEBYTES=250<br>NETSH has a larger header than other capture formats, so do not truncate much below the amount suggested. |
-| Filter the data captured | NETSH TRACE START CAPTURE=YES IPv4.Address=10.10.10.10 Protocol=!DNS MAXSIZE=0<br>Note the use of '=' instead of '==' in the filter. For more help on filtering options: NETSH TRACE SHOW CAPTUREFILTERHELP. |
+| Stop the capture | **NETSH TRACE STOP**<br>Some post processing must be performed and may take a minute or two, so do not close the window until the command prompt appears again. |
+| Show if a trace is running | **SETSH SHOW STATUS** |
+| Basic capture, unlimited growth | **NETSH TRACE START CAPTURE=YES MAXSIZE=0** |
+| Capture with socket events | **NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\%computername%.etl** |
+| Circular capture and truncate packets | **NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\%computername%.etl FILEMODE=CIRCULAR MAXSIZE=2048 PACKETTRUNCATEBYTES=250**<br>NETSH has a larger header than other capture formats, so do not truncate much below the amount suggested. |
+| Filter the data during capture | **NETSH TRACE START CAPTURE=YES IPv4.Address=10.10.10.10 Protocol=!DNS MAXSIZE=0**<br>Note the use of '=' instead of '==' in the filter. For more help on filtering options: NETSH TRACE SHOW CAPTUREFILTERHELP. |
 
 
 ### Sample NMCAP Commands
