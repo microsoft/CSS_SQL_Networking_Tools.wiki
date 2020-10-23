@@ -10,3 +10,7 @@ No external components are required. It is a feature of the OLE DB infrastructur
 To create a UDL file, right click in any folder (or the Desktop), select 'New', and then 'Text document'. Rename the document to the desired name, and change the file extension to .UDL; for example, TEST.UDL. As soon as you rename it, the text file icon should change to the UDL icon.
 
 Note: Be sure the Windows Explorer setting **Hide extensions for known file types** is disabled or **File Name Extensions** is checked in Windows Explorer's View menu.
+
+### References
+
+<https://docs.microsoft.com/en-us/sql/connect/oledb/help-topics/data-link-pages?view=sql-server-ver15>
