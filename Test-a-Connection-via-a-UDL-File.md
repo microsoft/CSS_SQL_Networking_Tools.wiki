@@ -11,6 +11,8 @@ To create a UDL file, right click in any folder (or the Desktop), select 'New', 
 
 Note: Be sure the Windows Explorer setting **Hide extensions for known file types** is disabled or **File Name Extensions** is checked in Windows Explorer's View menu.
 
+![UDL File Dialogs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/UDLDialogs.png)
+
 ### References
 
 <https://docs.microsoft.com/en-us/sql/connect/oledb/help-topics/data-link-pages?view=sql-server-ver15>
