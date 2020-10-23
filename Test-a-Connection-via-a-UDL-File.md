@@ -7,6 +7,6 @@ A UDL file (Universal Data Link) allows you to test **OLE DB** Provider connecti
 No external components are required. It is a feature of the OLE DB infrastructure in Windows.
 
 ### Creating a UDL File
-To create a UDL file, right click in any folder, select 'New', and then 'Text document'. Rename the document to the desired name, and change the file extension to .UDL; for example, TEST.UDL. As soon as you rename it, the text file icon should change to the UDL icon.
+To create a UDL file, right click in any folder (or the Desktop), select 'New', and then 'Text document'. Rename the document to the desired name, and change the file extension to .UDL; for example, TEST.UDL. As soon as you rename it, the text file icon should change to the UDL icon.
 
 Note: Be sure the Windows Explorer setting **Hide extensions for known file types** is disabled or **File Name Extensions** is checked in Windows Explorer's View menu.
