@@ -65,4 +65,50 @@ Auth scheme: NTLM
 
 ### PowerShell
 This PowerShell script can also be a way to test the SqlClient .NET Provider and try to isolate the issue away from your application.
+```
+#------------------------------- 
+# 
+# get-SqlAuthScheme.ps1 
+# 
+# PowerShell script to test a System.Data.SqlClient database connection
+#
+# USAGE: .\get-SqlAuthScheme tcp:SQLProd01.contoso.com,1433   ' explicitly specify DNS suffix, protocol, and port # ('tcp' must be lower case)
+# USAGE: .\get-SqlAuthScheme SQLProd01                        ' let the driver figure out the DNS suffix, protocol, and port #
+# 
+#------------------------------- 
+param ([string]$server = "localhost")
+Set-ExecutionPolicy Unrestricted -Scope CurrentUser
+$connstr = "Server=$server;Database=master;Integrated Security=SSPI" 
+ 
+[System.Data.SqlClient.SqlConnection] $conn = New-Object System.Data.SqlClient.SqlConnection 
+$conn.ConnectionString = $connstr 
+ 
+[System.DateTime] $start = Get-Date 
+ 
+$conn.Open() 
+ 
+[System.Data.SqlClient.SqlCommand] $cmd = New-Object System.Data.SqlClient.SqlCommand 
+$cmd.CommandText = "select auth_scheme from sys.dm_exec_connections where session_id=@@spid" 
+$cmd.Connection = $conn 
+$dr = $cmd.ExecuteReader() 
+$result = $dr.Read() 
+$auth_scheme = $dr.GetString(0) 
+ 
+$conn.Close() 
+$conn.Dispose() 
+ 
+[System.DateTime] $end = Get-Date 
+[System.Timespan] $span = ($end - $start) 
+ 
+"End time: " + $end.ToString("M/d/yyyy HH:mm:ss.fff")  
+"Elapsed time was " + $span.Milliseconds + " ms." 
+"Auth scheme for " + $server + ": " + $auth_scheme
+```
 
+Run from the PowerShell command-prompt:
+```
+C:\temp> .\get-sqlauthscheme sqlprod01
+End time: 10/26/2020 18:00:24.753
+Elapsed time was 0 ms.
+Auth scheme for sqlprod01: NTLM
+```
