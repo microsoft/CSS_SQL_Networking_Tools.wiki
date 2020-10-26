@@ -4,7 +4,7 @@ This is a command-line tool that will read a network packet capture file or a se
 
 ### Usage
 ```
-     SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] /listConv /filterFmt NETMON | WireShark
+     SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/filterFmt NETMON | WireShark]
 ```
 Examples:
 ```
