@@ -25,12 +25,18 @@ The second dialog above uses the latest SQL Server OLE DB Provider, the Microsof
 You can also select the other tabs and explore other driver settings. When you are finished testing the connection, click OK to save the connection string to the file. Open the file in Notepad and you have a valid connection string.
 
 ### Testing ODBC Drivers
-You can also test ODBC Drivers by selecting the Microsoft OLE DB Provider for ODBC Drivers. Enter the Data Source Name (DSN) and complete the remaining properties.
+You can also test ODBC Drivers by selecting the **Microsoft OLE DB Provider for ODBC Drivers**. Enter the Data Source Name (DSN) and complete the remaining properties.
 
 You can also enter a DSN-less connection string, e.g.
 ```
 Driver={ODBC Driver 17 for SQL Server};Server=SQLProd01;Database=Northwind;Trusted_Connection=Yes
 ```
+
+### Test 32-bit Providers on 64-bit Machines
+Run the 32-bit command-line: c:\windows\syswow64\cmd.exe  
+Open UDL file: start _c:\temp\test.udl_
+
+If you see the **Microsoft Jet 4.0 OLE DB Provider**, you are successful.
 
 ### Connection Permutations
 
@@ -41,12 +47,6 @@ You can try different permutations to explore why a connection might be failing.
 1. Try removing the port number and using the instance name to test the SQL Browser and see if it is working.
 
 If one combination works and another fails, it could give a clue as to the problem, e.g. if lpc: works and tcp: does not, try enabling TCP in the SQL Server Configuration Manager.
-
-### Test 32-bit Providers on 64-bit Machines
-Run the 32-bit command-line: c:\windows\syswow64\cmd.exe  
-Open UDL file: start _c:\temp\test.udl_
-
-If you see the Microsoft Jet 4.0 OLE DB Provider, you are successful.
 
 ### References
 
