@@ -33,7 +33,7 @@ If neither of these options are available, you can copy the following script int
 ' USAGE:  CSCRIPT getAuthScheme.vbs SQLProd01                        ' let the driver figure out the DNS suffix, protocol, and port #
 '
 Dim cn, rs, s
-s = WScript.Arguments.Item(0)
+s = WScript.Arguments.Item(0)              ' get the server name from the command-line
 Set cn = createobject("adodb.connection")
 '
 ' Various connection strings depending on the driver/Provider installed on your machine
@@ -62,3 +62,7 @@ Copyright (C) Microsoft Corporation. All rights reserved.
 
 Auth scheme: NTLM
 ```
+
+### PowerShell
+This PowerShell script can also be a way to test the SqlClient .NET Provider and try to isolate the issue away from your application.
+
