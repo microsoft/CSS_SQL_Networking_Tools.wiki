@@ -7,8 +7,10 @@ select auth_scheme from sys.dm_exec_connections where session_id=@@SPID
 
 You must **run this on a client machine** and not on the SQL Server you are testing, otherwise it will come back as NTLM even if Kerberos is properly configured. This is due to per-server SID anti-spoofing added in Windows 2008, which makes all local connections use NTLM regardless of whether Kerberos is available.
 
+### SQL Server Management Studio
 You can run this interactively from SQL Server Management Studio.
 
+### SQLCMD
 You can run this from the command-line from SQLCMD:
 ```
 C:\Temp>sqlcmd -S SQLProd01 -E -Q "select auth_scheme from sys.dm_exec_connections where session_id=@@SPID"
@@ -19,3 +21,44 @@ NTLM
 (1 rows affected)
 ```
 
+### VBScript
+If neither of these options are available, you can copy the following script into Notepad and save as getAuthScheme.VBS.
+```
+'
+' Auth scheme VB script.
+' Run on a client machine, not the server.
+' If you run locally, you will always get NTLM even if Kerberos is properly enabled.
+'
+' USAGE:  CSCRIPT getAuthScheme.vbs tcp:SQLProd01.contoso.com,1433   ' explicitly specify DNS suffix, protocol, and port # ('tcp' must be lower case)
+' USAGE:  CSCRIPT getAuthScheme.vbs SQLProd01                        ' let the driver figure out the DNS suffix, protocol, and port #
+'
+Dim cn, rs, s
+s = WScript.Arguments.Item(0)
+Set cn = createobject("adodb.connection")
+'
+' Various connection strings depending on the driver/Provider installed on your machine
+' SQLOLEDB is selected as it is on all windows machines, but may have limitations, such as lack of TLS 1.2 support
+' Choose a newer provider or driver if you have it installed.
+'
+cn.open "Provider=SQLOLEDB;Data Source=" & s & ";Initial Catalog=master;Integrated Security=SSPI"          ' On all Windows machines
+'cn.open "Provider=SQLNCLI11;Data Source=" & s & ";Initial Catalog=master;Integrated Security=SSPI"        ' Newer
+'cn.open "Provider=MSOLEDBSQL;Data Source=" & s & ";Initial Catalog=master;Integrated Security=SSPI"       ' Latest, good for SQL 2012 and newer
+'cn.open "Driver={ODBC Driver 17 for SQL Server};Server=" & s & ";Database=master;Trusted_Connection=Yes"  ' Latest
+'
+' Run the query and display the results
+'
+set rs = cn.Execute("select auth_scheme from sys.dm_exec_connections where session_id=@@SPID")
+WScript.Echo "Auth scheme: " & rs(0)
+rs.close
+cn.close
+```
+
+Run from a command-prompt:
+
+```
+C:\Temp>cscript getAuthScheme.vbs SQLProd01
+Microsoft (R) Windows Script Host Version 5.812
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Auth scheme: NTLM
+```
