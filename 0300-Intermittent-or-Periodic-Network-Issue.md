@@ -1,5 +1,7 @@
 # 0300 Intermittent or Periodic Network Issue
 
+## in progress
+
 The network is mostly stable, but there are occasional issues with reliability (intermittent) or issues may happen at about the same time each day, week, or month (periodic).
 
 ### 0300.1 Typical Error Messages
