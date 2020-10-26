@@ -58,12 +58,12 @@ Use the following isolation steps to move backward from the SQL Server machine t
 Validate the service process (sqlserver.exe) is running in Task Manager. If you have multiple instances installed, you can check via SQL Server configuration Manager or services.msc. If it is not, try starting the instance. If it is a mirrored or clustered configuration, make sure you are on the primary/active node. Use the cluster manager for fail-over clusters or always-on clusters to make sure the resources are on-line. Validate whether the Application Event log, cluster logs, or the SQL Server ERRORLOG file indicates a fatal error that is actionable. If you cannot start the service, the Microsoft database engine team can assist.
 
 Validate the expected protocols are enabled in the SQL Server Configuration Manager and in the SQL Server ERRORLOG file (see sample below). If not, enable them and restart the SQL Server. TCP should always be enabled if remote connections are allowed.
-
-`2013-11-20 09:42:03.90 Server Server is listening on [ 'any' <ipv6> 1433].`  
-`2013-11-20 09:42:03.90 Server Server is listening on [ 'any' <ipv4> 1433].`  
-`2013-11-20 09:42:03.94 Server Server local connection provider is ready to accept connection on [ \\.\pipe\SQLLocal\KJ ].`  
-`2013-11-20 09:42:03.94 Server Server named pipe provider is ready to accept connection on [ \\.\pipe\MSSQL$KJ\sql\query ].`
-
+```
+2013-11-20 09:42:03.90 Server Server is listening on [ 'any' <ipv6> 1433].
+2013-11-20 09:42:03.90 Server Server is listening on [ 'any' <ipv4> 1433].
+2013-11-20 09:42:03.94 Server Server local connection provider is ready to accept connection on [ \\.\pipe\SQLLocal\KJ ].
+2013-11-20 09:42:03.94 Server Server named pipe provider is ready to accept connection on [ \\.\pipe\MSSQL$KJ\sql\query ].
+```
 In an SSMS, UDL, or ODBC Administrator connection, bypass the SQL Browser by specifying the server name in the following format: _tcp:SQLProd01.Contoso.com,1433_. By using the fully qualified name and tcp: and the port number, this should be the most reliable and resilient connection. Note: tcp: must be lower case. If this test works:
 * Validate SQL Browser is running. If SQL is the default instance listening on port 1433, it does not have to be running. You should be able to leave off the port number and have it still work.
 * If leaving off the tcp: prefix causes it to fail, you may be connecting via Named Pipes by default. You can validate by using _np:hostname\instancename_ as the server name.
@@ -89,10 +89,10 @@ The worst case scenario would be to stop the SQL Server Service and install a ne
 
 **0200.5.2. Firewall**
 In general, the firewall default behavior is to block the SQL Server and SQL Browser ports. If this is the case, remote connections will fail while local ones will succeed. Test by using TELNET or PORTQRY:
-
-	`TELNET SQLProd01 1433`  
-	`PORTQRY -n SQLPROD01 -p udp -e 1434`          SQL Browser uses UDP Port 1434
-
+```
+	TELNET SQLProd01 1433
+	PORTQRY -n SQLPROD01 -p udp -e 1434          SQL Browser uses UDP Port 1434
+```
 Make sure you checked which port SQL Server is listening on in the ERRORLOG file.  
 You may have to enable TELNET by adding it as a Windows Feature. This does not require a reboot. SQL Server must also be listening on TCP.  
 PORTQRY can be downloaded from the Microsoft download site.
@@ -117,11 +117,11 @@ Other confirming indicators:
 * A UDL cannot connect, nor can a connection made from the ODBC Administrator.
 This could be an outbound firewall rule.
 This could be bad default DNS suffixes. Try the fully qualified server name to test, e.g.
-
-	`TELNET SQLProd01 1433                     and    TELENET SQLProd01.Contoso.com 1433`  
-	`PORTQRY -n SQLPROD01 -p udp -e 1434       and    PORTQRY -n SQLPROD01.Contoso.com -p udp -e 1434`  
-	`PING SQLProd01                            and    PING SQLProd01.Contoso.com`
-
+```
+	TELNET SQLProd01 1433                     and    TELENET SQLProd01.Contoso.com 1433
+	PORTQRY -n SQLPROD01 -p udp -e 1434       and    PORTQRY -n SQLPROD01.Contoso.com -p udp -e 1434
+	PING SQLProd01                            and    PING SQLProd01.Contoso.com
+```
 This could be a TLS issue, e.g. the server uses TLS 1.2 and the client drivers have not been upgraded for it.  
 There could be a HOSTS file entry or a SQL Alias or a DNS Alias that directs the connection to another server. Use PING and TELNET. If they work and the driver fails, suspect a SQL Alias or TLS issue.
 
@@ -142,11 +142,11 @@ If only a particular application fails and a UDL file succeeds, then it may be a
 ### 0200.6 Advanced Isolation
 
 Capture a client and server network trace. You can use NETSH. For this situation, the following should suffice for a consistent issue:
-
-	`NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\mycap.etl`  
-	-reproduce the issue-  
-	`NETSH TRACE STOP`
-
+```
+	NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\mycap.etl
+	-reproduce the issue-
+	NETSH TRACE STOP`
+```
 *** run on both the client and server at the same time ***
 
 If on Windows 2012 R2 or windows 8.1 or later, you can use NETSH to trace network traffic between processes on the same machine. Make sure you force the tcp: protocol in the connection string.
