@@ -119,7 +119,7 @@ Almost all packets sent from client to server or server to client are responded 
 
 However, when uploading or downloading a large amount of data, the ACK packets may come after a series of data packets to help with flow control.
 
-The antivirus and filter drivers are very difficult to prove as the culprit. An empirical test is almost always required. Create an exception for the application or SQL Server in the antivirus and them monitor for 48 hours to see if the behavior improves. If an exception cannot be set, uninstall the device and reboot; disabling won't help as the driver will still get loaded. **Only do this as a last resort and if your edge protection is in place. Consult with your network admins.** If the situation improves, then you may want to work with the antivirus vendor to mitigate the issue. If it does not, perhaps there are other network filter drivers that could be the culprit. The Windows Networking team can help evaluate the network stack.
+The antivirus and filter drivers are very difficult to prove as the culprit. An empirical test is almost always required. Create an exception for the application or SQL Server in the antivirus and them monitor for 48 hours to see if the behavior improves. If an exception cannot be set, uninstall the device and reboot; disabling won't help as the driver will still get loaded. **Only do this as a last resort and if your edge protection is in place. Consult with your network security admins.** If the situation improves, then you may want to work with the antivirus vendor to mitigate the issue. If it does not, perhaps there are other network filter drivers that could be the culprit. The Windows Networking team can help evaluate the network stack.
 
 ### 0300.6 Empirical and Other Actions
 
