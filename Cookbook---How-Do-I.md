@@ -4,6 +4,9 @@ This page provides a tutorial on performing certain standard actions that are re
 [[Collect a Network Trace]]   
 Different ways to collect a network trace for different circumstances.
 
+[[Collect the Connectivity Ring Buffer]]
+Get a history of logins from the SQL Server.
+
 [[Determine If I Am Connected to SQL Server using Kerberos Authentication]]  
 Different methods to determine your authentication type. Kerberos is required for delegated credentials to work.
 
