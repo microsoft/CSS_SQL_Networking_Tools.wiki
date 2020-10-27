@@ -131,6 +131,6 @@ Run on the client and server machines at the same time. If the application is a 
 1. Clear tickets on each server: KLIST -li 0x3e7 purge       (Note: Please type the command and do not use copy/paste into the command-line. The dash may get converted to a hyphen and break the command. KLIST is case-sensitive.)
 1. **Reproduce the issue.**
 1. Stop the PSR.EXE recording.
-1. Stop the network captures and save with a meaningful name, e.g. SQLProd01.netmon.cap. For NETSH: NETSH TRACE STOP
+1. Stop the network captures and save with a meaningful name, e.g. SQLProd01.netmon.cap. For NETSH: NETSH TRACE STOP. Wait for the command prompt to reappear. Do not close the command window until this happens.
 1. Copy the NETLOGON log (c:\windows\debug\netlogon.log) and rename to a meaningful name, e.g. SQLProd01.netlogon.log.
 1. Disable logging: NLTEST /DBFLAG:0x0
