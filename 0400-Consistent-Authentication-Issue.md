@@ -116,7 +116,7 @@ If the domain name is not specified, then it is a failing SQL login. If it is sp
 The two main causes for this message are either (a) the database requested is off-line or otherwise not available or (b) the user does not have permissions to the requested database. In either case, this is generally an internal SQL permissions issue and not related to issues with NTLM or Kerberos infrastructure.
 
 ### 0400.7 Get a Security Network Capture
-The following is if you want to Engage Microsoft to assist with troubleshooting. This is a combination of network capture, Problem Steps Recorder (PSR.EXE) capture, and NETLOGON capture.
+The following is if you want to engage Microsoft to assist with troubleshooting. This is a combination of network capture, Problem Steps Recorder (PSR.EXE) capture, and NETLOGON capture.
 
 Run on the client and server machines at the same time. If the application is a 3-tier or n-tier architecture, run on intermediate servers, as well.
 
