@@ -30,7 +30,7 @@ The initial goal is to try to isolate which of the moving parts is causing the p
 * The web server connects to SQL Server 2014 (SQLProd01.FABRIKAM.COM\Accounting on port 1433) using the SqlClient .NET 4.6.2 Provider and delegates the user credentials to SQL Server via integrated security.
 * The SQL Server service account is FABRIKAM\SQL_SVC_01.
 
-**0400.3.3 Collect the SPN information based on the service accounts identified in the description. e.g.
+**0400.3.3** Collect the SPN information based on the service accounts identified in the description. e.g.
 ```
 SETSPN -L CONTOSO\WEB_SVC > c:\temp\spns.txt             > creates a new file
 SETSPN -L FABRIKAM\SQL_SVC_01 >> c:\temp\spns.txt        >> appends to a file
@@ -46,3 +46,20 @@ then this is an Active Directory issue. The domain controller cannot be contacte
 
 If you need assistance, the Microsoft Active Directory team can assist in diagnosing this issue.
 
+### 0400.5 Login Error Codes
+If you are troubleshooting a Login Failed error message, the SQL Server ERRORLOG file can give more information in the SQL State value with Error 184456 (Login Failed).
+
+| State | Description |
+| ----: | :---------- |
+| 1 | Error information is not available. This state usually means you do not have permission to receive the error details. Contact your SQL Server administrator for more information. |
+| 2 | User ID is not valid. |
+| 5 | User ID is not valid. |
+| 6 | An attempt was made to use a Windows login name with SQL Server Authentication. |
+| 7 | Login is disabled, and the password is incorrect. |
+| 8 | The password is incorrect. |
+| 9 | Password must be changed. |
+| 11 | Login is valid, but server access failed. One possible cause of this error is when the Windows user has access to SQL Server as a member of the local administrators group, but Windows is not providing administrator credentials. To connect, start the connecting program using the Run as administrator option, and then add the Windows user to SQL Server as a specific login. |
+| 12 | Login is valid login, but server access failed. |
+| 18 | Password must be changed. |
+
+These errors should be relatively easy to correct.
