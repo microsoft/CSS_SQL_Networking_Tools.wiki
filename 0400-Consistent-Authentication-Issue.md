@@ -46,7 +46,7 @@ then this is an Active Directory issue. The domain controller cannot be contacte
 
 If you need assistance, the Microsoft Active Directory team can assist in diagnosing this issue.
 
-### 0400.5 Login Error Codes
+### 0400.5 Login Failed Error Codes
 If you are troubleshooting a Login Failed error message, the SQL Server ERRORLOG file can give more information in the SQL State value with Error 184456 (Login Failed).
 
 | State | Description |
@@ -63,3 +63,52 @@ If you are troubleshooting a Login Failed error message, the SQL Server ERRORLOG
 | 18 | Password must be changed. |
 
 These errors should be relatively easy to correct.
+
+### 0400.6 Special Login Failed Errors
+
+**0400.6.1 Login Failed for user '' (empty string)**
+Empty string means that SQL tried to hand-off the credentials to LSASS but there was some problem. Either LSASS was not available or the domain controller could not be contacted. You may also see the corresponding SSPI error codes logged as noted in section **0400.4** above.:
+
+SSPI handshake failed with error code 0x80090311 while establishing a connection with integrated security; the connection has been closed.  
+SSPI handshake failed with error code 0x80090304 while establishing a connection with integrated security; the connection has been closed.
+
+These codes translate as following:
+
+Error -2146893039 (0x80090311): No authority could be contacted for authentication.  
+Error -2146893052 (0x80090304): The Local Security Authority cannot be contacted.
+
+You may also see a NETLOGON event posted in the System event log on the SQL machine. e.g.  
+> Source: NETLOGON  
+> Date: 8/12/2012 8:22:16 PM  
+> Event ID: 5719  
+> Task Category: None  
+> Level: Error  
+> Keywords: Classic  
+> User: N/A  
+> Computer: SQLProd01  
+> Description:  
+> This computer was not able to set up a secure session with a domain controller in domain NORTHAMERICA due to the following:
+> The remote procedure call was cancelled. This may lead to authentication problems. Make sure that this computer is connected to the network. If the problem persists, please contact your domain administrator.
+
+You can take the offending DC off-line or use NLTEST.EXE to switch DCs on the fly.
+
+The query the DC: NLTEST /SC_QUERY:CONTOSO  
+To change the DC: NLTEST /SC_RESET:CONTOSO\DC03
+
+If you need assistance, the Microsoft Active Directory team can assist in diagnosing this issue.
+
+**0400.6.2 Login Failed for user '(null)'**
+This means that LSASS was not able to decrypt the security token using the SQL Server service account credentials. The main reason for this is that the SPN is associated with the wrong account.
+
+SETSPN -X and -Q are good commands to check for duplicate or misplaced SPNs.
+
+You can also download the [Kerberos Configuration Manager](https://techcommunity.microsoft.com/t5/sql-server/released-microsoft-kerberos-configuration-manager-for-sql-server/ba-p/385744).  
+Also: <https://support.microsoft.com/en-us/help/2985455/kerberos-configuration-manager-for-sql-server-is-available>
+
+**0400.6.3 Login failed for user 'NT AUTHORITY\ANONYMOUS LOGIN'**
+There are at least three scenarios for this issue:
+1. The application using NTLM credentials and trying to do a double-hop. For double-hop, if on the same machine, you can set the DisableLoopback or BackConnectionHostNames registry values. If you intend on using Kerberos, then the SPN may be specifying the wrong server name, DNS-suffix, or port number, or you may have to create an SPN. The service account may not be trusted for delegation. The user account may be marked as Sensitive in Active Directory. There are many more reasons why Kerberos may not function as intended.
+1. If no double-hop is involved, then it could also mean that there are Duplicate or misplaced SPNs and the client is running as LocalSystem or other machine account that gets NTLM credentials instead of Kerberos credentials.
+1. The Local Security Policy | Security Options | Network Security can be configured not to use the machine account for local accounts going off-box; it would use Anonymous credentials instead.
+
+
