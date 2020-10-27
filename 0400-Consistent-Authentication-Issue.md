@@ -66,7 +66,7 @@ These errors should be relatively easy to correct.
 
 ### 0400.6 Special Login Failed Errors
 
-**0400.6.1 Login Failed for user '' (empty string)**
+**0400.6.1 Login Failed for user '' (empty string)**  
 Empty string means that SQL tried to hand-off the credentials to LSASS but there was some problem. Either LSASS was not available or the domain controller could not be contacted. You may also see the corresponding SSPI error codes logged as noted in section **0400.4** above.:
 
 SSPI handshake failed with error code 0x80090311 while establishing a connection with integrated security; the connection has been closed.  
@@ -97,7 +97,7 @@ To change the DC: NLTEST /SC_RESET:CONTOSO\DC03
 
 If you need assistance, the Microsoft Active Directory team can assist in diagnosing this issue.
 
-**0400.6.2 Login Failed for user '(null)'**
+**0400.6.2 Login Failed for user '(null)'**  
 This means that LSASS was not able to decrypt the security token using the SQL Server service account credentials. The main reason for this is that the SPN is associated with the wrong account.
 
 SETSPN -X and -Q are good commands to check for duplicate or misplaced SPNs.
@@ -105,10 +105,32 @@ SETSPN -X and -Q are good commands to check for duplicate or misplaced SPNs.
 You can also download the [Kerberos Configuration Manager](https://techcommunity.microsoft.com/t5/sql-server/released-microsoft-kerberos-configuration-manager-for-sql-server/ba-p/385744).  
 Also: <https://support.microsoft.com/en-us/help/2985455/kerberos-configuration-manager-for-sql-server-is-available>
 
-**0400.6.3 Login failed for user 'NT AUTHORITY\ANONYMOUS LOGIN'**
+**0400.6.3 Login failed for user 'NT AUTHORITY\ANONYMOUS LOGIN'**  
 There are at least three scenarios for this issue:
 1. The application using NTLM credentials and trying to do a double-hop. For double-hop, if on the same machine, you can set the DisableLoopback or BackConnectionHostNames registry values. If you intend on using Kerberos, then the SPN may be specifying the wrong server name, DNS-suffix, or port number, or you may have to create an SPN. The service account may not be trusted for delegation. The user account may be marked as Sensitive in Active Directory. There are many more reasons why Kerberos may not function as intended.
 1. If no double-hop is involved, then it could also mean that there are Duplicate or misplaced SPNs and the client is running as LocalSystem or other machine account that gets NTLM credentials instead of Kerberos credentials.
 1. The Local Security Policy | Security Options | Network Security can be configured not to use the machine account for local accounts going off-box; it would use Anonymous credentials instead.
 
+**0400.6.4 Login failed for 'username' or 'domain\username'**  
+If the domain name is not specified, then it is a failing SQL login. If it is specified, then it is a failing Windows Integrated login.
+The two main causes for this message are either (a) the database requested is off-line or otherwise not available or (b) the user does not have permissions to the requested database. In either case, this is generally an internal SQL permissions issue and not related to issues with NTLM or Kerberos infrastructure.
 
+### 0400.7 Get a Security Network Capture
+The following is if you want to Engage Microsoft to assist with troubleshooting. This is a combination of network capture, Problem Steps Recorder (PSR.EXE) capture, and NETLOGON capture.
+
+Run on the client and server machines at the same time. If the application is a 3-tier or n-tier architecture, run on intermediate servers, as well.
+
+1. Install NETMON or WIRESHARK on all affected machines, or you can use the built-in NETSH command (Windows 2008 or newer). No reboot is required.
+1. Enable NETLOGON debug logging on the client and all servers: NLTEST /DBFLAG:2080FFFF
+1. If possible, do ONE of the following: (a) reboot the client machine, (b) have the user log off and back on again, or (c) close the client application and re-open it.
+1. On the client, start the Problem Steps Recorder (psr.exe) and click "Start Record". This will accurately capture all user actions that lead up to the problem and save to a ZIP file at the end.
+1. Start the network capture on all machines. If using NETSH, use: NETSH TRACE START CAPTURE=YES TRACEFILE=C:\TEMP\%computername%.ETL (use an appropriate file/path name).
+1. Flush the DNS cache on all machines: IPCONFIG /FLUSHDNS
+1. Clear the NETBIOS cache on all machines: NBTSTAT /RR
+1. Purge client Kerberos tickets: KLIST purge
+1. Clear tickets on each server: KLIST -li 0x3e7 purge       (Note: Please type the command and do not use copy/paste into the command-line. The dash may get converted to a hyphen and break the command. KLIST is case-sensitive.)
+1. **Reproduce the issue.**
+1. Stop the PSR.EXE recording.
+1. Stop the network captures and save with a meaningful name, e.g. SQLProd01.netmon.cap. For NETSH: NETSH TRACE STOP
+1. Copy the NETLOGON log (c:\windows\debug\netlogon.log) and rename to a meaningful name, e.g. SQLProd01.netlogon.log.
+1. Disable logging: NLTEST /DBFLAG:0x0
