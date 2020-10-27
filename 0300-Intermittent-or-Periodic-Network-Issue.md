@@ -123,5 +123,47 @@ The antivirus and filter drivers are very difficult to prove as the culprit. An 
 
 ### 0300.6 Empirical and Other Actions
 
+**0300.6.1 Ephemeral Ports**
+Running out of ephemeral ports is a relatively common cause of intermittent connection timeouts, especially if you do not see the SYN packet go on the wire.
+
+For incoming requests on the server, ports, such as 80 or 1433, etc., can take up to 64K incoming connections per client IP address and are generally "unlimited" for all practical purposes. For outbound connections, on the other hand, the number of ports is limited and is shared between all server connections.
+
+For Windows 2003 and XP, the default outbound port range is from port 1025 to 5000 (3975 ports).
+
+For windows Vista, 2008, and later, the default range is from port 49152 to 65535 (2^16 = 16384 ports).
+
+Normally, ports are held for 4 minutes (240 seconds) by the operating system before they are recycled and allowed to be re-used by applications. The reason for this is to prevent port spoofing by malicious software or accidental redirection of a new connection to the previous holder of that port. Because of this delay, on Windows 2003, a client application can make just 17 connections/sec to SQL Server and the outbound port range will be exhausted in just under 4 minutes. For windows Vista, that number rises to 68 connections/sec.
+
+For applications, such as IIS, there could be one outgoing port to SQL Server per HTTP client. For a busy web server, running out of outbound ports is a very real possibility when the load is high. A web farm can mitigate this.
+
+**0300.6.2 Low Kernel Memory**
+On the low kernel memory front, in SQL Server Management Studio, check Maximum Server Memory in Server Properties pane. The default is 2147483647MB, which means the SQL server can starve the OS of memory. It's best to set this to about 4GB-8GB less than the physical memory on the machine; less if there are multiple instances or IIS or some other app server also runs on the machine.
+
+**0300.6.3 Disable Offloading**
+For testing purposes, you can disable some off-loading via an Admin command prompt:
+```
+	netsh int tcp set global chimney=disabled
+	netsh int tcp set global rss=disabled
+	netsh int tcp set global NetDMS=disabled
+	netsh int tcp set global autotuninglevel=disabled
+```
+Do not keep these setting disabled long term unless they alleviate an issue. They should be enabled by default on Windows 2008 and later.
+
+For other offloading, you have to go to the network adapter properties to view and disable them.
+
+**0300.6.4 VMWARE Network Buffer Issue**
+The ESX host that contains the VM has a small network buffer that can cause reliability issues if there is a burst in traffic. The following VMWare article shows how to increase the buffer size. No reboot is required. This must be done on the ESX host machine, not the VM.
+
+	<https://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2039495>
+	
+In addition, try moving the VMs to a different ESX host server or move the client and server to the same ESX host server and see whether the problem goes away. If it does, then it is a base network issue.
+
+
+**0300.6.5 VMWARE Snapshots**
+Check for VMWare Snapshots happening at the time of the error and disable them.
+
+**0300.6.6 Receive Side Scaling (RSS) Disabled on the Host Machine**
+With RSS disabled, the host will only use a single CPU to process all network requests. This could spike the CPU to 100%, causing issues, even if the other CPUs (and overall CPU) levels are low.
+
 
 
