@@ -42,14 +42,14 @@ Please perform the initial data collection and narrowing steps: [[0100 Initial D
 
 Review the public troubleshooting documents listed in section [[0015 Self-Help Articles]].
 
-### 0300.5 Order of Troubleshooting
+### 0300.5 Order of Troubleshooting  
 In general, troubleshooting should be data driven, which may give way to empirical tests in a more focused context. If the issue is very intermittent and network traces will be difficult to capture, then the empirical methods may be applied first.
 
-**0300.5.1 Collect Network Traces on Client and Server**
+**0300.5.1 Collect Network Traces on Client and Server**  
 [[Collect a Network Trace]]
 
-**0300.5.2 Run SQL Server Network Analyzer**
-[[SQL Network Analyzer (SQLNA)|SQLNA]]
+**0300.5.2 Run SQL Server Network Analyzer**  
+[[SQL Network Analyzer (SQLNA)|SQLNA]]  
 [[SQL Network Analyzer UI (SQLNAUI)|SQLNAUI]]
 
 Process client and server traces separately. If you have chained traces, process these at the same time if you have enough memory (files equal to max 80% of computer memory).
@@ -60,13 +60,13 @@ Try to locate matched conversations in the client trace and the server trace. Ge
 
 Examine how the conversations end in NETMON or WireShark. Do the client and server agree on the same thing or do they tell a different story?
 
-**0300.5.3 Connection Closed During SSL Handshake**
+**0300.5.3 Connection Closed During SSL Handshake**  
 In the ServerHello packet, if the Cipher Suite used is a Diffie-Hellman suite (TLS_DHE...) and traffic is between Windows 2012 or earlier and Windows 2016 or later, then there was a change in this algorithm starting with Windows 2016 security patches. You should disable this group of cipher suites.  
 <https://docs.microsoft.com/en-us/troubleshoot/windows-server/identity/apps-forcibly-closed-tls-connection-errors>
 
 If the connection is closed after the ClientHello, then check if there is a TLS 1.0/TLS 1.2 mismatch between client and server. If they are the same check the enabled Cipher Suites on both machines and enabled hashes.
 
-**0300.5.4 Dropped Packets**
+**0300.5.4 Dropped Packets**  
 Look at the tail end of the matched conversations. If one has a number of retransmitted packets (or 10 Keep-Alive packets 1-second apart) followed by an ACK+RESET and the other does not or one reports a timely response and the other sees it delayed and closes or resets the conversation, this is indicative of a network device having a problem and dropping or delaying packets. You may also see the client report indicate the server reset the conversation and the server report indicate the client reset the conversation. This is due to a bad switch or router closing the connection from the middle, and they can sometimes be configured to do so if they detect the connection has been idle for a while - often ignoring Keep-Alive packets.
 
 **0300.5.5 Both the Server Trace and the Client Trace agree the issue is on the client**
@@ -82,16 +82,16 @@ NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\mycap.etl
 ```	
 Suggested BID Trace commands can be found in the Cookbook section. Remember to run the NETSH trace and the BID trace at the same time.
 
-**0300.5.6 Both the SQL trace and the Client trace agree the issue is on the server**
+**0300.5.6 Both the SQL trace and the Client trace agree the issue is on the server**  
 If both issues show a delay or non-response on the server, or if the server closes the connection at an unexpected point in the login sequence, or if the server closes a number of connections at the same time, then this indicates there are some problems on the server. The most likely cause is poor server performance or high MAXDOP and large, parallel queries and blocking. These can cause thread starvation, preventing a login request being handled in a timely manner, especially if you see a lot of connection timeouts end at the same time and the LoginAck column says 'Late'. The SQL ERRORLOG file may show IO operations taking longer than 15 seconds, which is another indicator of performance issues. In the network trace, you may also see a number of conversations in the Reset report of 6 frames or fewer, indicating perhaps the TCP 3-way handshake may not have completed.
 
-[[Collect the Connectivity Ring Buffer]]
+[[Collect the Connectivity Ring Buffer]]  
 Run the Connectivity Ring Buffer query and paste the results into Excel. Since this is a historical list, it can be run after the issue occurs, but for a busy server, it may wrap around fairly quickly. For a slow server, it may have data for a couple of days.
 
 If your application uses Multiple Active Resultsets (MARS), it will end in a RESET as part of the closing sequence. This is benign if the SMP:FIN and ACK+FIN packets have already been sent from the client. The server's SMP:FIN packet will arrive after the ACK+FIN from the client and Windows will issue an ACK+RESET and then a RESET for any additional server responses as part of the connection closing sequence.
 
-**0300.5.7 Connection Pooling**
-Connection Pooling (actually, the lack thereof) can be a bad offender in intermittent connection issues. Not only can it run the client out of out-bound ports, but it can also overload the server and cause the server to reject incoming connection requests. The best thing to do is to have the application developer use Connection Pooling in their application. It is ON by default in .NET and web applications, so it's possible they may have turned it off for some reason. Do not implement your own pooling mechanism; this is highly discouraged as almost all custom pooling implementations are broken somehow; don't even go there.
+**0300.5.7 Connection Pooling**  
+Connection Pooling (actually, the lack thereof) can be a bad offender in intermittent connection issues. Not only can it run the client out of out-bound ports, but it can also overload the server and cause the server to reject incoming connection requests. The best thing to do is to have the application developer use Connection Pooling in their application. It is ON by default in .NET and web applications, so it's possible they may have turned it off for some reason. Do not implement your own pooling mechanism; this is highly discouraged as almost all custom pooling implementations are broken somehow; it's better to use the built-in pooling mechanism.
 
 Lack of connection pooling will show as a large number of TIME_WAIT status codes in the NETSTAT output compared to ESTABLISHED connections.
 
@@ -99,22 +99,22 @@ If connection pooling is being used, conversations in the network trace should b
 
 The Ephemeral Port report will show the number of new connections over the lifetime of the trace. You can judge the connection rate by the number of connections per second.
 
-**0300.5.8 NETSTAT**
+**0300.5.8 NETSTAT**  
 Run an Administrative command prompt and then: NETSTAT -abon > c:\ports.txt
 
 The file will contain a list of all inbound ports and all outgoing ports, their numbers, and Process ID and names of applications owning the ports. You can use this to see the worst offenders and whether the port limit is being reached. Turn on the Status Bar in Notepad and turn off Word Wrap. The status bar will give a line count. You can divide by 2 to get an approximate port usage.
 
-**0300.5.9 TcpTimedWaitDelay and MaxUserPort**
+**0300.5.9 TcpTimedWaitDelay and MaxUserPort**  
 If application is running out of outbound ports and you cannot make any changes to the application right away, you can decrease the TcpTimedWaitDelay from 240 to as low as 30 seconds, thus allowing outbound ports to recycle faster. For windows 2003 and later, you can also increase the MaxUserPort setting. For Windows Vista and later, you set this via the NETSH command. This course of action does not eliminate the inefficiencies of not pooling connections or non-pooled background connections and the developer should be highly encouraged to change their application.
 
 For Windows 2008 and later, the default range has been increased from about 4000 ephemeral ports to 16K ports, by default.
 
-**0300.5.10 RESET vs ACK+RESET**
+**0300.5.10 RESET vs ACK+RESET**  
 ACK+RESET is typically seen when the application aborts a connection. This is to inform the server to stop sending immediately. However, if the server is in the middle of transmitting, a packet or two may arrive at the client after the ACK+RESET is sent. Since the port is now closed, the operating system sends a RESET packet. This also happens if packets arrive after the ACK+FIN Packet that aren't part of the normal closing handshake.
 
 Some 3rd-party drivers will also send a RESET packet to close the connection instead of an ACK+FIN. Some probe connections will also do this.
 
-**0300.5.11 Antivirus or Network Filter Driver**
+**0300.5.11 Antivirus or Network Filter Driver**  
 Almost all packets sent from client to server or server to client are responded to with an ACK packet going in the opposite direction. The TCP.SYS layer generates the ACK. If a packet is received on the client and the client trace shows it coming in but no ACK is returned to the server, this is a good indication that the Antivirus or some other network filter driver has "eaten" the packet or held on to it for a long time [past the end of the network trace]. Likewise, if the server trace shows a packet coming in from a client but no ACK is sent back to the client; this indicates the server Antivirus may be an issue.
 
 However, when uploading or downloading a large amount of data, the ACK packets may come after a series of data packets to help with flow control.
@@ -123,7 +123,7 @@ The antivirus and filter drivers are very difficult to prove as the culprit. An 
 
 ### 0300.6 Empirical and Other Actions
 
-**0300.6.1 Ephemeral Ports**
+**0300.6.1 Ephemeral Ports**  
 Running out of ephemeral ports is a relatively common cause of intermittent connection timeouts, especially if you do not see the SYN packet go on the wire.
 
 For incoming requests on the server, ports, such as 80 or 1433, etc., can take up to 64K incoming connections per client IP address and are generally "unlimited" for all practical purposes. For outbound connections, on the other hand, the number of ports is limited and is shared between all server connections.
@@ -136,10 +136,10 @@ Normally, ports are held for 4 minutes (240 seconds) by the operating system bef
 
 For applications, such as IIS, there could be one outgoing port to SQL Server per HTTP client. For a busy web server, running out of outbound ports is a very real possibility when the load is high. A web farm can mitigate this.
 
-**0300.6.2 Low Kernel Memory**
+**0300.6.2 Low Kernel Memory**  
 On the low kernel memory front, in SQL Server Management Studio, check Maximum Server Memory in Server Properties pane. The default is 2147483647MB, which means the SQL server can starve the OS of memory. It's best to set this to about 4GB-8GB less than the physical memory on the machine; less if there are multiple instances or IIS or some other app server also runs on the machine.
 
-**0300.6.3 Disable Offloading**
+**0300.6.3 Disable Offloading**  
 For testing purposes, you can disable some off-loading via an Admin command prompt:
 ```
 	netsh int tcp set global chimney=disabled
@@ -151,7 +151,7 @@ Do not keep these setting disabled long term unless they alleviate an issue. The
 
 For other offloading, you have to go to the network adapter properties to view and disable them.
 
-**0300.6.4 VMWARE Network Buffer Issue**
+**0300.6.4 VMWARE Network Buffer Issue**  
 The ESX host that contains the VM has a small network buffer that can cause reliability issues if there is a burst in traffic. The following VMWare article shows how to increase the buffer size. No reboot is required. This must be done on the ESX host machine, not the VM.
 
 <https://kb.vmware.com/selfservice/microsites/search.do?language=en_US&cmd=displayKC&externalId=2039495>
@@ -159,10 +159,10 @@ The ESX host that contains the VM has a small network buffer that can cause reli
 In addition, try moving the VMs to a different ESX host server or move the client and server to the same ESX host server and see whether the problem goes away. If it does, then it is a base network issue.
 
 
-**0300.6.5 VMWARE Snapshots**
+**0300.6.5 VMWARE Snapshots**  
 Check for VMWare Snapshots happening at the time of the error and disable them.
 
-**0300.6.6 Receive Side Scaling (RSS) Disabled on the Host Machine**
+**0300.6.6 Receive Side Scaling (RSS) Disabled on the Host Machine**  
 With RSS disabled, the host will only use a single CPU to process all network requests. This could spike the CPU to 100%, causing issues, even if the other CPUs (and overall CPU) levels are low.
 
 
