@@ -4,15 +4,7 @@ This page lists known issues grouped by category.
 ### 0420.1 Issues with a SQL Login
 | Hypothesis | More Information |
 | :--------- | :--------------- |
-| The connection string contains a bad password | All providers will return some variation of this message: Login failed for user 'userx'.
-
-The SQL ERRORLOG will contain: Login failed for user 'userx'. Reason: Password did not match that for the login provided.
-
-Use the correct password in the connection string or use a different account if you cannot remember the password.
-
-If the application is SQL Server Integration Services (SSIS), there may be multiple levels of Configuration file for the job, which may override the Connection Manager settings for the package. You may want to engage an SSIS SME to help debug where the connection string is coming from.
-
-If the application was written by your company and the connection string is programmatically generated, then engage the development team to resolve the issue. As a temporary work-around, hard-code the connection string and test. Use a UDL file or a script to prove a connection is possible with a hard-coded connection string. |
+| The connection string contains a bad password | All providers will return some variation of this message: Login failed for user 'userx'.<br/><br/>The SQL ERRORLOG will contain: Login failed for user 'userx'. Reason: Password did not match that for the login provided.<br/><br/>Use the correct password in the connection string or use a different account if you cannot remember the password.<br/><br/>If the application is SQL Server Integration Services (SSIS), there may be multiple levels of Configuration file for the job, which may override the Connection Manager settings for the package. You may want to engage an SSIS SME to help debug where the connection string is coming from.<br/><br/>If the application was written by your company and the connection string is programmatically generated, then engage the development team to resolve the issue. As a temporary work-around, hard-code the connection string and test. Use a UDL file or a script to prove a connection is possible with a hard-coded connection string. |
 | The connection string contains an invalid user name | All providers will return some variation of this message: Login failed for user 'userx'.
 
 The SQL ERRORLOG will contain: Login failed for user 'userx'. Reason: Could not find a login matching the name provided.
