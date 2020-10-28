@@ -36,6 +36,7 @@ Most issues fall into one of a few types. It is important to determine which cat
 * [[0200 Consistent Network Issue]]
 * [[0300 Intermittent or Periodic Network Issue, including connection timeouts|0300 Intermittent or Periodic Network Issue]]
 * [[0400 Consistent Authentication Issue]]
+* [[0420 Reasons for Consistent Auth Issues]]
 * [[0500 Intermittent or Periodic Authentication Issue]]
 * [[0600 Credential Delegation (double-hop) Issue|0600 Credential Delegation Issue]]
 * [[0700 Driver Install Checking]]
