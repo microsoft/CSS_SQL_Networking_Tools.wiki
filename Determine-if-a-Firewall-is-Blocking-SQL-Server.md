@@ -17,7 +17,7 @@ If TELENET succeeds, you will be presented with a blank console window.
 
 ### Testing with PowerShell
 ```
-TEST-NETCONNECTION SQLPROD01 -port 1433
+Test-NetConnection SQLPROD01 -port 1433
 
 WARNING: Name resolution of SQLPROD01 failed
 
@@ -27,7 +27,7 @@ InterfaceAlias :
 SourceAddress  :
 PingSucceeded  : False
 
-TEST-NETCONNECTION localhost -port 1433
+Test-NetConnection localhost -port 1433
 
 ComputerName     : localhost
 RemoteAddress    : ::1
