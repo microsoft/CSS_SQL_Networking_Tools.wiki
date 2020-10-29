@@ -17,14 +17,15 @@ Examples:
      SQLNA c:\temp\mytrace.cap /sql 10.0.0.2,1433     ... hints at SQL Server
 
 Supported file formats:  NETMON 2.x, PCAP, PCAPNG, ETL.  (ETL files must end with .ETL)
-Supported link types:    Ethernet, WiFi, NDIS
+Supported link types:    Ethernet, WiFi, NDIS,
+                         Linux Cooked Capture
 ```
 Note: **SQL Network Analyzer only analyzes TCP traffic**, not Named Pipes or Shared Memory. The client and server need to be on different machines for conversations to show in the network trace.
 
 ### Installation
 
 This is a C# application and requires the full .NET 4.x framework on Windows.
-Download the SQLNA.EXE executable to a folder of your choice. It is ready to use.
+Download the SQLNA.EXE and SQLNAUI.EXE executables to a folder of your choice. It is ready to use.
 
 ### Graphical Command Builder
 
