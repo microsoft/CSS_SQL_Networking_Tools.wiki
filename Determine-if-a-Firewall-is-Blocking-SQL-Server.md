@@ -13,7 +13,7 @@ TELNET SQLPROD01 1433
 ---------------------------
 Connecting To SQLPROD01...Could not open connection to the host, on port 1433: Connect failed
 ```
-If TELENET succeeds, you will presented with a blank console window.
+If TELENET succeeds, you will be presented with a blank console window.
 
 ### Testing with PowerShell
 ```
