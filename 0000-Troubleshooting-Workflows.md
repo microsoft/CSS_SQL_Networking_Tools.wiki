@@ -39,6 +39,8 @@ Most issues fall into one of a few types. It is important to determine which cat
 * [[0420 Reasons for Consistent Auth Issues]]
 * [[0500 Intermittent or Periodic Authentication Issue]]
 * [[0600 Credential Delegation (double-hop) Issue|0600 Credential Delegation Issue]]
+* [[0650 SQL Server Linked Server Delegation Issues]]
+* [[0660 Other Linked Server Back-end Databases]]
 * [[0700 Driver Install Checking]]
 
 ### Disclaimer
