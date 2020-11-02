@@ -25,7 +25,7 @@ This page lists known issues grouped by category.
 
 | Hypothesis | More Information |
 | :--------- | :--------------- |
-|  |  |
+| Bad Server Name in Connection String | SQLOLEDB and SQLNCLI11 OLE DB Providers over TCP or Named Pipes return:<br/>   Login failed for user 'userx'.    - when using a SQL login<br/>   Login failed for user 'CONTOSO\user1'. - when using a Windows login<br/>The SQL Server and ODBC Driver 13 ODBC Drivers return: Login failed for user 'CONTOSO\user1'.<br/>The SqlClient .NET Provider returns:<br/>   Login failed for user ''.     -when using TCP and a SQL login or a Windows login<br/>   Login failed for user 'CONTOSO\user1'.    - when using Named Pipes and a SQL login or a Windows login<br/><br/>In the ERRORLOG, you should see the reason:<br/>   Login failed for user 'userx'. Reason: Could not find a login matching the name provided.<br/>or<br/>   Login failed for user 'CONTOSO\USER1'. Reason: Could not find a login matching the name provided.<br/><br/>To resolve this issue, the customer needs to validate the server is the intended server. If not, correct the connection string. If it is, then add the login to the database or, if a windows login, add to a local group or domain group that is allowed to connect to the database. |
 |  |  |
 
 ### 0420.4 Issues with local Windows permissions or Policy settings
