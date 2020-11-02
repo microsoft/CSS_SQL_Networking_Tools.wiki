@@ -66,16 +66,14 @@ The system event log will have various events, such as KERBEROS, LSA, and NETLOG
 
 In some cases, this may happen on the SQL Server. Check the logs on that machine, as well.
 
-> Source: NETLOGON
-> Date: 8/12/2012 8:22:16 PM
-> Event ID: 5719
-> Task Category: None
-> Level: Error
-> Keywords: Classic
-> User: N/A
-> Computer: SQLPROD01
-> Description:
-> **This computer was not able to set up a secure session with a domain controller in domain CONTOSO due to the following: 
-> The remote procedure call was cancelled. 
-> This may lead to authentication problems. Make sure that this computer is connected to the network. If the problem persists, please contact your domain administrator.
+> Source: NETLOGON  
+> Date: 8/12/2012 8:22:16 PM  
+> Event ID: 5719  
+> Task Category: None  
+> Level: Error  
+> Keywords: Classic  
+> User: N/A  
+> Computer: SQLPROD01  
+> Description:  
+> **This computer was not able to set up a secure session with a domain controller in domain CONTOSO due to the following: The remote procedure call was cancelled. This may lead to authentication problems. Make sure that this computer is connected to the network. If the problem persists, please contact your domain administrator.
 
