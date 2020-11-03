@@ -1,5 +1,5 @@
 # 0420 Reasons for Consistent Auth Issues
-This page lists known issues grouped by category.
+This page lists known issues grouped by category. Some items may appear in more than one category.
 
 ### 0420.1 Issues with a SQL Login
 
