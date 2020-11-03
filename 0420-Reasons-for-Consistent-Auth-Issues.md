@@ -70,6 +70,26 @@ This page lists known issues grouped by category. Some items may appear in more 
 
 | Hypothesis | More Information |
 | :--------- | :--------------- |
+| Missing SPN | Will cause NTLM credentials to be used. In delegation scenarios, it will result in a Login Failed for user: 'NT AUTHORITY\ANONYMOUS LOGON'. |
+| SPN on Wrong Account | This will result in an SSPI Context error. Use SETSPN -Q spnName to locate the SPN and its current account. Use SETSPN -D and SETSPN -A to migrate it to the correct account. |
+| Duplicate SPN | This will result in an SSPI Context error. Use SETSPN -Q spnName to locate the SPN and its current accounts. Use SETSPN -D to remove the SPN from the incorrect account. |
+| Not Trusted for Delegation | In a double-hop scenario, the service account of the mid-tier service must be Trusted for Delegation in Active Directory. |
+| Sensitive Account | Some accounts may be marked as Sensitive in Active Directory. These accounts cannot be delegated to another service in a double-hop scenario. |
+| User Belongs to Many Groups | If using Kerberos over UDP, the entire security token must fit within a single packet. Users that belong to a lot of groups will have a larger security token than those that belong to fewer group. If using Kerberos over TCP, you can increase the MaxTokenSize setting.<br/><https://docs.microsoft.com/en-us/archive/blogs/shanecothran/maxtokensize-and-kerberos-token-bloat> |
+| Expired Tickets | Kerberos tickets usually have a lifetime of about 10 hours and should be automatically renewed. Using stale tokens can cause a connection to fail. Use the command **KLIST purge** to clear user tokens, or log off and back on or restart the machine. |
+| Clock Skew | For Kerberos to work, the clocks between machines cannot be off by more than 5 minutes. |
+| Not a Constrained Target | If constrained delegation is enabled for a particular service account, Kerberos will fail if the target server's SPN is not on the list of targets of constrained delegation. |
+| NTLM and Constrained Delegation | If the target is a file share, the delegation type of the mid-tier service account must be Constrained-Any and not Constrained-Kerberos. |
+| Per-Service-SID | This feature limits local connections to use NTLM and not Kerberos and the authentication method. The service can make a single hop to another server using NTLM credentials, but it cannot be delegated further without the use of constrained delegation. |
+| Legacy Providers and Named Pipes | The legacy OLE DB Provider (SQLOLEDB) and ODBC Driver {SQL Server} that come with Windows do not support Kerberos over Named Pipes, only NTLM. Use a TCP connection to allow Kerberos. |
+| Kernel Mode Authentication | Normally, the SPN must be on the App Pool account for web servers, but when using Kernel Mode Authentication, authentication is performed in the kernel and the computer's HOST SPN is used. This setting may be used if the server hosts a number of different web sites using the same host header URL, different App Pool accounts, and Windows Authentication.<br/><https://docs.microsoft.com/en-us/iis/configuration/system.webserver/security/authentication> |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
+|  |  |
 |  |  |
 |  |  |
 
