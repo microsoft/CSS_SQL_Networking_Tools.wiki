@@ -48,8 +48,10 @@ This page lists known issues grouped by category.
 
 | Hypothesis | More Information |
 | :--------- | :--------------- |
-|  |  |
-|  |  |
+| NTLM Peer Login | When communicating between computers that are either both workstations or in domains that don't trust each other, you can set up identical accounts on both machines and use NTLM peer authentication. Logins only work if both the user account and the password match on both machines. |
+| Loopback Protection | Loopback connection is designed to prohibit applications from calling other services on the same machine. You can either set the DisableLoopbackCheck or BackConnectionHostNames (preferred) registry keys to allow this.<br/><https://support.microsoft.com/en-us/help/926642/error-message-when-you-try-to-access-a-server-locally-by-using-its-fqd> |
+| Double Hop | Performing a double-hop will fail using NTLM credentials. Kerberos credentials are required. |
+| Lanman Compatibility Level | This usually happens between older computers (pre Windows 2008) and newer computers. Switching to Kerberos avoids this issue. |
 
 ### 0420.6 Active Directory and Domain Controller Issues
 
