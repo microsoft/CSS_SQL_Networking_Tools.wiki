@@ -57,8 +57,14 @@ This page lists known issues grouped by category.
 
 | Hypothesis | More Information |
 | :--------- | :--------------- |
-|  |  |
-|  |  |
+| Account Disabled | You will not be able to login with this account or start a service with it. |
+| Account not in Group | Access to the database is via groups rather than individually. Check the SQL logins to enumerate allowed groups and make sure the user belongs to one of them. |
+| Cross-Domain Groups | Users from the remote domain should belong to a group in the SQL Server domain. If the domains lack proper trust, putting the users in a group in the remote domain may prevent the SQL Server from enumerating the group's membership. |
+| Firewall Blocks the DC | Make sure the Domain Controller is accessible from the client or the SLQ Server via NLTEST /SC_QUERY:CONTOSO. |
+| DC Offline | See above. NLTEST can also force the computer to switch to another DC. |
+| Domain Trust | The trust level between domains may cause failures in account authentication or the visibility of SPNs. You can use the SETSPN and RUNAS commands to test this independent of your application. |
+| Selective Authentication | Selective Authentication is a feature of domain trusts that allows the domain administrator to limit which users have access to resources in the remote domain. Make sure the failing user is allowed to authenticate in the remote domain. |
+| Account Migration | If old user accounts cannot connect to the SQL Server, but newly created accounts can, this could be due to account migration. This is an Active Directory issue. |
 
 ### 0420.7 Kerberos Issues
 
