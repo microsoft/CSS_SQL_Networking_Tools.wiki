@@ -106,7 +106,7 @@ If the network trace is showing that the client is making all (or most) of the c
 ```
 In PERFMON, you can also see this in the NetLogon counters, specifically NETLOGON Semaphore Waiters and NETLOGON Semaphore Timeouts.
 
-	![Perfmon Counters](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/NetLogonPerfmonCounters.png)
+![Perfmon Counters](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/NetLogonPerfmonCounters.png)
 
 3. If possible, set an SPN for SQL Server and move to Kerberos authentication, which does not have this bottleneck.
 
