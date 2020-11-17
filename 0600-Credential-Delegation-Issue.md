@@ -40,3 +40,5 @@ SETSPN -L FABRIKAM\SQL_SVC_01 >> c:\temp\spns.txt        >> appends to a file
 ```
 
 ### 0600.4 Alternate Delegation Scenarios to be Aware of
+
+**0600.4.1 IIS and SQL Server on the same machine**  
