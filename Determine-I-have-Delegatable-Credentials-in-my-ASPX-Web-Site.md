@@ -23,7 +23,6 @@ The nice thing about ASPX-based web sites is that you can add an in-line scripte
 	</HEAD>
 
 <script runat="server">
-
     private void Page_Load(object sender, System.EventArgs e)
     {
         IDictionary env = Environment.GetEnvironmentVariables();
@@ -97,13 +96,11 @@ The nice thing about ASPX-based web sites is that you can add an in-line scripte
             txtStatus.Text += "\r\n" + Message;
         }
     }
-
 </script>
 
 	<body>
 		<form id="Form1" method="post" runat="server">
 			<asp:label id="Label1" style="Z-INDEX: 101; LEFT: 16px; POSITION: absolute; TOP: 8px; width: 408px;" runat="server" Font-Bold="True" Font-Size="Large" Height="48px">ASP.NET Diagnostic Information</asp:label>
-
 			<asp:label id="Label5" style="Z-INDEX: 104; LEFT: 16px; POSITION: absolute; TOP: 72px" runat="server" Width="88px">Environment</asp:label>
 			<asp:textbox id="txtStatus" style="Z-INDEX: 102; LEFT: 176px; POSITION: absolute; TOP: 72px; height: 442px;" runat="server" Width="616px" Font-Names="Courier" TextMode="MultiLine" EnableViewState="False"></asp:textbox>
 		</form>
