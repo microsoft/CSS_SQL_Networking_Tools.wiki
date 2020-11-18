@@ -1,6 +1,7 @@
 # Determine I have Delegatable Credentials in my ASPX Web Site
 The nice thing about ASPX-based web sites is that you can add an in-line scripted page to the site and it will compile the next time the App Pool is restarted and become part of the application. This can work for your own web site, but it can also work for local SharePoint and Report Manger (not Report Server) sites that are ASPX-based. This will probably also work for ASMX-based SOAP service sites.
 
+
 ### The Technique
 
 1. Copy the scripted page below into Notepad and save as DiagInfo.aspx.  
@@ -9,6 +10,7 @@ The nice thing about ASPX-based web sites is that you can add an in-line scripte
 ![DiagInfo.aspx placement](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/DiagInfo.Placement.png)  
 4. Restart the App Pool. Running IISRESET from an Admin command-prompt also works.  
 5. Browse to your web site's URL and add DiagInfo.aspx to the end, e.g., https://con2016/Test/DiagInfo.aspx  
+
 
 ### How to Tell Whether You Can Impersonate or Delegate Credentials
 When browsing from a client other than the IIS machine, the DiagInfo.aspx page should identify your user account in three different entries and show you are using Kerberos credentials and that they are delegatable.
@@ -19,12 +21,16 @@ Even if Kerberos is configured correctly, browsing from the web server will show
 
 ![Local browser](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/DiagInfo.LocalHost.png)
 
+
 ### A Note about IIS SPNs
-Unlike with SQL Server, the browser does not append the DNS suffix onto the web browser. A web site might also have different host header names. That means you may have to add extra SPNs to the App Pool account that match what users typically type into the browser. If the App Pool accounts are local, then the existing HOSTS SPNs should be sufficient, but if they are domain accounts or the app pool uses host headers, you should create HTTP SPNs.
+Unlike with SQL Server, the browser does not append the DNS suffix onto the host name in the URL. A web site might also have different host header names. That means you may have to add extra SPNs to the App Pool account that match what users typically type into the browser. If the App Pool accounts are local, then the existing HOSTS SPNs should be sufficient, but if they are domain accounts or the app pool uses host headers, you should create HTTP SPNs.
+
+Note: Using the IP address instead of the host name will prevent Kerberos.
 
 The following article has more about IIS SPNs:
 
 https://support.microsoft.com/en-us/help/929650/how-to-use-spns-when-you-configure-web-applications-that-are-hosted-on
+
 
 ### DiagInfo.aspx
 
@@ -122,4 +128,3 @@ https://support.microsoft.com/en-us/help/929650/how-to-use-spns-when-you-configu
 	</body>
 </HTML>
 ```
-
