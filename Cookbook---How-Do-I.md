@@ -13,6 +13,9 @@ How to use TELNET or Get-NetConnection to test for a firewall issue.
 [[Determine If I Am Connected to SQL Server using Kerberos Authentication]]  
 Different methods to determine your authentication type. Kerberos is required for delegated credentials to work.
 
+[[Determine I have Delegatable Credentials in my ASPX Web Site]]
+Use an in-line scripted ASPX web page to determine whether your web site can delegate user credentials to SQL Server or another service.
+
 [[Test a Connection via a UDL File]]  
 How to use a UDL file to test a connection and try different OLE DB Providers.
 
