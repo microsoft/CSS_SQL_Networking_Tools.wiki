@@ -8,9 +8,23 @@ The nice thing about ASPX-based web sites is that you can add an in-line scripte
 3. Copy DiagInfo.aspx into that folder.  
 ![DiagInfo.aspx placement](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/DiagInfo.Placement.png)  
 4. Restart the App Pool. Running IISRESET from an Admin command-prompt also works.  
-5. Browse to your web site's URL and add DiagInfo.aspx to the end, e.g., https://Contosoweb01/MyApp/DiagInfo.aspx  
+5. Browse to your web site's URL and add DiagInfo.aspx to the end, e.g., https://con2016/Test/DiagInfo.aspx  
 
 ### How to Tell Whether You Can Impersonate or Delegate Credentials
+When browsing from a client other than the IIS machine, the DiagInfo.aspx page should identify your user account in three different entries and show you are using Kerberos credentials and that they are delegatable.
+
+![Delegatable credentials](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/DiagInfo.RemoteClient.png)
+
+Even if Kerberos is configured correctly, browsing from the web server will show Impersonation only:
+
+![Local browser](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/DiagInfo.LocalHost.png)
+
+### A Note about IIS SPNs
+Unlike with SQL Server, the browser does not append the DNS suffix onto the web browser. A web site might also have different host header names. That means you may have to add extra SPNs to the App Pool account that match what users typically type into the browser. If the App Pool accounts are local, then the existing HOSTS SPNs should be sufficient, but if they are domain accounts or the app pool uses host headers, you should create HTTP SPNs.
+
+The following article has more about IIS SPNs:
+
+https://support.microsoft.com/en-us/help/929650/how-to-use-spns-when-you-configure-web-applications-that-are-hosted-on
 
 ### DiagInfo.aspx
 
