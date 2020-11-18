@@ -3,11 +3,12 @@ The nice thing about ASPX-based web sites is that you can add an in-line scripte
 
 ### The Technique
 
-1. Copy the scripted page below into Notepad and save as DiagInfo.aspx.
-1. In Windows Explorer, locate the folder in the web site that contains the web.config file. It should have at least one other ASPX page in it.
-1. Copy DiagInfo.aspx into that folder.
-1. Restart the App Pool. Running IISRESET from an Admin command-prompt also works.
-1. Browse to your web site's URL and add DiagInfo.aspx to the end, e.g., https://Contosoweb01/MyApp/DiagInfo.aspx
+1. Copy the scripted page below into Notepad and save as DiagInfo.aspx.  
+2. In Windows Explorer, locate the folder in the web site that contains the web.config file. It should have at least one other ASPX page in it.  
+3. Copy DiagInfo.aspx into that folder.  
+![DiagInfo.aspx placement](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/DiagInfo.Placement.png)  
+4. Restart the App Pool. Running IISRESET from an Admin command-prompt also works.  
+5. Browse to your web site's URL and add DiagInfo.aspx to the end, e.g., https://Contosoweb01/MyApp/DiagInfo.aspx  
 
 ### How to Tell Whether You Can Impersonate or Delegate Credentials
 
