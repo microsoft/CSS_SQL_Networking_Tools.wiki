@@ -5,4 +5,6 @@ This section contains various SQL, PowerShell, VBScript, and CMD scripts to perf
 
 [[Determine If I Am Connected to SQL Server using Kerberos Authentication]]
 
+[[Determine I have Delegatable Credentials in my ASPX Web Site]]
+
 [[Enumerate SQL Server Instances and TCP Settings]]
