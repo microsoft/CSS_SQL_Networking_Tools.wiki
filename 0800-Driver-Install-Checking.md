@@ -22,7 +22,7 @@ PROCMON, from www.sysinternals.com, can be used to trace the install or load and
 
 For ODBC Drivers, check that the driver exists in the ODBC Administrator.
 ```
-Start | Run | ODBCAD32.EXE
+Start | Run | ODBCAD32.EXE                              or C:\WINDOWS\SYSTEM32\ODBCAD32.EXE
 Start | Run | C:\WINDOWS\SYSWOW64\ODBCAD32.EXE          32-bit driver test on 64-bit Windows
 ```
 
