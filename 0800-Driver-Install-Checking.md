@@ -40,14 +40,13 @@ A Data Source Name is a short-cut for applications to load the driver, providing
 A good first test is to see if the driver shows in the ODBC Administrator. Here are some 64-bit and 32-bit drivers:
 
 ![64-bit Drivers](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/ODBCAD32_64bit_Drivers.png)
-
 ![32-bit Drivers](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/ODBCAD32_32bit_Drivers.png)
 
-Driver and DSN information are stored in the registry here:
+Driver and DSN information are stored in the registry:
 
 ![ODBC registry overview](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REDEDIT_ODBC_Overview.png)
 
-Note: on 64-bit machines, 32-bit DSN and driver information is stored under the Wow6432Node.
+Note: on 64-bit machines, 32-bit DSN and driver information is stored under the Wow6432Node. System DSNs are stored under HKEY_LOCAL_MACHINE and User DSNs are stored under HKEY_CURRENT_USER.
 ```
 HKEY_LOCAL_MACHINE\SOFTWARE\ODBC
 HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432Node\ODBC
