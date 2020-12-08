@@ -58,3 +58,15 @@ HKEY_CURRENT_USER\Software\Wow6432Node\ODBC
 
 
 ### .NET Providers
+
+
+### Installation Support for Various Drivers and Providers
+* 3rd-party drivers and Providers are ultimately supported by the vendor.
+* For drivers and Providers that come pre-installed with Windows, SQL Server, FoxPro, Microsoft ODBC for Oracle, and Access (and its IISAM drivers, Text, Paradox, dBase, Excel, etc.), generally you must repair or reinstall Windows. These drivers should not be used for new application development.
+* For the ACE Provider and the ODBC drivers that derive from it, such as the Excel ODBC driver, the Access or Office teams would support this.
+* For the Microsoft DB/2 drivers and Providers, the Host Integration Services team supports this.
+* For the Active Directory Provider, the Active Directory team supports this.
+* For the Exchange Provider, the Exchange team supports this.
+* For the installable Microsoft SQL Server drivers and Providers, the SQL Networking team supports them.
+* For 3rd-party SQL Server drivers and Providers, the vendor supports them.
+
