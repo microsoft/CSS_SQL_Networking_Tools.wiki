@@ -108,6 +108,6 @@ There is a Client and Server sub-key for each version of SSL/TLS, with Enabled a
 	HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Cryptography\Configuration\Local\SSL\00010002
 ![Cipher suites registry](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/SSL_cipher_suites_registry.jpg)
 
-3.3. If no matching algorithms are found you should contact Microsoft support, but while waiting for the engineer, you can also perform the capture network traces and/or BID traces as specified at [[2520 Diagnostics in SQL Server]].
+3.3. If no matching algorithms are found you should contact Microsoft support, but while waiting for the engineer, you can also perform the capture network traces and/or BID traces as specified at [[2555 Advanced SSL Data Capture]].
 
 
