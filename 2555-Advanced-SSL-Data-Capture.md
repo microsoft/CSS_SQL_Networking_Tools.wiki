@@ -14,7 +14,7 @@ The authentication scripts start and stop various SSL and authentication Logman 
 
 ### Initial setup of BID traces
 
-1. Copy/paste the text from [bid2etwconfig.txt](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/bid2etwconfig.txt) into notepad, saving in the new folder location from above, using .vbs for the file extension. 
+1. Copy/paste the text from [bid2etwconfig.txt](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/bid2etwConfig.txt) into notepad, saving in the new folder location from above, using .vbs for the file extension. 
 
 ## Start data all three captures
 
