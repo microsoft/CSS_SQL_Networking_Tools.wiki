@@ -1,4 +1,4 @@
-# Certificates
+# 0770 SQL Server Certificates
 
 ### About SQL Certificates and Troubleshooting Various Certificate Scenarios
 
