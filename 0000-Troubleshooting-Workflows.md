@@ -44,6 +44,7 @@ Most issues fall into one of a few types. It is important to determine which cat
 * [[0700 TLS 1.2 Upgrade Workflow]]
 * [[0710 SSL Errors after Upgrading to TLS 1.2]]
 * [[0720 Advanced SSL Data Capture]]
+* [[ 0750 JDBC and SSL/TLS]]
 * [[0800 Driver Install Checking]]
 
 ### Disclaimer
