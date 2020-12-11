@@ -5,7 +5,9 @@
 ​In a Client-Server environment, encryption of data transferred over the wire is very important. Without encryption, logins, passwords and other sensitive information is transferred in cleartext and can be vulnerable for man in the middle attacks.
 
 Starting with SQL Server 2005, login packets for connections using SQL authentication were encrypted by default using a self-signed certificate that is created during the startup of SQL Server service. You will notice the following entry in the SQL Server ERRORLOG.
+```
       A self-generated certificate was successfully loaded for encryption.
+```
 
 Since this is a self-signed certificate, it offers a weak encryption, and the data can still be sniffed using man in the middle attacks and hence it is important to provision a stronger certificate and use SSL for encrypting communication.
 
@@ -48,9 +50,9 @@ Configuration manager cannot be used to provision the certificate when the insta
 <sub>Reference: https://blogs.msdn.microsoft.com/jorgepc/2008/02/19/enabling-certificate-for-ssl-on-a-sql-server-2005-clustered-installation/</sub>
 
 Once a certificate is provisioned for SQL Server, the following message in the errorlog indicates that certificate has met all the requirements and certificate is ready for use.
-
-      _The certificate [Cert Hash(sha1) "<Certificate Thumbprint>"] was successfully loaded for encryption._
-
+```
+     The certificate [Cert Hash(sha1) "<Certificate Thumbprint>"] was successfully loaded for encryption.
+```
 **Provisioning a certificate for SSL alone does not enable encryption of the login and data packets automatically for all clients connecting to SQL Server.** Additional configuration is required both on the server and the client application or client machine to enable encryption. Encryption can be achieved by implementing one of the following 3 procedures.
 1. **Client application initiated Encryption:** An individual client application can request encryption by setting "encrypt=true" in it's connection string. This is often used with "trust server certificate" setting.
 1. **Client machine initiated encryption:** All the client applications originating from a machine can request encryption by setting "force protocol encryption" to true. This is often used with "trust server certificate" setting.
