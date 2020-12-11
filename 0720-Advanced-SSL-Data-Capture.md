@@ -30,7 +30,7 @@ The authentication scripts start and stop various SSL and authentication Logman 
 	CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m sqlserver.sni12.1 -c 0x630ff
 ```
 
-	_For the -m switch, you should specify the provider used by the failing application, from the list of providers found in the bid2etwConfig.txt in the rawValues array found on line 196 there._
+_For the -m switch, you should specify the provider used by the failing application, from the list of providers found in the bid2etwConfig.txt in the rawValues array found on line 196 there._
 
 5. Start a network trace:
 ```	
