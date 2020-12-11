@@ -42,7 +42,7 @@ Most issues fall into one of a few types. It is important to determine which cat
 * [[0650 SQL Server Linked Server Delegation Issues]]
 * [[0660 Other Linked Server Back-end Databases]]
 * [[0700 TLS 1.2 Upgrade Workflow]]
-* [[0710 SQL Errors after Upgrading to TLS 1.2]]
+* [[0710 SSL Errors after Upgrading to TLS 1.2]]
 * [[0800 Driver Install Checking]]
 
 ### Disclaimer
