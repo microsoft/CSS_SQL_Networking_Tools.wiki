@@ -20,20 +20,20 @@ The authentication scripts start and stop various SSL and authentication Logman 
 
 1. Start the Auth trace by running startauth.cmd from an Administrative command prompt.
 2. Configure the BID trace from an Administrative command prompt after changing to the directory created above:
-	
-`	CD \MS`
-	`CSCRIPT BID2ETWCONFIG.VBS CONFIG -SETUP`
-	
+```	
+	CD \MS
+	CSCRIPT BID2ETWCONFIG.VBS CONFIG -SETUP
+```
 3. Restart SQL Server.
 4. Start the BID trace capture:
-	
+```	
 	CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m sqlserver.sni12.1 -c 0x630ff
-	
+```	
 	_For the -m switch, you should specify the provider used by the failing application, from the list of providers found in the bid2etwConfig.txt in the rawValues array found on line 196 there._
 5. Start a network trace:
-	
-`	NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\ms\mycap.etl`
-
+```	
+	NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\ms\mycap.etl
+```
 
 ## Reproduce the issue after data captures are started.
 
@@ -44,9 +44,9 @@ The authentication scripts start and stop various SSL and authentication Logman 
 	CSCRIPT BID2ETWCONFIG.VBS STOP MYTRACE
 	
 2. Stop the network trace:
-	
+```	
 	NETSH TRACE STOP
-		
+```		
 3. Run the stopauth.cmd file to stop the auth tracing.
 
 _**NOTE: If engaging Microsoft support from this point, zip the output of the entire directory and upload to the share provided by your engineer for further review.**_
