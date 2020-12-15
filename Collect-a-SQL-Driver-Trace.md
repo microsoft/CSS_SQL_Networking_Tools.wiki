@@ -1,8 +1,5 @@
 # Collect a SQL Server Driver Built-In Diagnostic (BID) Trace
 
-Note: For JDBC driver tracing go here: 
-Note: For BID tracing in SQL ODBC Drivers for Linux, read below.
-
 ### What is a BID Trace
 
 The built-in diagnostic trace outputs the state of various driver APIs. This is a very detailed trace that can reveal information about issues that the driver may encounter. The trace records the process and thread ID to keep various activities separate, as well as a timestamp accurate to the system timer resolution (about 100ns).
