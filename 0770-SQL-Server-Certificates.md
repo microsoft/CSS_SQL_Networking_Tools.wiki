@@ -2,6 +2,8 @@
 
 ### About SQL Certificates and Troubleshooting Various Certificate Scenarios
 
+Note: When talking in general terms, TLS and SSL may be used interchangeably.
+
 ​In a Client-Server environment, encryption of data transferred over the wire is very important. Without encryption, logins, passwords and other sensitive information is transferred in cleartext and can be vulnerable for man in the middle attacks.
 
 Starting with SQL Server 2005, login packets for connections using SQL authentication were encrypted by default using a self-signed certificate that is created during the startup of SQL Server service. You will notice the following entry in the SQL Server ERRORLOG.
@@ -43,7 +45,9 @@ Configuration manager cannot be used to provision the certificate when the insta
 * Remove the spaces between the hex characters in the thumbprint value in Notepad.
 * Save the notepad file in ANSI format. You will see the following warning. Click OK. <br>_This file contains characters in Unicode format which will be lost if you save this file as an ANSI encoded text file. To keep the Unicode information, click Cancel below and then select one of the Unicode options from the Encoding drop down list. Continue?_
 * Open the saved notepad file and a special character character usually a “?’ is seen at the beginning. Skip this special character and copy the rest of the thumbprint value to the following registry key.
+```
       HKLM\SOFTWARE\Microsoft\Microsoft SQL Server\<instance>\MSSQLServer\SuperSocketNetLib\Certificate
+```
 * If the SQL virtual server is currently on this node, failover to another node in your cluster, and then reboot the node where the registry change occurred.
 * Registry key must be copied to each node of the failover cluster followed by a reboot.
 
@@ -103,7 +107,9 @@ The column encrypt_option in sys.dm_exec_connections DMV shows whether the commu
 **Creating a Certificate for test purposes:**
 
 For testing purposes, we can use the following Powershell command to create a certificate.
-`New-SelfSignedCertificate -DnsName hostname.domain.com -CertStoreLocation cert:\LocalMachine\My -FriendlyName SQLSSLCert -KeySpec KeyExchange`
+```
+New-SelfSignedCertificate -DnsName hostname.domain.com -CertStoreLocation cert:\LocalMachine\My -FriendlyName SQLSSLCert -KeySpec KeyExchange
+```
 
 **Note: **When SQL Server detects a certificate in the certificate store that meets all the requirements to be used for SSL, the server automatically loads the certificate even if the certificate is not explicitly specified for SSL through Configuration Manager.
 
@@ -119,19 +125,19 @@ For testing purposes, we can use the following Powershell command to create a ce
 
 <u>**Scenario 1:**</u>
 
-The server could not load the certificate it needs to initiate an SSL connection. It returned the following error: **0x8009030e**. Check certificates to make sure they are valid.
-Error: 26014, Severity: 16, State: 1.
-Unable to load user-specified certificate [Cert Hash(sha1) "2F5DA1D4550DFEFG0IFL8D58E0AC5F266EC7"]. The server will not accept a connection. You should verify that the certificate is correctly installed. See "Configuring Certificate for Use by SSL" in Books online
-Error: 17182, Severity: 16, State: 1.
-TDSSNIClient initialization failed with error 0x80092004, status code 0x80. Reason: Unable to initialize SSL support. Cannot find object or property.
-Error: 17182, Severity: 16, State: 1.
-TDSSNIClient initialization failed with error 0x80092004, status code 0x1. Reason:
+The server could not load the certificate it needs to initiate an SSL connection. It returned the following error: **0x8009030e**. Check certificates to make sure they are valid.  
+Error: 26014, Severity: 16, State: 1.  
+Unable to load user-specified certificate [Cert Hash(sha1) "2F5DA1D4550DFEFG0IFL8D58E0AC5F266EC7"]. The server will not accept a connection. You should verify that the certificate is correctly installed. See "Configuring Certificate for Use by SSL" in Books online  
+Error: 17182, Severity: 16, State: 1.  
+TDSSNIClient initialization failed with error 0x80092004, status code 0x80. Reason: Unable to initialize SSL support. Cannot find object or property.  
+Error: 17182, Severity: 16, State: 1.  
+TDSSNIClient initialization failed with error 0x80092004, status code 0x1. Reason:  
 Initialization failed with an infrastructure error. Check for previous errors. Cannot find object or property.
 
 
 **Reason:**
 
-Certificate does not have a Private key. To validate this, right click on certificateàtasksà “Manage Private Keys”, you will not see the string “You have a private key that corresponds to this certificate”.
+Certificate does not have a Private key. To validate this, right click on certificate tasks “Manage Private Keys”, you will not see the string “You have a private key that corresponds to this certificate”.
 
 **Fix:**
 
@@ -139,16 +145,16 @@ Recreate the certificate with a private key.
 
 <u>**Scenario 2:**</u>
 
-The server could not load the certificate it needs to initiate an SSL connection. It returned the following error: **0x8009030d**. Check certificates to make sure they are valid.
-Error: 26014, Severity: 16, State: 1.
-Unable to load user-specified certificate The server will not accept a connection. You should verify that the certificate is correctly installed. See "Configuring Certificate for Use by SSL" in Books Online.
-Error: 17182, Severity: 16, State: 1.
-TDSSNIClient initialization failed with error 0x80092004, status code 0x80. Reason: Unable to initialize SSL support. Cannot find object or property.
-Error: 17182, Severity: 16, State: 1.
-TDSSNIClient initialization failed with error 0x80092004, status code 0x1. Reason: Initialization failed with an infrastructure error. Check for previous errors. Cannot find object or property.
-Error: 17826, Severity: 18, State: 3.
-Could not start the network library because of an internal error in the network library. To determine the cause, review the errors immediately preceding this one in the error log.
-Error: 17120, Severity: 16, State: 1.
+The server could not load the certificate it needs to initiate an SSL connection. It returned the following error: **0x8009030d**. Check certificates to make sure they are valid.  
+Error: 26014, Severity: 16, State: 1.  
+Unable to load user-specified certificate The server will not accept a connection. You should verify that the certificate is correctly installed. See "Configuring Certificate for Use by SSL" in Books Online.  
+Error: 17182, Severity: 16, State: 1.  
+TDSSNIClient initialization failed with error 0x80092004, status code 0x80. Reason: Unable to initialize SSL support. Cannot find object or property.  
+Error: 17182, Severity: 16, State: 1.  
+TDSSNIClient initialization failed with error 0x80092004, status code 0x1. Reason: Initialization failed with an infrastructure error. Check for previous errors. Cannot find object or property.  
+Error: 17826, Severity: 18, State: 3.  
+Could not start the network library because of an internal error in the network library. To determine the cause, review the errors immediately preceding this one in the error log.  
+Error: 17120, Severity: 16, State: 1.  
 SQL Server could not spawn FRunCM thread.
 
 
@@ -168,13 +174,13 @@ Grant service account full control on the above folders.
 
 Invisible character that may have been inadvertently added to the certificate's Thumbprint value.
  
-Error: 17182, Severity: 16, State: 1.
-TDSSNIClient initialization failed with error 0xd, status code 0x38.
-Error: 17182, Severity: 16, State: 1.
-TDSSNIClient initialization failed with error 0xd, status code 0x1.
-Error: 17826, Severity: 18, State: 3.
-Could not start the network library because of an internal error in the network library. To determine the cause, review the errors immediately preceding this one in the error log.
-Error: 17120, Severity: 16, State: 1.
+Error: 17182, Severity: 16, State: 1.  
+TDSSNIClient initialization failed with error 0xd, status code 0x38.  
+Error: 17182, Severity: 16, State: 1.  
+TDSSNIClient initialization failed with error 0xd, status code 0x1.  
+Error: 17826, Severity: 18, State: 3.  
+Could not start the network library because of an internal error in the network library. To determine the cause, review the errors immediately preceding this one in the error log.  
+Error: 17120, Severity: 16, State: 1.  
 SQL Server could not spawn FRunCM thread. Check the SQL Server error log and the Windows event logs for information about possible related problems.
 
 
