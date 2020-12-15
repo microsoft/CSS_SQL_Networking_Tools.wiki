@@ -15,7 +15,7 @@ This trace has a number of major disadvantages over BID traces:
 
 ### What Can Be Traced using BID Tracing
 
-* Almost all Windows-based data access components, including ADO, JET, and managed providers.
+* Almost all Windows-based data access components, including ADO, JDBC XA Transactions, and managed providers.
 * SQL Servers up through SQL 2014. SQL 2016 and later can be traced via XEvent SNI tracing.
 * SQL Server ODBC Drivers for Linux (special instructions apply).
 
