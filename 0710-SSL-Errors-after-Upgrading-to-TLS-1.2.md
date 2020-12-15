@@ -71,7 +71,7 @@ Either disable the certificate completely, or you can selectively disable the Se
 
 The ERRORLOG should now indicate a self-generated certificate is being used.
 
-If the problem is resolved, explain to the customer that SQL Server can run fine with the self-signed certificate. If the customer wants a Verisign or other certificate, then they will need to talk to the certificate provider to make sure a strong hash is used that is suitable for TLS 1.2.
+If the problem is resolved, SQL Server can run fine with the self-signed certificate. If you wants a Verisign or other certificate, then you will need to talk to the certificate provider to make sure a strong hash is used that is suitable for TLS 1.2.
 
 If the problem is not resolved, continue with step 2.
 
@@ -82,15 +82,15 @@ If the problem is not resolved, continue with step 2.
 2.2. Check the SSL/TLS registry via REGEDIT.
 
 Enabled and Disabled SSL/TLS versions are under the following registry key:
-
-`HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols`
-
+```
+HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols
+```
 There is a Client and Server sub-key for each version of SSL/TLS, with Enabled and Disabled values, e.g.
-
-`[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2] `
-`[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client] "DisabledByDefault"=dword:00000000 "Enabled"=dword:00000001 `
-`[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Server] "DisabledByDefault"=dword:00000000 "Enabled"=dword:00000001`
-
+```
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2]
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Client] "DisabledByDefault"=dword:00000000 "Enabled"=dword:00000001
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\SecurityProviders\SCHANNEL\Protocols\TLS 1.2\Server] "DisabledByDefault"=dword:00000000 "Enabled"=dword:00000001
+```
 *** Please note that any non-zero value is take for TRUE. However, 1 is generally preferred over FFFFFFFF (or –1).
 
 2.2. Check that there are no incompatible settings, e.g. on the server TLS 1.2 is enabled and TLS 1.0 is disabled, whereas on the Client the reverse may be true or the client driver may not be upgraded.
@@ -108,6 +108,6 @@ There is a Client and Server sub-key for each version of SSL/TLS, with Enabled a
 	HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Cryptography\Configuration\Local\SSL\00010002
 ![Cipher suites registry](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/SSL_cipher_suites_registry.jpg)
 
-3.3. If no matching algorithms are found you should contact Microsoft support, but while waiting for the engineer, you can also perform the capture network traces and/or BID traces as specified at [[2555 Advanced SSL Data Capture]].
+3.3. If no matching algorithms are found you should contact Microsoft support, but while waiting for the engineer, you can also perform the capture network traces and/or BID traces as specified at [[0720 Advanced SSL Data Capture]].
 
 
