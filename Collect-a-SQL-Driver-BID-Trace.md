@@ -47,7 +47,7 @@ In this case, trace both the client and server.
 
 The BID trace can tap into events from a variety of drivers. You should specify as few as necessary in order to take the trace. In order to do this, you should know which driver the application is using and what the SQL Server version is. There are also generic trace points for ODBC, OLE DB, and ADO, that can help even if not using a Microsoft driver. Since most applications use the SqlClient managed Provider, using System.Data and System.Data.SNI are common trace points.
 
-The following extract from the bid2etwconfig.vbs script shows drivers that can be traced and their LOGMAN guids:
+The following extract from the [bid2etwConfig.vbs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/bid2etwConfig.txt) script shows drivers that can be traced and their LOGMAN guids:
 ```
         "{8B98D3F2-3CC6-0B9C-6651-9649CCE5C752}","{8B98D3F3-3CC6-0B9C-6651-9649CCE5C752}","MSDADIAG","ETW", _
         "{04C8A86F-3369-12F8-4769-24E484A9E725}","{04C8A870-3369-12F8-4769-24E484A9E725}","ADODB","1",      _
@@ -91,6 +91,16 @@ The following extract from the bid2etwconfig.vbs script shows drivers that can b
         "{172E580D-9BEF-D154-EABB-83429A6F3718}","{172E580E-9BEF-D154-EABB-83429A6F3718}","SQLJDBC_XA","1"
 ```
 
+Server trace names:
+
+!Trace Name!Component!
+!----------!---------!
+!SQLBROWSER!SQL Browser!
+!SQLSERVER.SNI!SQL Server 2005 (unsupported)!
+!SQLSERVER.SNI10!SQL 2008 and 2008 R2!
+!SQLSERVER.SNI11!SQL Server 2012!
+!SQLSERVER.SNI12!SQL Server 2014!
+!SQL 2016 and later!Use XEvent SNI tracing!
 
 
 ### References
