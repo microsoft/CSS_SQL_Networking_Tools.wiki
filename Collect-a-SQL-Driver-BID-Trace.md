@@ -161,7 +161,7 @@ CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m provider.1 -m provider.1 -c 0x6307f |
 | START tracename | Sets up the LOGMAN session and names the trace. There should be no reason to change the default name. |
 | -m provder.1 | Specify one or more provider trace names with or without the .1 suffix, .e.g. -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI. Omit to trace all components. |
 | -c tracelevel | Specifies how verbose the trace is. In general, use -c 0x630ff for full verbosity, which may include network packet data. For slightly less verbose traces, use -c 0x6307f. |
-| -FILEMODE NEWFILE<br>-FILEMODE CIRCULAR | Optional argument to determine whether to log into multiple files<br>or into a circular buffer. Curcular is the default. |
+| -FILEMODE NEWFILE<br>-FILEMODE CIRCULAR | Optional argument to determine whether to log into multiple files<br>or into a circular buffer. Circular is the default. |
 | -MAXFILE size | Optional argument to specify the maximum size for a single file or the circular buffer. Both Excel and NETMON have file size limitations, so multiple smaller files is generally better than a single multi-gigabyte file. If you know the timestamp of the issue, it will help in choosing the file to analyze. |
 | -o folderpath | Optional argument specifying the folder in which to put the output. We recommend you use this argument. |
 
