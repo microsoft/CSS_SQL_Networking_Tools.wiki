@@ -97,10 +97,23 @@ Server trace names:
 | :--------- | :-------- |
 | SQLBROWSER | SQL Browser |
 | SQLSERVER.SNI | SQL Server 2005 (unsupported) |
-| SQLSERVER.SNI10 | SQL 2008 and 2008 R2 |
+| SQLSERVER.SNI10 | SQL Server 2008 and 2008 R2 |
 | SQLSERVER.SNI11 | SQL Server 2012 |
 | SQLSERVER.SNI12 | SQL Server 2014 |
-| Use XEvent SNI tracing | SQL 2016 and later |
+| Use XEvent SNI tracing | SQL Server 2016 and later |
+
+Driver and client-side component trace names:
+
+| Trace Name | Component |
+| :--------- | :-------- |
+| SYSTEM.DATA | High-level API tracing for System.Data.SqlClient, System.Data.Odbc, etc. |
+| SYSTEM.DATA.SNI | Low-level tracing for System.Data.SqlClient. Used with SYSTEM.DATA |
+| SYSTEM.DATA.ORACLECLIENT | Low-level tracing for System.Data.OracleClient. Used with SYSTEM.DATA |
+| SYSTEM.DATA.ENTITY | Entity Framework trace points |
+| SQLOLEDB<br>SQLSRV32<br>DBNETLIB | SQL 2000 OLE DB<br>SQL 2000 ODBC<br>SQL 2000 driver common network layer |
+|  |  |
+|  |  |
+|  |  |
 
 
 ### References
