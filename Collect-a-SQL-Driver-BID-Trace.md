@@ -142,6 +142,101 @@ CSCRIPT BID2ETWCONFIG.VBS CONFIG -SETUP -WOWMODE BOTH | ONLY -A c:\windows\syste
 | -WOWMODE ONLY<br>-WOWMODE BOTH | Optional arguments to trace only 32-bit applications<br>or both 32-bit and 64-bit applications. Default is 64-bit only. |
 | -A path\executable.exe | Optional arguments to trace a specific named executable only. |
 
+The most common usage is:
+```
+CSCRIPT BID2ETWCONFIG.VBS CONFIG -SETUP
+```
+
+1.1. Restart the application(s) or service(s) to be traced or reboot the machine.
+
+2. Start the trace.
+```
+CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m provider.1 -m provider.1 -c 0x6307f | 0x630ff -FILEMODE CIRCULAR | NEWFILE -MAXFILE 1024 -o c:\temp\output_folder
+```
+
+| Key Word | What it does |
+| :--------- | :-------- |
+| CSCRIPT | Runs the script in console mode so you do not get confirmation dialogs. |
+| BID2ETWCONFIG.VBS | The VBScript file where all the LOGMAN and registry commands are generated. |
+| START tracename | Sets up the LOGMAN session and names the trace. There should be no reason to change the default name. |
+| -m provder.1 | Specify one or more provider trace names with or without the .1 suffix, .e.g. -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI. Omit to trace all components. |
+| -c tracelevel | Specifies how verbose the trace is. In general, use -c 0x630ff for full verbosity, which may include network packet data. For slightly less verbose traces, use -c 0x6307f. |
+| -FILEMODE NEWFILE<br>-FILEMODE CIRCULAR | Optional argument to determine whether to log into multiple files<br>or into a circular buffer. Curcular is the default. |
+| -MAXFILE size | Option argument to specify the maximum size for a single file or the circular buffer. Both Excel and NETMON have file size limitations, so multiple smaller files is generally better than a single multi-gigabyte file. If you know the timestamp of the issue, it will help in choosing the file to analyze. |
+| -o folderpath | Optional argument specifying the folder in which to put the output. We recommend you use this argument. |
+
+To trace SqlClient producing chained output with files of 512MB each:
+```
+CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI.1 -c 0x630ff -FILEMODE NEWFILE -MAXFILE 512
+```
+
+To Trace SQL Native Client 11 and SQL Server 2012 on the same machine with a circular buffer of 2GB:
+```
+CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m SYSTEM.DATA.1  -m SQLNCLI11.1 -m SQLSERVER.SNI11.1 -c 0x630ff -FILEMODE CIRCULAR -MAXFILE 2048
+```
+
+2.1. We strongly recommend taking a NETSH network trace on the same machine the BID trace is taken on - assuming client and server are on different machines. If you can see the error in the network trace, you can get the process and thread numbers from the NETSH trace and use that to filter the BID trace and use the timestamp to narrow your research.
+
+2.2. Wait until the issue reproduces.
+
+3. Stop the trace.
+```
+CSCRIPT BID2ETWCONFIG.VBS STOP MYTRACE
+```
+
+Note: You can capture multiple traces (steps 2 and 3) after step 1 is completed and the application restarted the one time.
+
+4. Deregister the trace driver when all tracing is done.
+```
+CSCRIPT BID2ETWCONFIG.VBS CONFIG -CLEANUP
+```
+
+You can optionally specify the -WOWMODE BOTH and -WOWMODE ONLY to affect the 32-bit registry, as well.  
+You can optionally specify the -A path\executable.exe name to remove a specific executable.
+
+Once done, restart the application(s), service(s), or the machine to clear the trace driver from running processes.
+
+Note: Many people never perform step 4.
+
+Note: You may get empty folders as a result of the CONFIG commands in addition to the trace folder. These can be ignored.
+
+### Converting the ETL file to CSV.
+
+ETL files use MOF files to define their format. You must use the MOFCOMP command from the Admin command prompt to process the MOF files and let the trace files be interpreted properly. This is a one-time operation unless new drivers get added down the road.
+
+The following script command generates the MOF files for the drivers listed above and compiles them for you.
+```
+CSCRIPT BID2ETWCONFIG.VBS CONFIG -MOFCOMP
+```
+
+Once the MOF files have been compiled, use the TRACERPT command to convert the ETL file into a CSV file. If you have multiple ETL files, you will have to run the TRACERPT command on each file separately. Pasting the commands into a .BAT file helps automate the process.
+```
+TRACERPT out1.etl /of csv /o out1.csv
+TRACERPT out2.etl /of csv /o out2.csv
+...
+```
+
+You can open the CSV file in Excel if it contains fewer than 1 million rows.  
+You can also open the ETL file in NETMON if it is less than 4GB in size.
+
+### Issues with the trace
+
+If the file is very small (8MB or less), then something likely went wrong with the trace. If you open the ETL file in NETMON, you may only see fewer than a dozen events recorded. Even tracing a UDL file connection typically results in 60-70MB of trace for the connection alone.
+
+Here are some common scenarios and how to correct them.
+
+* Make sure the application was restarted after the initial configuration and before starting a trace. This is particularly true of service-based applications, such as IIS or SQL Server. For SSIS jobs, DTEXEC.EXE or ISSERVEREXEC.EXE are run every time the job runs and do not need to be restarted.
+* Validate whether the application is 32-bit or 64-bit. You can see this in Task Manager. If in doubt, use the -WOWMODE BOTH option in the initial configuration step. You can run this step any number of times prior to tracing or between tracing. Restart the application after making the change.
+* Validate which driver the application is using. PROCMON or Process Explorer from www.sysinternals.com can help with this. You should be able to locate the DLL name in the trace or the list of handles the application has open. If you cannot determine this with any certainty, omit all the -m arguments when starting the trace.
+* Clear any -A named executables using the -CLEANUP command and -A command together. Restart the application.
+* Make sure the application is not a .NET Core application. BID tracing does not work in this scenario.
+
+### BID Trace Analysis
+
+Analysis of BID traces is beyond the scope of this wiki. A Microsoft engineer from the SQL Networking team can help interpret the results.
+
+BID 
+
 ### References
 
 * https://bobsql.com/using-sql-servers-snitrace-to-troubleshoot-networking-issues-2/
