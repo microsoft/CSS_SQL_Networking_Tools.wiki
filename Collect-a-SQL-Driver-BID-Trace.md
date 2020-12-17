@@ -93,14 +93,14 @@ The following extract from the [bid2etwConfig.vbs](https://github.com/microsoft/
 
 Server trace names:
 
-!Trace Name!Component!
-!----------!---------!
-!SQLBROWSER!SQL Browser!
-!SQLSERVER.SNI!SQL Server 2005 (unsupported)!
-!SQLSERVER.SNI10!SQL 2008 and 2008 R2!
-!SQLSERVER.SNI11!SQL Server 2012!
-!SQLSERVER.SNI12!SQL Server 2014!
-!SQL 2016 and later!Use XEvent SNI tracing!
+| Trace Name | Component |
+| :--------- | :-------- |
+| SQLBROWSER | SQL Browser |
+| SQLSERVER.SNI | SQL Server 2005 (unsupported) |
+| SQLSERVER.SNI10 | SQL 2008 and 2008 R2 |
+| SQLSERVER.SNI11 | SQL Server 2012 |
+| SQLSERVER.SNI12 | SQL Server 2014 |
+| Use XEvent SNI tracing | SQL 2016 and later |
 
 
 ### References
