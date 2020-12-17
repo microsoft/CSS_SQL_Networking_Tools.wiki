@@ -115,6 +115,32 @@ Driver and client-side component trace names:
 | MSODBCSQL11<br>MSODBCSQL13<br>MSODBCSQL17 | ODBC Driver 11 for SQL Server<br>ODBC Driver 13 for SQL Server<br>ODBC Driver 17 for SQL Server |
 | ODBC<br>OLEDB | ODBC Driver Manager tracing - similar to an ODBC trace<br>OLE DB API tracing |
 
+Other trace points are for more specialty components, such as ADO, the client cursor engine, or JET ADOX APIs.
+
+Note: In the commands below, the trace names can be used with or without a .1 suffix, e.g. ODBC vs ODBC.1.
+
+### Sample BID Trace Commands
+
+BID tracing takes part in 4 distinct phases:
+1. Configuration.
+1. Starting the trace.
+1. Stopping the trace.
+1. Cleanup.
+
+This is the same whether you follow the manual registry and LOGMAN procedures in the articles referenced at the end or use the provided script. This section uses the script. All commands must be run from the Admin command prompt.
+
+1. Configuration. Update the registry so applications will load the trace driver. Restart the application you wish to trace after completing this step. If you reboot the machine or run IISRESET, you may trace more processes than you wish, which can bloat the trace file. You can also optionally configure the trace to target [all instances of] a single executable using the -A switch. 32-bit applications (or 32-bit and 64-bit) can be configured using the -WOWMODE switch and the BOTH or ONLY settings.
+```
+CSCRIPT BID2ETWCONFIG.VBS CONFIG -SETUP -WOWMODE BOTH | ONLY -A c:\windows\system32\notepad.exe
+```
+| Key Word | What it does |
+| :--------- | :-------- |
+| CSCRIPT | Runs the script in console mode so you do not get confirmation dialogs. |
+| BID2ETWCONFIG.VBS | The VBScript file where all the LOGMAN and registry commands are generated. |
+| CONFIG | This indicates a configuration option as opposed to a tracing option. |
+| -SETUP | Causes the registry to be changed so applications will load the trace driver. |
+| -WOWMODE ONLY<br>-WOWMODE BOTH | Optional arguments to trace only 32-bit applications<br>or both 32-bit and 64-bit applications. Default is 64-bit only. |
+| -A path\executable.exe | Optional arguments to trace a specific named executable only. |
 
 ### References
 
