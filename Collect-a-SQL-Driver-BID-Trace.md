@@ -29,8 +29,8 @@ This trace has a number of major disadvantages over BID traces:
 
 BID tracing is generally warranted if you need to see specifics of the driver actions. Two main scenarios present themselves:
 
-1. In a network trace, you see an unexpected behavior from the driver or server, such as:
-1.1. A long delay where there should be none, such as a delay in sending out the PreLogin packet after the TCP 3-way handshake. The BID trace may reveal an internal API taking a long time, such as a call to Active Directory or the DNS server.
+1. In a network trace, you see an unexpected behavior from the driver or server, such as:  
+1.1. A long delay where there should be none, such as a delay in sending out the PreLogin packet after the TCP 3-way handshake. The BID trace may reveal an internal API taking a long time, such as a call to Active Directory or the DNS server.  
 1.2. Unexpectedly closing the connection, e.g. after the TCP 3-way handshake, or in the middle of SSL handshake. It can also reveal how much of the Connection Timeout was spent on preparing to put the first packet on the wire.
 
 In the above cases, the client and server network trace should agree on the bad behavior. Take the BID trace of the server if it is the entity with the delay or closing the connection. Likewise, take it of the client driver if the delay or closure originates on the client.
