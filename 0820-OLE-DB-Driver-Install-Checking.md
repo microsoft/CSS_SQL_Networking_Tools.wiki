@@ -8,6 +8,13 @@ Double-click the file and a dialog will open where you can see the installed Pro
 
 ![UDL Dialogs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/UDLDialogs.png)
 
+Hint: If you click OK on the dialog, you can open the UDL file in Notepad to see a connection string you can use in your application.
+```
+[oledb]
+; Everything after this line is an OLE DB initstring
+Provider=SQLNCLI11.1;Integrated Security="";Persist Security Info=False;User ID=sa;Initial Catalog=northwind;Data Source=sqlprod01;Initial File Name="";Server SPN=""
+```
+
 The UDL file UI is provided by OLEDB32.DLL and hosted in RUNDLL32.DLL. The command for this is rather lengthy:
 ```
 Rundll32.exe "C:\Program Files\Common Files\System\OLE DB\oledb32.dll",OpenDSLFile C:\test.udl
@@ -17,12 +24,13 @@ C:\Windows\SysWOW64\Rundll32.exe C:\PROGRA~2\COMMON~1\System\OLEDB~1\oledb32.dll
 The first command is for 32-bit systems or 64-bit Providers on 64-bit systems.  
 The second command is for 32-bit Providers on 64-bit systems.
 
-The UDL file extension is mapped to the first command. You can double-click the file in Windows Explorer.
-For the second, you can also run the 32-bit command prompt and then `START C:\TEMP\TEST.UDL` to test 32-bit Providers.
+The .UDL file extension is mapped to the first command.
+For the second, you can simplify things by running the 32-bit command prompt and then `START C:\TEMP\TEST.UDL` to test 32-bit Providers.  
+Even simpler is to map the .UDL32 file extension to the 32-bit command.
 
 ### 32-Bit .UDL32 File Extension Mapping
 
-If you use 32-bit providers a lot, you can map the file extension .udl32 to launch the 32-bit UDL dialog.  
+If you use 32-bit providers a lot, you can map the file extension .UDL32 to launch the 32-bit UDL dialog.  
 Copy the script to Notepad and save as udl32.reg.
 ```
 Windows Registry Editor Version 5.00
@@ -51,3 +59,29 @@ Double-click the .REG file and then you can create a file with a .udl32 file ext
 
 ### Validating an OLE DB Provider
 
+The first step for validating a Provider is to see whether the name appears in the list of installed Providers of a 64-bit or 32-bit UDL dialog as shown above. If it doesn't, then you need to reinstall the Provider or consult the vendor.
+
+You can also trace the driver location in the registry. The driver name is a COM PROGNAME and you look it up in **HKEY_CLASSES_ROOT**.  
+In the following image, you can see the mapping between the PROGID **SQLNCLI11.1** and the Provider Name **SQL Server Native Client 11.0**.
+
+![Provider PROGNAME in the registry](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_OLEDB_Progname.png)
+
+The PROGID of both 32-bit and 64-bit Providers appears under this key.
+
+You will also not that in addition to **SQLNCLI11.1**, there is also a PROGID called **SQLNCLI11**. The reason for this is that a Provider developer may allow for multiple versions of the same provider to be installed side-by-side, each with a different numeric suffix. The unnumbered name is the version-independent PROGID. Applications can point to this and get redirected to the latest version of the provider.
+
+For all intents and purposes, these two different PROGID names should be equivalent. However, thee have been a small number of cases where they were not. Applications using the version-independent name failed to connect, but if using the versioned PROGID were able to connect. The reason is that the two entries pointed to different CLASID values, which is how we find the provider DLL.
+
+![Provider CLSID](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_OLEDB_Progname_Clsid.png)
+
+The CLSID is the COM GUID. The COM infrastructure locates the GUID from the PROGID. It then looks under HKEY_CLASSES_ROOT\CLSID key for a key with the matching GUID for the key name:
+
+![OLE DB InProcServer32](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_OLEDB_Inprocserver32.png)
+
+The InProcServer32 value points to the Provider DLL.
+
+For 32-bit Providers, COM uses the same GUID, but looks for the CLSID under HKEY_CLASSES_ROOT\Wow6432Node\CLSID.
+
+![32-bit InProcServer32](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_OLEDB_Inprocserver32_32Bit.png)
+
+In this case the provider is located in the SysWow64 folder.
