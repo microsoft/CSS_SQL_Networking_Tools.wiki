@@ -249,7 +249,7 @@ BIDTraceFile=/home/myappuser/bidtrace.log
 BIDTraceFileSize=100240
 ```
 
-Note: this is a different location than where you would enable ODBC tracing, which goes in the [ODBC] section.
+Note: this is a different location than where you would enable ODBC tracing, which goes in the [ODBC] section. Make sure ODBC tracing is turned off.
 
 The output file is a text file rather than an ETL file.
 
