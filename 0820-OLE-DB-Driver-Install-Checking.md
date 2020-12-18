@@ -86,3 +86,25 @@ For 32-bit Providers, COM uses the same GUID, but looks for it under HKEY_CLASSE
 ![32-bit InProcServer32](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_OLEDB_Inprocserver32_32Bit.png)
 
 In this case the provider is located in the SysWow64 folder.
+
+Note: These examples are from 64-bit machines. On 32-bit machines, there is no Wow6432Node in the registry.
+
+These are the paths for SQL Native Client 11.0 in REGEDIT for 64-bit machines:
+```
+HKEY_CLASSES_ROOT\SQLNCLI.1\CLSID
+HKEY_CLASSES_ROOT\CLSID\{guid}\InProcServer32
+HKEY_CLASSES_ROOT\Wow6432Node\CLSID\{guid}\InProcServer32
+```
+These are the paths in REGEDIT for 32-bit machines:
+```
+HKEY_CLASSES_ROOT\SQLNCLI.1\CLSID
+HKEY_CLASSES_ROOT\CLSID\{guid}\InProcServer32
+```
+
+### Support for 3rd-Party Providers
+
+As with ODBC drivers, support for 3rd-party Providers is limited to validating the PROGID points to a valid CLSID and that the InProcServer32 sub key points to the right DLL. If the path is incorrect or the registry entry does not exist, reinstall the Provider or contact the vendor. If the files exist but the registry entries do not, you can manually register the Provider using REGSVR32. To register a COM DLL, type the following command at an Administrator command prompt:
+
+![Register SQLNCLI Provider](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGSVR32_SQLNCLI11.png)
+
+If there are both 32-bit and 64-bit versions of the Provider, run the command against both DLLs. Use a 32-bit command prompt to register the 32-bit DLL.
