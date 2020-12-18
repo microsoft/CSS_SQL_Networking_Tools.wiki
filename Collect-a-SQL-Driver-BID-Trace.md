@@ -244,7 +244,6 @@ BID tracing on Linux is enabled via the driver properties in the odbcinst.ini fi
 Edit the file and add entries as the example shows below:
 ```
 ["ODBC Driver 17 for SQL Server"]
-
 BIDTrace=yes
 BIDTraceFile=_/home/myappuser/bidtrace.log_
 BIDTraceFileSize=100240
