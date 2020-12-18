@@ -21,7 +21,7 @@ This trace has a number of major disadvantages over BID traces:
 
 * Almost all Windows-based data access components, including ADO, JDBC XA Transactions, and managed providers.
 * SQL Servers up through SQL 2014. SQL 2016 and later can be traced via XEvent SNI tracing.
-* SQL Server ODBC Drivers for Linux (special instructions apply).
+* SQL Server ODBC Drivers for Linux and Mac (special instructions apply).
 
 ### What Cannot Be Traced using BID Tracing
 
@@ -237,9 +237,9 @@ Here are some common scenarios and how to correct them.
 * Clear any -A named executables using the -CLEANUP command and -A command together. Restart the application.
 * Make sure the application is not a .NET Core application. BID tracing does not work in this scenario.
 
-### Linux ODBC Driver BID Tracing
+### Linux and Mac ODBC Driver BID Tracing
 
-BID tracing on Linux is enabled via the driver properties in the odbcinst.ini file. This file is normally located at /etc/odbcinst.ini. If it is not located there, run the **odbcinst -j** command. It should list the folder containing the file.
+BID tracing on Linux and Mac systems is enabled via the driver properties in the odbcinst.ini file. This file is normally located at /etc/odbcinst.ini. If it is not located there, run the **odbcinst -j** command. It should list the folder containing the file.
 
 Edit the file and add entries as the example shows below:
 ```
