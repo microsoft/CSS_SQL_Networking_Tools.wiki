@@ -241,8 +241,6 @@ Here are some common scenarios and how to correct them.
 
 Analysis of BID traces is beyond the scope of this wiki. A Microsoft engineer from the SQL Networking team can help interpret the results.
 
-BID 
-
 ### References
 
 * https://bobsql.com/using-sql-servers-snitrace-to-troubleshoot-networking-issues-2/
