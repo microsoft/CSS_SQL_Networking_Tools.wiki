@@ -12,7 +12,7 @@ Hint: If you click OK on the dialog, you can open the UDL file in Notepad to see
 ```
 [oledb]
 ; Everything after this line is an OLE DB initstring
-Provider=SQLNCLI11.1;Integrated Security="";Persist Security Info=False;User ID=sa;Initial Catalog=northwind;Data Source=sqlprod01;Initial File Name="";Server SPN=""
+Provider=SQLNCLI11.1;Integrated Security="";Persist Security Info=False;User ID=sa;Initial Catalog=northwind;Data Source=tcp:SQLProd01.contoso.com,1433;Initial File Name="";Server SPN=""
 ```
 
 The UDL file UI is provided by OLEDB32.DLL and hosted in RUNDLL32.DLL. The command for this is rather lengthy:
