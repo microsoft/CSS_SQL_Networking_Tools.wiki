@@ -81,7 +81,7 @@ The CLSID is the COM GUID. The COM infrastructure locates the GUID from the PROG
 
 The InProcServer32 value points to the Provider DLL.
 
-For 32-bit Providers, COM uses the same GUID, but looks for the CLSID under HKEY_CLASSES_ROOT\Wow6432Node\CLSID.
+For 32-bit Providers, COM uses the same GUID, but looks for it under HKEY_CLASSES_ROOT\Wow6432Node\CLSID.
 
 ![32-bit InProcServer32](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_OLEDB_Inprocserver32_32Bit.png)
 
