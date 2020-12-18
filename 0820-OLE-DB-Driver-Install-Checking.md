@@ -1,6 +1,12 @@
 # 0820 OLE DB Driver Install Checking
 
-The simplest way to test an OLE DB Provider is via the UDL file.
+### About UDL Files
+
+The simplest way to test an OLE DB Provider is via the UDL file. Create any text file in Windows Explorer and rename to have a .UDL file extension. Make sure you have file extensions turned on to make the change.
+
+Double-click the file and a dialog will open where you can see the installed Providers and test their connection.
+
+![UDL Dialogs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/UDLDialogs.png)
 
 The UDL file UI is provided by OLEDB32.DLL and hosted in RUNDLL32.DLL. The command for this is rather lengthy:
 ```
