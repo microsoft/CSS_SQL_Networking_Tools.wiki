@@ -246,11 +246,11 @@ Edit the file and add entries as the example shows below:
 ["ODBC Driver 17 for SQL Server"]
 
 BIDTrace=yes
-BIDTraceFile=_/path/filename.log_
+BIDTraceFile=_/home/myappuser/bidtrace.log_
 BIDTraceFileSize=100240
 ```
 
-Note: this is the same location where you would enable ODBC tracing, as well.
+Note: this is a different location than where you would enable ODBC tracing, which goes in the [ODBC] section.
 
 The output file is a text file rather than an ETL file.
 
@@ -262,3 +262,4 @@ Analysis of BID traces is beyond the scope of this wiki. A Microsoft engineer fr
 
 * https://bobsql.com/using-sql-servers-snitrace-to-troubleshoot-networking-issues-2/
 * Older (manual) instructions: https://docs.microsoft.com/en-us/previous-versions/sql/sql-server-2008/cc765421(v=sql.100)
+* ODBC on Linux: https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/data-access-tracing-with-the-odbc-driver-on-linux?view=sql-server-ver15
