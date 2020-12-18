@@ -172,7 +172,7 @@ CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI.1 -c
 
 To Trace SQL Native Client 11 and SQL Server 2012 on the same machine with a circular buffer of 2GB:
 ```
-CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m SYSTEM.DATA.1  -m SQLNCLI11.1 -m SQLSERVER.SNI11.1 -c 0x630ff -FILEMODE CIRCULAR -MAXFILE 2048
+CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m SQLNCLI11.1 -m SQLSERVER.SNI11.1 -c 0x630ff -FILEMODE CIRCULAR -MAXFILE 2048
 ```
 
 2.1. We strongly recommend taking a NETSH network trace on the same machine the BID trace is taken on - assuming client and server are on different machines. If you can see the error in the network trace, you can get the process and thread numbers from the NETSH trace and use that to filter the BID trace and use the timestamp to narrow your research.
