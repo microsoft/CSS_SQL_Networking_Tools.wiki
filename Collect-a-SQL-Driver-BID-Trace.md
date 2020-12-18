@@ -245,7 +245,7 @@ Edit the file and add entries as the example shows below:
 ```
 ["ODBC Driver 17 for SQL Server"]
 BIDTrace=yes
-BIDTraceFile=_/home/myappuser/bidtrace.log_
+BIDTraceFile=/home/myappuser/bidtrace.log
 BIDTraceFileSize=100240
 ```
 
