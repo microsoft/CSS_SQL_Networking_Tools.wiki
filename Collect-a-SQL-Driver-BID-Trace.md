@@ -175,7 +175,7 @@ To Trace SQL Native Client 11 and SQL Server 2012 on the same machine with a cir
 CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m SQLNCLI11.1 -m SQLSERVER.SNI11.1 -c 0x630ff -FILEMODE CIRCULAR -MAXFILE 2048
 ```
 
-2.1. We strongly recommend taking a NETSH network trace on the same machine the BID trace is taken on - assuming client and server are on different machines. If you can see the error in the network trace, you can get the process and thread numbers from the NETSH trace and use that to filter the BID trace and use the timestamp to narrow your research.
+2.1. We strongly recommend taking a **NETSH** network trace (see [[Collect a Network Trace]]) on the same machine the BID trace is taken on - assuming client and server are on different machines. If you can see the error in the network trace, you can get the process and thread numbers from the NETSH trace and use that to filter the BID trace and use the timestamp to narrow your research.
 
 2.2. Wait until the issue reproduces.
 
@@ -183,6 +183,12 @@ CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m SQLNCLI11.1 -m SQLSERVER.SNI11.1 -c 0
 ```
 CSCRIPT BID2ETWCONFIG.VBS STOP MYTRACE
 ```
+
+3.1. Wait for the command to complete and return you back to the command prompt.
+
+3.2. If you ran a NETSH trace, terminate it: `NETSH TRACE STOP`. Again, wait for the command to complete and return you to the command prompt or the trace may be corrupt.
+
+Note: Closing the console window will not terminate the traces; they will continue to run in the background. However, you can open a new Admin command prompt and terminate them.
 
 Note: You can capture multiple traces (steps 2 and 3) after step 1 is completed and the application restarted the one time.
 
