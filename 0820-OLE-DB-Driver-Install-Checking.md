@@ -61,7 +61,8 @@ Double-click the .REG file and then you can create a file with a .udl32 file ext
 
 The first step for validating a Provider is to see whether the name appears in the list of installed Providers of a 64-bit or 32-bit UDL dialog as shown above. If it doesn't, then you need to reinstall the Provider or consult the vendor.
 
-You can also trace the driver location in the registry. The driver name is a COM PROGNAME and you look it up in **HKEY_CLASSES_ROOT**.  
+You can also trace the driver location in the registry. The driver name is a COM PROGNAME and you look it up in **HKEY_CLASSES_ROOT**.
+
 In the following image, you can see the mapping between the PROGID **SQLNCLI11.1** and the Provider Name **SQL Server Native Client 11.0**.
 
 ![Provider PROGNAME in the registry](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_OLEDB_Progname.png)
@@ -70,7 +71,7 @@ The PROGID of both 32-bit and 64-bit Providers appears under this key.
 
 You will also not that in addition to **SQLNCLI11.1**, there is also a PROGID called **SQLNCLI11**. The reason for this is that a Provider developer may allow for multiple versions of the same provider to be installed side-by-side, each with a different numeric suffix. The unnumbered name is the version-independent PROGID. Applications can point to this and get redirected to the latest version of the provider.
 
-For all intents and purposes, these two different PROGID names should be equivalent. However, thee have been a small number of cases where they were not. Applications using the version-independent name failed to connect, but if using the versioned PROGID were able to connect. The reason is that the two entries pointed to different CLASID values, which is how we find the provider DLL.
+For all intents and purposes, these two different PROGID names should be equivalent. However, thee have been a small number of cases where they were not. Applications using the version-independent name failed to connect, but if using the versioned PROGID were able to connect. The reason is that the two entries pointed to different CLSID values, which is how we find the provider DLL.
 
 ![Provider CLSID](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_OLEDB_Progname_Clsid.png)
 
