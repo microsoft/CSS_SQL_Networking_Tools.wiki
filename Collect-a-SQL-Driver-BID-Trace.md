@@ -237,6 +237,23 @@ Here are some common scenarios and how to correct them.
 * Clear any -A named executables using the -CLEANUP command and -A command together. Restart the application.
 * Make sure the application is not a .NET Core application. BID tracing does not work in this scenario.
 
+### Linux ODBC Driver BID Tracing
+
+BID tracing on Linux is enabled via the driver properties in the odbcinst.ini file. This file is normally located at /etc/odbcinst.ini. If it is not located there, run the **odbcinst -j** command. It should list the folder containing the file.
+
+Edit the file and add entries as the example shows below:
+```
+["ODBC Driver 17 for SQL Server"]
+
+BIDTrace=yes
+BIDTraceFile=_/path/filename.log_
+BIDTraceFileSize=100240
+```
+
+Note: this is the same location where you would enable ODBC tracing, as well.
+
+The output file is a text file rather than an ETL file.
+
 ### BID Trace Analysis
 
 Analysis of BID traces is beyond the scope of this wiki. A Microsoft engineer from the SQL Networking team can help interpret the results.
