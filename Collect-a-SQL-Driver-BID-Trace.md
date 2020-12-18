@@ -6,7 +6,7 @@ The built-in diagnostic trace outputs the state of various driver APIs. This is 
 
 On Windows systems, a BID Trace is based on LOGMAN Event Tracing for Windows (ETW) tracing and results in an ETL file that can be read by NETMON or converted into a CSV file that you can open in Excel.
 
-On Linux systems, parameters in the ODBC configuration enable the tracing and the driver writes directly to the log file.
+On Linux and Mac systems, parameters in the ODBCINST.INI configuration enable the tracing and the driver writes directly to the log file.
 
 ### BID Trace vs ODBC Trace
 
