@@ -40,6 +40,7 @@ Windows Registry Editor Version 5.00
 [HKEY_CLASSES_ROOT\ft000001\shell\open\ddeexec]
 ```
 Double-click the .REG file and then you can create a file with a .udl32 file extension, e.g. test.udl32, and it will launch the 32-bit UDL dialog.
+
 ![32-bit UDL Dialog](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/UDL_Providers.png)
 
 ### Validating an OLE DB Provider
