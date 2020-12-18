@@ -40,3 +40,28 @@ HKEY_CURRENT_USER\Software\ODBC
 HKEY_CURRENT_USER\Software\Wow6432Node\ODBC
 ```
 
+The ODBC.INI subkey contains a list of all the Data Source Names (DSNs) and a subkey for each DSN. The ODBCINST.INI subkey lists all the drivers.
+
+![ODBC.INI Registry Key](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_ODBC_Datasources.png)
+
+If there is a problem loading a driver via DSN, check the ODBC.INI to find out which driver the DSN is using.
+
+![DNS Registry Values](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_ODBC_Datasource_Detail.png)
+
+Note: The LastUser entry does not affect the connection string. This is only used when testing the DSN in the ODBC Administrator.
+
+Validate the server name, database name, and whether the driver is installed. If the driver cannot be loaded, you will get an error message:
+```
+     ERROR [IM002] [Microsoft][ODBC Driver Manager] Data source name not found and no default driver specified.
+```
+Even if the Driver path in the DSN is incorrect, the driver manager can still locate it in the ODBCINST.INI subkey from the driver name listed in the ODBC Data Sources registry key.
+
+![ODBC Registry Driver Detail](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/REGEDIT_ODBC_Driver_Detail.png)
+
+### Supporting 3rd-Party Driver Installation
+
+For 3rd-party ODBC drivers, Microsoft support is limited to:
+* Checking that the driver registry keys are present. If not, reinstall or consult the vendor.
+* Checking that the paths point to a DLL that actually exists. If not, reinstall or consult the vendor.
+* Creating a test DSN and performing a connection test.
+* Helping capture a PROCMON trace that can be analyzed by the vendor.
