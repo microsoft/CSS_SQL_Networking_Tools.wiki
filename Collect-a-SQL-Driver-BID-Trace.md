@@ -253,6 +253,8 @@ Note: this is a different location than where you would enable ODBC tracing, whi
 
 The output file is a text file rather than an ETL file.
 
+Remove the trace settings from the odbcinst.ini file when you are finished tracing. Restart your application
+
 ### BID Trace Analysis
 
 Analysis of BID traces is beyond the scope of this wiki. A Microsoft engineer from the SQL Networking team can help interpret the results.
