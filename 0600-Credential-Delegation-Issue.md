@@ -50,8 +50,41 @@ A number of sections below will have reference to the DIAGINFO.ASPX page, which 
 ### 0600.4 Alternate Delegation Scenarios to be Aware of
 
 **0600.4.1 IIS and SQL Server on the same machine**  
-As long as DIAGINFO.ASPX shows either NTLM or Kerberos credentials with an Impersonation Level of either Impersonation or Delegatable, this scenario should work. If not, make sure the user can connect directly to the SQL Server machine. If not, troubleshoot as a regular Authentication issue. If the user can connect to the SQL Server, then you may be running into an issue that can be resolved by the DisableLoopbackChecks or BackConnectionHostNames registry keys. See https://support.microsoft.com/en-us/help/926642/error-message-when-you-try-to-access-a-server-locally-by-using-its-fqd
+As long as DIAGINFO.ASPX (see 0600.3.4 above) shows either NTLM or Kerberos credentials with an Impersonation Level of either Impersonation or Delegatable, this scenario should work. If not, make sure the user can connect directly to the SQL Server machine. If not, troubleshoot as a regular Authentication issue. If the user can connect to the SQL Server, then you may be running into an issue that can be resolved by the DisableLoopbackChecks or BackConnectionHostNames registry keys. See https://support.microsoft.com/en-us/help/926642/error-message-when-you-try-to-access-a-server-locally-by-using-its-fqd
 
 **0600.4.2 Constrained Delegation**  
 Normal Kerberos delegation is "unconstrained" or "full" since you can delegate credentials to any machine or service that has the appropriate SPNs defined and the service account is Trusted for Delegation. You can also set up Constrained delegation, where credentials can only be delegated to named back-end servers. Constrained delegation can force Kerberos authentication, or when connecting to a back end resource, such as a file share, where Kerberos cannot be used, can be configured to use "Any" authentication.
+
+**0600.4.3 Multiple Domains**  
+If the web server, SQL Server, or user machine/account are not all in the same domain, first validate delegation on systems that are all in the same domain. e.g. if the user and IIS are in Domain A and SQL Server is in domain B, can the web site delegate credentials to a SQL Server in Domain A? Can a user and IIS machine in Domain B delegate to the SQL Server in Domain B?
+
+If same-domain delegation works but cross-domain delegation fails, then the issue is likely domain trusts or selective authentication or similar.
+
+**0600.4.4 IIS Account Impersonation Deconstructed**  
+Which IIS account is being used can be somewhat confusing. Fortunately, if using DIAGINFO.ASPX, the "Running as User" and "Name" user accounts give this information. These values should be the same. If not, you should check the web site authentication mode and the web.config impersonation mode.
+
+The topics below show how the different web site settings affect which account will be used.
+
+**0600.4.4.1 ASP.NET Impersonation**  
+This is governed by the `<identity impersonate=.../>` tag in the web.config file.  
+If FALSE, then the w3wp.exe service account (App Pool account) is used. NTLM or Kerberos can work, but cannot delegate user credentials.  
+If TRUE and userName and password attributes are present in the tag, then the account named by userName is used. NTLM or Kerberos can work.  
+If TRUE and a userName and password are not supplied, then we are in a true delegation scenario and continue with this workflow.
+
+**0600.4.4.2 Anonymous Authentication / Forms Authentication**  
+If TRUE, then the IIS Anonymous account (IUSR) is used. This is a local account and cannot reach off-box resources.  
+If FALSE, then continue to the next section.
+
+**0600.4.4.3 Basic Authentication / Digest Authentication**  
+The user is logged in locally, no delegation, no double-hop. You can connect using either NTLM or Kerberos to SQL Server.
+
+**0600.4.4.4 Windows Authentication**  
+The client's user account will be delegated. Continue with this workflow.
+
+**0600.4.4.4 Claims Authentication**
+Claims authentication can use Forms or Windows credentials to get a cookie to the web site, which basically uses Anonymous authentication. This is rare in IIS but more common in SharePoint 2010 and later. In order to delegate credentials, the application must call the Claims to Windows Token Service (C2WTS) in order to get a Windows token (credentials) with which to call and external server. This is necessary when connecting to SQL Server, which does not support Claims Authentication connections. The Name in DIAGINFO.ASPX may look like `+w|username|0` in a Claims-enabled web site. You should engage SharePoint or an appropriate resource to assist with this case.
+
+With a Claims-Enabled web site, the web application could also use a SQL login using the TCP/IP protocol, or explicitly impersonate a Windows account, e.g. Reporting Services Data Source using Stored Credentials, or use the ASP.NET Impersonation settings to impersonate a Windows account or the App Pool account, all of which do not involve delegating the user credentials.
+
+
 
