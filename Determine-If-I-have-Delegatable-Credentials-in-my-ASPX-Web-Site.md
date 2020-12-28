@@ -1,4 +1,4 @@
-# Determine I have Delegatable Credentials in my ASPX Web Site
+# Determine If I have Delegatable Credentials in my ASPX Web Site
 The nice thing about ASPX-based web sites is that you can add an in-line scripted page to the site and it will compile the next time the App Pool is restarted and become part of the application. This can work for your own web site, but it can also work for other sites that are ASPX-based. This will probably also work for ASMX-based SOAP service sites but probably not for MVC-based web sites.
 
 
