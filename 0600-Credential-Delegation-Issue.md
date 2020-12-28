@@ -169,5 +169,20 @@ Use one of the techniques in this article to determine whether you can connect t
 
 0600.5.4.3 If there is a timeout or networking issue, use the [[0200 Consistent Network Issue]] workflow.
 
+**0600.5.5 Delegation Testing**
 
+Once both IIS and SQL show Kerberos individually, it is time to test delegation.
 
+**0600.5.6 Delegation Failure Actions
+
+This section is when both 0600.5.1 and 0600.5.3 are working, but 0600.5.5 fails. If 0600.5.1 or 0600.5.3 fail, see sections 0600.5.2 and 0600.5.4 respectively and then move to 0600.5.5.
+
+Check the following items:
+
+0600.5.6.1. Is the user account marked Sensitive? If so, it cannot be delegated. Typically, this is for domain administrators, but can be set by Group Policy.
+
+0600.5.6.2. Can other accounts be delegated?
+
+0600.5.6.3. If more than one domain is involved, can credentials for accounts from the web server / SQL Server domain be delegated?
+
+0600.5.6.4. You may want to engage Microsoft support for assistance.
