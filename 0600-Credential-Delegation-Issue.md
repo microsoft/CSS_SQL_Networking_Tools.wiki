@@ -22,8 +22,10 @@ Here is the conceptual diagram of Kerberos delegation.
 
 ### 0600.3 Pre-Work
 
-**0600.3.1 Please perform the initial data collection and narrowing steps:**  
-[[0100 Initial Data Collection and Scoping Questions]].  
+**0600.3.1 Please perform the initial data collection and narrowing steps:**
+
+[[0100 Initial Data Collection and Scoping Questions]]
+
 This will help get a macro perspective of the scope of an issue, such as whether the issue affects multiple computers or just one, or whether only those computers in a specific data center are facing issues. This can help focus the troubleshooting steps. It will also make you prepared for discussing the issue with Microsoft Support should you choose to do so.
 
 **0600.3.2 Make sure you understand the application architecture. Make a summary in a succinct form, similar to the below description:**
