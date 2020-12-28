@@ -86,16 +86,16 @@ This page lists known issues grouped by category. Some items may appear in more 
 | NETBIOS Name | Use of the NETBIOS name, e.g. SQLPROD01, rather than the fully-qualified domain name, e.g. SQLPROD01.CONTOSO.COM, may result in the wrong DNS suffix being appended. Check the network settings for the default suffixes and make sure they are correct or use the fully qualified name to avoid issues. |
 | Delegating Credentials to Access or Excel | The JET and ACE providers are like any file system destination and you must use constrained delegation to allow SQL Server to read files located on another machine. In general, the ACE provider should not be used in a linked server as this is expressly not supported if anything goes wrong. |
 | Disjoint DNS Namespace | If the organizational hierarchy in Active Directory and in DNS do not match, the wrong SPN might be generated if using the NETBIOS name in the connection string. The SPN will not be found and NTLM credentials will be used instead of Kerberos credentials. Use the fully-qualified name of the server or explicitly specify the SPN name in the connection string to mitigate problems. A disjoint namespace may  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
-|  |  |
+| SQL Alias | A SQL Server alias may cause an unexpected SPN to be generated. This will result in NTLM credentials if the SPN is not found, or an SSPI failure, if it inadvertently matches the SPN of another server. |
+| Web Site Host Header | If the web site has a host header name, the HOSTS SPN cannot be used. An explicit HTTP SPN must be used. If absent, NTLM will be used and cannot be delegated to a back-end SQL Server or other service. |
+| HOSTS File | The hosts file overrides DNS lookups and may cause and unexpected SPN name to be generated. This will cause NTLM credentials to be used. If an unexpected IP address is in the hosts file, the SPN generated may not match the back-end pointed to. |
+| Delegating to a File Share | Constrained delegation (to Any) must be used in this scenario. |
+| HTTP Ports | Normally, HTTP SPNs do not use port numbers, e.g. HTTP/WEB01.CONTOSO.COM, but you can enable this via policy on the clients. The SPN would then have to be in this format, HTTP/WEB01.CONTOSO.COM:88, to enable Kerberos to work. Otherwise, NTLM credentials are used. The following article discusses why enabling this is not a good idea: http://blog.michelbarneveld.nl/michel/archive/2009/11/14/the-reason-why-kb911149-and-kb908209-are-not-the-soluton.aspx |
 
 ### 0420.8 Miscellaneous Issues
 
 | Hypothesis | More Information |
 | :--------- | :--------------- |
-|  |  |
-|  |  |
+| Integrated Authentication is not Enabled | In Internet Explorer, make sure the Integrated Windows Authentication is enabled. |
+| Wrong Internet Zone | The web site needs to be in the Local Intranet zone or credentials will not be automatically passed. |
+| IIS Authentication | The web site needs to be configured to allow Windows Authentication and the web.config file needs to have <identity impersonate="true" /> set. |
