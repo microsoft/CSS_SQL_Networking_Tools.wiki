@@ -1,4 +1,4 @@
-# 0600 Credential Delegation (double Hop) Issue
+# 0600 Credential Delegation (Houble Hop) Issue
 
 ### 0600.1 Is this the correct workflow?
 Does the issue only affect database connections, or does it affect web and file share connections, too?
