@@ -89,7 +89,7 @@ With a Claims-Enabled web site, the web application could also use a SQL login u
 ### 0600.5 Isolation Technique
 This technique tests the web site and SQL Server independently to see whether Kerberos credentials are being used and delegatable credentials are available. It starts with IIS as the mid-tier application.
 
-** 0600.5.1 Does the browser user have delegatable credentials in IIS?**  
+**0600.5.1 Does the browser user have delegatable credentials in IIS?**  
 Try to implement this technique if at all possible. It gives direct evidence that is difficult to obtain otherwise. If you cannot implement this, then consult your web app developer as to the best way to determine this.
 
 [[Determine If I have Delegatable Credentials in my ASPX Web Site]]
@@ -152,8 +152,22 @@ Follow this procedure if the credentials are not Kerberos or are Kerberos but ar
 
 0600.5.2.7 If other users can delegate their credentials but one user cannot, you may want to engage the IIS support team or the Active Directory team regarding this one account.
 
-0600.5.2.8 If the above does not help you get delegatable credentials in the web application, engage the IIS support team or the Active Directory team to assist. Having the AspxInfo.ASPX page results will help.
+0600.5.2.8 If the above does not help you get delegatable credentials in the web application, engage the IIS support team or the Active Directory team to assist. Having the DiagInfo.ASPX page results will help.
 
+
+**0600.5.3 Can the user connect to SQL Server using Kerberos credentials?**
+
+Use one of the techniques in this article to determine whether you can connect to the SQL Server machine with Kerberos credentials. Make sure the client and server are on different machines. If possible, run the test from the web server.
+
+[[Determine If I Am Connected to SQL Server using Kerberos Authentication]]
+
+**0600.5.4 SQL Failure Actions**
+
+0600.5.4.1 If the Auth Scheme is NTLM rather than Kerberos, troubleshoot using the [[0400 Consistent Authentication Issue]] workflow.
+
+0600.5.4.2 If there is a login failure, troubleshoot using the [[0400 Consistent Authentication Issue]] workflow.
+
+0600.5.4.3 If there is a timeout or networking issue, use the [[0200 Consistent Network Issue]] workflow.
 
 
 
