@@ -98,4 +98,4 @@ This page lists known issues grouped by category. Some items may appear in more 
 | :--------- | :--------------- |
 | Integrated Authentication is not Enabled | In Internet Explorer, make sure the Integrated Windows Authentication is enabled. |
 | Wrong Internet Zone | The web site needs to be in the Local Intranet zone or credentials will not be automatically passed. |
-| IIS Authentication | The web site needs to be configured to allow Windows Authentication and the web.config file needs to have <identity impersonate="true" /> set. |
+| IIS Authentication | The web site needs to be configured to allow Windows Authentication and the web.config file needs to have /<identity impersonate="true" /> set. |
