@@ -60,7 +60,7 @@ This page lists known issues grouped by category. Some items may appear in more 
 | Account Disabled | You will not be able to login with this account or start a service with it. |
 | Account not in Group | Access to the database is via groups rather than individually. Check the SQL logins to enumerate allowed groups and make sure the user belongs to one of them. |
 | Cross-Domain Groups | Users from the remote domain should belong to a group in the SQL Server domain. If the domains lack proper trust, putting the users in a group in the remote domain may prevent the SQL Server from enumerating the group's membership. |
-| Firewall Blocks the DC | Make sure the Domain Controller is accessible from the client or the SLQ Server via NLTEST /SC_QUERY:CONTOSO. |
+| Firewall Blocks the DC | Make sure the Domain Controller is accessible from the client or the SQL Server via NLTEST /SC_QUERY:CONTOSO. |
 | DC Offline | See above. NLTEST can also force the computer to switch to another DC. |
 | Domain Trust | The trust level between domains may cause failures in account authentication or the visibility of SPNs. You can use the SETSPN and RUNAS commands to test this independent of your application. |
 | Selective Authentication | Selective Authentication is a feature of domain trusts that allows the domain administrator to limit which users have access to resources in the remote domain. Make sure the failing user is allowed to authenticate in the remote domain. |
@@ -83,9 +83,9 @@ This page lists known issues grouped by category. Some items may appear in more 
 | Per-Service-SID | This feature limits local connections to use NTLM and not Kerberos and the authentication method. The service can make a single hop to another server using NTLM credentials, but it cannot be delegated further without the use of constrained delegation. |
 | Legacy Providers and Named Pipes | The legacy OLE DB Provider (SQLOLEDB) and ODBC Driver {SQL Server} that come with Windows do not support Kerberos over Named Pipes, only NTLM. Use a TCP connection to allow Kerberos. |
 | Kernel Mode Authentication | Normally, the SPN must be on the App Pool account for web servers, but when using Kernel Mode Authentication, authentication is performed in the kernel and the computer's HOST SPN is used. This setting may be used if the server hosts a number of different web sites using the same host header URL, different App Pool accounts, and Windows Authentication.<br/><https://docs.microsoft.com/en-us/iis/configuration/system.webserver/security/authentication> |
-|  |  |
-|  |  |
-|  |  |
+| NETBIOS Name | Use of the NETBIOS name, e.g. SQLPROD01, rather than the fully-qualified domain name, e.g. SQLPROD01.CONTOSO.COM, may result in the wrong DNS suffix being appended. Check the network settings for the default suffixes and make sure they are correct or use the fully qualified name to avoid issues. |
+| Delegating Credentials to Access or Excel | The JET and ACE providers are like any file system destination and you must use constrained delegation to allow SQL Server to read files located on another machine. In general, the ACE provider should not be used in a linked server as this is expressly not supported if anything goes wrong. |
+| Disjoint DNS Namespace | If the organizational hierarchy in Active Directory and in DNS do not match, the wrong SPN might be generated if using the NETBIOS name in the connection string. The SPN will not be found and NTLM credentials will be used instead of Kerberos credentials. Use the fully-qualified name of the server or explicitly specify the SPN name in the connection string to mitigate problems. A disjoint namespace may  |
 |  |  |
 |  |  |
 |  |  |
