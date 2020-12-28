@@ -86,5 +86,74 @@ Claims authentication can use Forms or Windows credentials to get a cookie to th
 
 With a Claims-Enabled web site, the web application could also use a SQL login using the TCP/IP protocol, or explicitly impersonate a Windows account, e.g. Reporting Services Data Source using Stored Credentials, or use the ASP.NET Impersonation settings to impersonate a Windows account or the App Pool account, all of which do not involve delegating the user credentials.
 
+### 0600.5 Isolation Technique
+This technique tests the web site and SQL Server independently to see whether Kerberos credentials are being used and delegatable credentials are available. It starts with IIS as the mid-tier application.
+
+** 0600.5.1 Does the browser user have delegatable credentials in IIS?**  
+Try to implement this technique if at all possible. It gives direct evidence that is difficult to obtain otherwise. If you cannot implement this, then consult your web app developer as to the best way to determine this.
+
+[[Determine If I have Delegatable Credentials in my ASPX Web Site]]
+
+Here are some additional output examples:
+
+In the example below, the impersonation level is Impersonation. This means that the web application does not have delegatable credentials and connecting to a remote SQL Server using Windows authentication will likely result in  a login failure for the anonymous user.
+```
+Running as user: CONTOSO\userx
+Browser User: CONTOSO\userx
+Authentication Type: NEGOTIATE (Authenticated)
+Name: CONTOSO\userx
+...
+Auth type: Kerberos
+Impersonation Level: Impersonation
+The server process can impersonate the client's security context on its local system. The server cannot impersonate the client on remote systems.
+```
+If the Auth Type is NTLM or None, then delegation will also not succeed.
+
+If Form's or Anonymous authentication are enabled, you may see an entry similar to the one below. You cannot connect to SQL Server using the IUSR account.
+```
+Running as user: NT AUTHORITY\IUSR
+Browser User: 
+Authentication Type: (Not authenticated)
+Name: NT AUTHORITY\IUSR
+...
+Auth type: Negotiate
+Impersonation Level: Impersonation
+The server process can impersonate the client's security context on its local system. The server cannot impersonate the client on remote systems.
+```
+
+In the example below, ASP.NET impersonation is turned off and the page is impersonating the App Pool account: `<identity impersonate="false" />`
+```
+Running as user: IIS APPPOOL\Classic .NET AppPool
+Browser User: 
+Authentication Type: (Not authenticated)
+Name: IIS APPPOOL\Classic .NET AppPool
+...
+Auth type: Negotiate
+Impersonation Level: None
+An impersonation level is not assigned..
+```
+
+**0600.5.2 IIS/ASP Failure Actions**  
+Follow this procedure if the credentials are not Kerberos or are Kerberos but are not delegatable.
+
+0600.5.2.1 Run SETSPN -L using the IIS app pool account. This will list all the SPNs associated with that site. Make sure there is an SPN for each way a user might type the web site name, e.g. both HTTP/WEB01 and HTTP/WEB01.CONTOSO.COM. The browser does not fix up the domain name and add the DNS suffix if missing, so you need an entry per name variant.
+
+0600.5.2.2 If the app pool is running a local account, such as Network Service, make sure the name variants are on the HOSTS SPN and that there is not an HTTP SPN that might be on a different service account. The browser searches for the HTTP SPN first and then falls back to the HOSTS SPN.
+
+0600.5.2.3 Check whether the web site allows Kernel Mode authentication. If it does, then all SPNs need to be on the machine account and not on the App Pool account. This is off by default.
+
+![Kernel Mode Authentication in IIS](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/IISKernelModeAuth.jpg)
+
+0600.5.2.4 Make sure the browser user is typing the web site name and not the IP address.
+
+0600.5.2.5 This article goes over more scenarios regarding delegation from a web site: https://docs.microsoft.com/en-us/troubleshoot/iis/troubleshoot-kerberos-failures-ie
+
+600.5.2.6 If the credentials are Kerberos but are not delegatable, check whether the user account is marked as Sensitive in Active Directory. Make sure the app pool account is marked as Trusted for Delegation in Active Directory.
+
+0600.5.2.7 If other users can delegate their credentials but one user cannot, you may want to engage the IIS support team or the Active Directory team regarding this one account.
+
+0600.5.2.8 If the above does not help you get delegatable credentials in the web application, engage the IIS support team or the Active Directory team to assist. Having the AspxInfo.ASPX page results will help.
+
+
 
 
