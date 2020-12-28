@@ -28,7 +28,7 @@ Here is the conceptual diagram of Kerberos delegation.
 
 * There are two domains involved: CONTOSO and FABRIKAM.
 * The client (SPARKY.CONTOSO.COM) is Windows 2012.
-* The user (CONTOSO\JOHNDOE) runs EDGE and connects to a web server (_HTTP://WEB01.CONTOSO.COM/Accounting) using Integrated security.
+* The user (CONTOSO\JOHNDOE) runs EDGE and connects to a web server (`HTTP://WEB01.CONTOSO.COM/Accounting`) using Integrated security.
 * The IIS app pool runs as (CONTOSO\WEB_SVC).
 * The web server connects to SQL Server 2014 (SQLProd01.FABRIKAM.COM\Accounting on port 1433) using the SqlClient .NET 4.6.2 Provider and delegates the user credentials to SQL Server via integrated security.
 * The SQL Server service account is FABRIKAM\SQL_SVC_01.
