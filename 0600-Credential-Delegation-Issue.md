@@ -39,6 +39,12 @@ SETSPN -L CONTOSO\WEB_SVC > c:\temp\spns.txt             > creates a new file
 SETSPN -L FABRIKAM\SQL_SVC_01 >> c:\temp\spns.txt        >> appends to a file
 ```
 
+**0600.3.4** View ASPX/ASMX Web Site Credentials
+A number of sections below will have reference to the DIAGINFO.ASPX page, which can be placed in most ASP.NET .ASPX-page-based web sites, and may also work with .ASMX web services. But it will probably not work with MVC web sites. Read the topic linked below and see if you can place it in your web site. It does not require any DLLs and is just an in-line scripted page. Restarting IIS is required.
+
+[[Determine If I have Delegatable Credentials in my ASPX Web Site]]
+
+
 ### 0600.4 Alternate Delegation Scenarios to be Aware of
 
 **0600.4.1 IIS and SQL Server on the same machine**  
