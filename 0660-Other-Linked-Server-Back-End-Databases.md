@@ -1,4 +1,4 @@
-# 0660 Other Linked Server Back End Databases
+# 0660 Other Linked Server Back-end Databases
 
 ### 0660.1 Is this the correct workflow?
 Does the issue only affect database connections, or does it affect web and file share connections, too?
