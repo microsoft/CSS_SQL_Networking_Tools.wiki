@@ -14,7 +14,7 @@ Does the issue only affect database connections, or does it affect web and file 
 * Is the error a connection timeout or other network failure? If yes, use one of the networking workflows.
 
 ### 0650.2 Moving Parts
-The initial goal is to try to isolate whether the web server or the SQL Server is not accepting Kerberos credentials. If there are problems after that, we have additional troubleshooting steps.
+The initial goal is to try to isolate whether either or both the SQL Servers is not accepting Kerberos credentials. If there are problems after that, we have additional troubleshooting steps.
 
 Here is the conceptual diagram of Kerberos delegation.
 
