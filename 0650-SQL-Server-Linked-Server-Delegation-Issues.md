@@ -42,3 +42,37 @@ This will help get a macro perspective of the scope of an issue, such as whether
 SETSPN -L CONTOSO\SQL_STAGE01_SVC > c:\temp\spns.txt     > creates a new file
 SETSPN -L FABRIKAM\SQL_SVC_01 >> c:\temp\spns.txt        >> appends to a file
 ```
+
+### 0650.4 Isolation Technique
+
+In this section, we are going to determine whether the user can connect to both SQL Servers with a regular client-server connection and Kerberos credentials. Once the individual connections are working with Kerberos credentials, we will test the delegation scenario. If any of the pieces fail, then the workflow will have appropriate actions.
+
+**0650.4.1 Can the user connect to SQL Server using Kerberos Credentials?**
+
+**Do for each server in turn**
+
+Use one of the techniques in this article to determine whether you can connect to the SQL Server machine with Kerberos credentials. Make sure the client and server are on different machines. If possible, run the test from the user's computer.
+
+[[Determine If I Am Connected to SQL Server using Kerberos Authentication]]
+
+**0650.4.2 SQL Failure Actions**
+
+0650.4.2.1 If the Auth Scheme is NTLM rather than Kerberos, troubleshoot using the [[0400 Consistent Authentication Issue]] workflow.
+
+0650.4.2.2 If there is a login failure, troubleshoot using the [[0400 Consistent Authentication Issue]] workflow.
+
+0650.4.2.3 If there is a timeout or networking issue, use the [[0200 Consistent Network Issue]] workflow.
+
+**0650.4.3 Delegation Testing**
+
+**Only perform this step if you can connect to both SQL Server machines using Kerberos credentials**
+
+0650.4.3.1 In SQL Server Management Studio, on the mid-tier SQL Server, validate a distributed query runs. It should look similar to the following:
+```
+SELECT Count(*) FROM SQLProd01.Northwind.dbo.Customers
+```	
+
+If that fails, then the linked server itself is misconfigured and you should be troubleshooting that until it works.
+
+0650.4.3.2 Take the test script used to see if you can connect using Kerberos. Modify it to run the distributed query instead of the auth query and test again.
+
