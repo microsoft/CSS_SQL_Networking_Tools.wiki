@@ -76,3 +76,17 @@ If that fails, then the linked server itself is misconfigured and you should be 
 
 0650.4.3.2 Take the test script used to see if you can connect using Kerberos. Modify it to run the distributed query instead of the auth query and test again.
 
+**0650.4.4 Delegation Failure Actions**
+
+This section is for when the script can connect to both servers individually and either SSMS fails to delegate from the mid-tier machine or SSMS works and the script fails to delegate when run on the client machine.
+
+0650.4.4.1 SSMS delegation fails. Check connecting from SSMS on the mid-tier server to the back-end server. If this fails, use the [[0400 Consistent Authentication Issue]] workflow.
+
+0650.4.4.2. SSMS delegation fails. Check connecting from SSMS on the mid-tier server to the back-end server. If this works:
+
+* Check the linked server properties and make sure they are pointing to the correct back-end server.
+* Script the Linked Server to a new Query Window and then delete and recreate. Test again. Sometimes, the Linked server can cache bad information.
+* Check that the problem affects other users. If not, is the user account marked sensitive? If it affects all users, is the server account trusted for delegation?
+* Check the Linked Server Security settings and make sure there are no Login Mappings that could be breaking things.
+
+![Linked Server Properties](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/LinkedServerSecurityProperties.jpg)
