@@ -1,4 +1,4 @@
-# 1001 Windows 10 Enterprise Breaks Delegation
+# 2001 Windows 10 Enterprise Breaks Delegation
 
 ### Symptom
 Windows 10 users complain they can no longer use linked servers or web sites that delegate credentials to SQL Server.  
