@@ -51,6 +51,8 @@ Most issues fall into one of a few types. It is important to determine which cat
 * [[0820 OLE DB Driver Install Checking]]
 * [[0830 .NET Driver Install Checking]]
 
+* [[2000 Specific Issues]]
+
 ### Disclaimer
 
 The workflow may not help you resolve your issue completely but should serve to narrow the issue as much as possible and, should you need to contact Microsoft Support, serve to make your support experience more focused and efficient.
