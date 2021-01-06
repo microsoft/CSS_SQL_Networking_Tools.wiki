@@ -138,9 +138,9 @@ TLS 1.2 is supported by SQL Server 2008 and later, as well as related driver ver
 
 ![TLS Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_TLS.jpg)
 
-### Application Intent Read-Only Connection Redirection Report
+### Connection Redirection Report
 
-In an Always-On cluster, you can offload read-only traffic from the primary server. This report displays information about any connections that are redirected to another server.
+In an Always-On cluster, you can offload read-only traffic from the primary server. In SQL Azure databases, the login gateway service will redirect connections to the actual SQL Server IP address and port number. This report displays information about any connections that are redirected to another server.
 
 ### Ephemeral Ports Report
 
