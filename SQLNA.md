@@ -37,12 +37,14 @@ Download the SQLNA.EXE and SQLNAUI.EXE executables to a folder of your choice. I
 * Listing all files read including the beginning and ending timestamps found in each file to help line up with other logs.
 * Listing the amount of SQL Server traffic found compared to overall TCP traffic.
 * Listing all SQL Servers found, regardless of port number, along with statistics about each server.
+* Listing all Domain Controllers found and how many DNS, Kerberos, LDAP, and MSRPC conversations are seen for them.
 * Optional, off by default: Listing statistics about all successful connections.
 * Listing all SQL conversations that end with a reset connection, along with statistics.
 * Listing all SQL conversations that do not complete a login, or where the LoginAck comes after the connection was closed.
+* Listing all connections to the DC that are not responded to.
 * Listing all SQL conversations that had an Attention packet.
 * Listing all SQL conversations that did not use TLS 1.2 and whether requested by the client or forced by the server.
-* Listing Application Intent = readonly conversations that were redirected to another server.
+* Listing all SQL conversations that were redirected (via Application Intent = readonly or the Azure DB Gateway) to another server.
 * Listing ephemeral port usage.
 * Listing SQL Browser traffic.
 * Listing failed Kerberos SPN requests.
@@ -83,6 +85,18 @@ This report also lists the IP address of the machine the network capture was tak
 This report identifies all the SQL Server instances found in the network trace, even if not on port 1433, and various properties of the servers and their traffic statistics. The statistics show how busy each server is and if there are any problems that you should be aware of. Some information is gained from login packets and SQL Browser traffic. If these items are not present in the trace, some columns may be blank. These statistics will be broken out in later reports.
 
 ![SQL Servers Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_SQL_SERVERS.jpg)
+
+### Domain Controllers Report
+
+This report displays all domain controllers that could be identified from conversations on ports 53 (DNS), 88 (Kerberos), or 389 (LDAP). MRSPC conversations (ports vary) are also identified as SQL Server uses this service to confirm NTLM logins.
+```
+The following Domain Controllers were visible in the network trace:
+
+    IP Address  Files  Clients  Conversations  Kerb Conv  DNS Conv  LDAP Conv  MSRPC Conv  MSRPC Port  Frames    Bytes
+    ----------  -----  -------  -------------  ---------  --------  ---------  ----------  ----------  ------  -------
+    10.10.10.1      0        2             80          0        61          0           5       49673     448  104,027
+    10.10.10.2      0        1             17          4         0          5           7       49673     292  111,353
+```
 
 ### Successful Conversations Report (Off by default)
 
