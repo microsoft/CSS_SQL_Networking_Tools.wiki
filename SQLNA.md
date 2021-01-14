@@ -140,6 +140,12 @@ Note: Some false positives may also be displayed:
 * Encrypted logins will have the LoginAck packet encrypted so the application cannot detect it.
 * The login continues after the trace stopped.
 
+### Domain Controller Login Failure Report
+
+This report lists all failed connections (SYN packets with no response) to the identified domain controllers. The start and end offsets can be used to line up any failures with login failures and may point to issues with the DC affecting the timeliness of login processing. Events appearing in the histogram will show slightly earlier than the connection failure as this is based on the time of the final packet in the conversation.
+
+![Domain Controller Login Failure Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_DC_LOGIN_FAILURE.jpg)
+
 ### Attention Report
 
 The client generally raises an Attention to the server if it times out a query and needs to cancel it.
