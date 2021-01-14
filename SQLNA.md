@@ -92,10 +92,10 @@ This report displays all domain controllers that could be identified from conver
 ```
 The following Domain Controllers were visible in the network trace:
 
-    IP Address  Files  Clients  Conversations  Kerb Conv  DNS Conv  LDAP Conv  MSRPC Conv  MSRPC Port  Frames    Bytes
-    ----------  -----  -------  -------------  ---------  --------  ---------  ----------  ----------  ------  -------
-    10.10.10.1      0        2             80          0        61          0           5       49673     448  104,027
-    10.10.10.2      0        1             17          4         0          5           7       49673     292  111,353
+  IP Address  Files  Clients  Conversations  Kerb Conv  DNS Conv  LDAP Conv  MSRPC Conv  MSRPC Port  Frames    Bytes
+  ----------  -----  -------  -------------  ---------  --------  ---------  ----------  ----------  ------  -------
+  10.10.10.1      0        2             80          0        61          0           5       49673     448  104,027
+  10.10.10.2      0        1             17          4         0          5           7       49673     292  111,353
 ```
 
 ### Successful Conversations Report (Off by default)
