@@ -9,7 +9,7 @@ Depending on the scenario you want, different tools may offer some advantages ov
 | :------- | :------------- |
 | Easily Reproducible Issue | If the issue is reliably reproducible, testing using WireShark or NETMON using the GUI is a relatively simple method for performing the capture.|
 | Long-Running Capture | Use NMCAP or WireShark with chain files. You can also use a circular capture, but have to terminate the capture quickly to prevent relevant data from being overwritten. Chain files are preferred. You may have to monitor how much disk space they take up and delete older files if your system is low on storage. WireShark can limit the number of chain files, NMCAP does not. |
-| Cannot Install On the Server | NMCAP is installed on every version of Window since 2008 R2. You can capture a trace without having to install another tool.|
+| Cannot Install On the Server | NETSH is installed on every version of Window since 2008 R2. You can capture a trace without having to install another tool.|
 | Winsock Details | By using SCENARIO=NETCONNECTION, NETSH will also log WinSock and other low-level TCP events to the capture file. |
 | Linux or MAC Systems | You can use WireShark on these systems or any other capture tool that is compatible with the PCAP format or other format that WireShark can open.|
 | Capture loopback/local network traffic | Installing NPCAP as part of the WireShark installation allows you to select the loopback adapter for capturing local network traffic, i.e. client and server are on the same machine. |
