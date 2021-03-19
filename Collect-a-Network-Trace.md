@@ -70,7 +70,7 @@ Note: NMCAP must be run from an Admin command prompt.
 | :---------- | :------ |
 | Stop the capture | **CTRL+C**<br>Do not close the window until the command-prompt reappears. Doing so will prevent the frame table from being written and the file will contain no identifiable frame data. If you capture a chained trace and the last file is bad, closing the window too soon is usually the cause. |
 | Basic non-chained capture with Process names | **NMCAP /network * /capture /file c:\data\%computername%.cap /captureprocesses** |
-| Basic chained capture | **NMCAP /network * /capture /file c:\data\%computername%.chn:100M**<br>Nnote **CHN** file extension in the command. Produces multiple files of 100MB each. |
+| Basic chained capture | **NMCAP /network * /capture /file c:\data\%computername%.chn:100M**<br>Note **CHN** file extension in the command. Produces multiple files of 100MB each. |
 | Chained capture with packet truncation | **MCAP /network * /capture /file c:\data\%computername%.chn:100M /maxframelength 180** |
 | Auto-stop after 4 hours | **NMCAP /network * /capture /file c:\data\%computername%.chn:100M /maxframelength 180 /stopwhen /timeafter 240 min** |
 | Auto-stop at a set time | **NMCAP /network * /capture /file c:\data\%computername%.chn:100M /maxframelength 180 /stopwhen /time 3:00:00 PM 9/10/2020** |
