@@ -121,6 +121,14 @@ However, when uploading or downloading a large amount of data, the ACK packets m
 
 The antivirus and filter drivers are very difficult to prove as the culprit. An empirical test is almost always required. Create an exception for the application or SQL Server in the antivirus and them monitor for 48 hours to see if the behavior improves. If an exception cannot be set, uninstall the device and reboot; disabling won't help as the driver will still get loaded. **Only do this as a last resort and if your edge protection is in place. Consult with your network security admins.** If the situation improves, then you may want to work with the antivirus vendor to mitigate the issue. If it does not, perhaps there are other network filter drivers that could be the culprit. The Windows Networking team can help evaluate the network stack.
 
+**0300.5.11 Windows Firewall Auditing**  
+The following knowledge Base article contains a section (Application side reset) on how to turn on firewall auditing in Windows to determine whether the Firewall has dropped any packets.
+
+https://docs.microsoft.com/en-us/windows/client-management/troubleshoot-tcpip-connectivity
+
+For SQL Server, this could be the client machine or the server machine. The network trace will show the machine received a packet but does not respond to it. This could be followed by retransmitted packets, again not responded to, and eventually the connection gets reset.
+
+
 ### 0300.6 Empirical and Other Actions
 
 **0300.6.1 Ephemeral Ports**  
