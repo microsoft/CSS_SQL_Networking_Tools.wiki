@@ -1,4 +1,4 @@
-# SQL Connectivity Check (SQLCHECK)
+# SQL Connectivity Settings Check (SQLCHECK)
 
 This is a command-line tool that will examine the current computer settings and service account settings and produce a text report to the Console window that is useful in determining why a connection may be failing. Normal usage is to redirect the output to a file, e.g.
 
