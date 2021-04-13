@@ -31,14 +31,26 @@ It can also be useful in identifying client and server properties for other issu
 The report is divided into three main sections:
 
 * Computer Report
-* Client Driver Report
+* Client Security and Driver Report
 * SQL Server Report
 
 ### The Computer Report
 
+This report lists information about the local computer system, such as:
 
+* Computer name
+* Windows edition
+* Windows version
+* .NET Framework versions (not .NET Core)
+* Computer role and whether it is part of a domain
+* Information on the current domain
+* Related domains and trusts and whether Selective Authentication is in use
+* Are the Program Files or Common Files folders located on a drive other than C:
+* Is there any low disk condition
+* General network settings, such as TCP Chimney, RSS, and the Ephemeral Port range
+* Network adapters and their properties and offloading settings
 
-### The Client Driver Report
+### The Client Security and Driver Report
 
 
 ### The SQL Server Report
