@@ -19,3 +19,6 @@ This is a command-line C# tool that reads one or more network traces and produce
 
 ### [[SQL Network Analyzer UI (SQLNAUI)|SQLNAUI]]
 This is a GUI tool that builds the command-lines for SQL Network Analyzer.
+
+### [[SQL Connectivity Check (SQLCHECK)|SQLCHECK]]
+This is a command-line C# tool that can be run on SQL Server machines and clients and reports on any settings that may affect connectivity.
