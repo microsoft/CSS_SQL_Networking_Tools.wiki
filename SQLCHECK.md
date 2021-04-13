@@ -78,3 +78,6 @@ This report lists SQL Services installed on the computer and other services of i
 * Details for each SQL Server database engine
 * Suggested Service Principal Names for each instance and whether there are duplicates or the SPN is on the wrong service account
 
+### Sample Report
+
+[Sample Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLCHECK/sqlcheck_sample.txt)
