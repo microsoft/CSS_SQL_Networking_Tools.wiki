@@ -69,5 +69,12 @@ This report lists information regarding the local computer general security sett
 
 ### The SQL Server Report
 
+This report lists SQL Services installed on the computer and other services of interest, such as MSDTC, and IIS. It also lists service account properties and what Service Principal Names are defined and suggested SPNs for SQL Server.
 
+* Services of interest
+* Service account properties including whether it is trusted for delegation or used for constrained delegation
+* Constrained delegation SPNs for each, if any
+* SQL Server instances (SQL 2005 and later; SQL 2000 instances aren't shown)
+* Details for each SQL Server database engine
+* Suggested Service Principal Names for each instance and whether there are duplicates or the SPN is on the wrong service account
 
