@@ -71,7 +71,7 @@ Either disable the certificate completely, or you can selectively disable the Se
 
 The ERRORLOG should now indicate a self-generated certificate is being used.
 
-If the problem is resolved, SQL Server can run fine with the self-signed certificate. If you wants a Verisign or other certificate, then you will need to talk to the certificate provider to make sure a strong hash is used that is suitable for TLS 1.2.
+If the problem is resolved, SQL Server can run fine with the self-signed certificate. If you want a Verisign or other certificate, then you will need to talk to the certificate provider to make sure a strong hash is used that is suitable for TLS 1.2.
 
 If the problem is not resolved, continue with step 2.
 
