@@ -261,6 +261,9 @@ Analysis of BID traces is beyond the scope of this wiki. A Microsoft engineer fr
 
 ### References
 
+Most of these articles cover the manual steps for Windows tracing that the BID2ETWCONFIG.VBS performs for you.
+
 * https://bobsql.com/using-sql-servers-snitrace-to-troubleshoot-networking-issues-2/
 * Older (manual) instructions: https://docs.microsoft.com/en-us/previous-versions/sql/sql-server-2008/cc765421(v=sql.100)
 * ODBC on Linux: https://docs.microsoft.com/en-us/sql/connect/odbc/linux-mac/data-access-tracing-with-the-odbc-driver-on-linux?view=sql-server-ver15
+* https://docs.microsoft.com/en-us/archive/blogs/mattn/enabling-advanced-driver-tracing-for-the-sql-native-client-odbc-drivers
