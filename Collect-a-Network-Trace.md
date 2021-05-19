@@ -77,7 +77,7 @@ Note: NMCAP must be run from an Admin command prompt.
 | Auto-start at 3 AM and stop 2 hours later | **NMCAP /network * /startwhen /time 3:00:00 AM 9/10/2016 /capture /file c:\data\%computername%.chn:100M /stopwhen /timeafter 120Min** |
 | Filter packets during capture | **NMCAP /network * /capture  (!ARP AND !ICMP AND !NBTNS AND !BROWSER) /file NoNoise.cap** |
 | Filter words in Frame description | **NMCAP /network * /capture contains(.Property.Description, \"Continuation\") /File TCPContinuations.cap** |
-| Start and stop on a filter condition | **NMCAP /network * /startwhen /frame tcp.flags.syn==true and ipv4.address=10.10.10.10 /capture /file c:\data\%computername%.chn:100M /stopwhen /frame (tcp.flags.fin==true or tcp.flags.reset==true) and ipv4.address==10.10.10.10** |
+| Start and stop on a filter condition | **NMCAP /network * /startwhen /frame tcp.flags.syn==true and ipv4.address=10.10.10.10 /capture /file c:\data\\%computername%.chn:100M /stopwhen /frame (tcp.flags.fin==true or tcp.flags.reset==true) and ipv4.address==10.10.10.10** |
 
 Note: In Auto-start scenarios, NMCAP will begin capturing immediately, but will throw away packets until the capture start condition is met.
 
