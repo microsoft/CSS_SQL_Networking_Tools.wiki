@@ -4,7 +4,7 @@ This is a command-line tool that will read a network packet capture file or a se
 
 ### Usage
 ```
-     SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/filterFmt NETMON | WireShark]
+     SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/filterFmt NETMON | WireShark | Auto]
 ```
 Examples:
 ```
@@ -17,8 +17,8 @@ Examples:
      SQLNA c:\temp\mytrace.cap /sql 10.0.0.2,1433     ... hints at SQL Server
 
 Supported file formats:  NETMON 2.x, PCAP, PCAPNG, ETL.  (ETL files must end with .ETL)
-Supported link types:    Ethernet, WiFi, NDIS,
-                         Linux Cooked Capture
+Supported link types:    Ethernet, Wi-Fi, NDIS, Linux Cooked Capture
+Supported protocols:     IPV4, IPV6, GRE, ERSPAN II & III, VNETTag 802.1Q, TCP, UDP, SMP, SSRP, TDS, KerberosV5, DNS
 ```
 Note: **SQL Network Analyzer only analyzes TCP traffic**, not Named Pipes or Shared Memory. The client and server need to be on different machines for conversations to show in the network trace.
 
@@ -38,7 +38,7 @@ Download the SQLNA.EXE and SQLNAUI.EXE executables to a folder of your choice. I
 * Listing the amount of SQL Server traffic found compared to overall TCP traffic.
 * Listing all SQL Servers found, regardless of port number, along with statistics about each server.
 * Listing all Domain Controllers found and how many DNS, Kerberos, LDAP, and MSRPC conversations are seen for them.
-* Optional, off by default: Listing statistics about all successful connections.
+* Optional, off by default: Listing statistics about all successful connections that execute queries.
 * Listing all SQL conversations that end with a reset connection, along with statistics.
 * Listing all SQL conversations that do not complete a login, or where the LoginAck comes after the connection was closed.
 * Listing all connections to the DC that are not responded to.
@@ -126,7 +126,7 @@ This histogram shows clustered resets. This could be due to an overloaded switch
 
 This report lists all conversations for which a login sequence was found, but SQL Network analyzer was not able to find the LoginAck packet, i.e. the server response packet containing the LoginAck token. This could represent a login failure, i.e. the connection was closed before the login could be completed, or perhaps a probe connection.
 
-It also lists any conversations that received a login failure response, along with the error message.
+It also lists any conversations that received a login failure response, along with the error message, and it flags failures due to Diffie-Hellman compatibility issues.
 
 The histogram lets you visually get a feel for the distribution of the login timeouts and failures.
 
@@ -139,6 +139,7 @@ The login progress flags indicate which types of login packets were found in the
 Note: Some false positives may also be displayed:
 * Encrypted logins will have the LoginAck packet encrypted so the application cannot detect it.
 * The login continues after the trace stopped.
+* Already opened encrypted connections. Note: most of these are suppressed.
 
 ### Domain Controller Login Failure Report
 
