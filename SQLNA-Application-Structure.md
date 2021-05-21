@@ -37,13 +37,27 @@ Note: We don't use file time as that can be changed by various activities, and f
 5. For each file in sorted order:  
 5.1. Determine the type of reader required.  
 5.2. For each frame:  
-5.2.1. Determine the Link Layer. Three are current supported: Ethernet, Wifi, and NetEvent (e.g. .ETL saved as .CAP).  
+5.2.1. Determine the Link Layer. Four are currently supported: Ethernet, Wifi, Linux Cooked Capture, and NetEvent (e.g. .ETL saved as .CAP).  
 5.2.2. Depending on the Link Layer, we can parse as follows:  
-
-       NetEvent -> Ethernet or Wifi -> IPv4 or IPV6 -> TCP or UDP  
-       Ethernet -> IPv4 or IPV6 -> TCP or UDP  
-       Wifi -> IPv4 or IPV6 -> TCP or UDP  
-
+```
+     Protocol stacking
+    
+     .ETL NDIS Net Event                 -> Ethernet/Wifi
+     Link Type: NDIS Net Event (.CAP)    -> Ethernet/Wifi
+     Link Type: Ethernet                 -> IPV4/IPV6/VNETTag
+     Link Type: Wifi/LLC/SNAP            -> IPV4/IPV6/VNETTag
+     Link Type: Linux Cooked Capture     -> IPV4/IPV6/VNETTag
+    
+     GRE                                 -> ERSPAN/IPV4/IPV6
+     ERSPAN                              -> Ethernet
+     IPV4/IPV6                           -> TCP/UDP/GRE (Generic Routing Encapsulation)
+     VNETTag                             -> 802.1Q
+     802.1Q                              -> IPV4/IPV6
+    
+     UDP                                 -> SSRP
+     TCP                                 -> TDS/Kerberosv5/DNS/SMP
+     SMP                                 -> TDS
+```
 Other Link Layer types are ignored and other protocols, such as ICMP, are ignored as well.  
 TDS is only parsed over TCP. TDS over Named Pipes is rare and not handled by this application.  
 
