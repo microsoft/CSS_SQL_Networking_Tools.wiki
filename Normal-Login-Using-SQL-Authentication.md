@@ -65,7 +65,7 @@ Frame Time Offset Source IP    Dest IP      Description
 
 ## Parts of the Conversation Explained
 
-### TCP #-Way Handshake
+### TCP 3-Way Handshake
 All TCP conversations start with a SYN packet (S flag set) sent from the client to the server. In Frame 6127, the client's IP address is 10.10.10.10 and the server IP address is 10.10.10.120. The client uses an ephemeral port (dynamically assigned by the OS) and connects to the server port, in this case port 1433. The server replies with it's own SYN packet with the ACK flag also set. finally, the client responds with a ACK packet to let the server know it received its SYN packet.
 
 This establishes a basic TCP connection, the same way a TELNET command would. This part of the conversation is mediated by the operating system. At this point, the client and server know nothing about each other.
