@@ -92,10 +92,10 @@ Example of what you might see in the packet HEX data for a good login:
 Commands are sent as either a TDS:SQLBatch or a TDS:RPSRequest packet. The former executes plain SQL Statements and the latter executes stored procedures. You may see TCP Continuation packets if the command is lengthy or in the Response packet if more than a few rows are returned.
 
 ### TCP 4-Way Closing Handshake
-Microsoft drivers using the 4-way handshake to close connections.  
+Microsoft drivers use the 4-way handshake to close connections.  
 Many 3rd-party drivers, just reset the connection to close it, making it more difficult to distinguish between a normal and abnormal close.
 
-The 4-way handshake consists of the client sending a FIN packet to the, which the server responds to with an ACK. The server then sends its own FIN packet, which the client ACKs.
+The 4-way handshake consists of the client sending a FIN packet to the server, which the server responds to with an ACK. The server then sends its own FIN packet, which the client ACKs.
 
-If the server sends a FIN packet first, it could be an abnormal closing, most commonly seen in the SSL Handshake if the client and server cannot negotiate the secure channel.
+If the server sends a FIN packet first, it is an abnormal closing, most commonly seen in the SSL Handshake if the client and server cannot negotiate the secure channel.
 
