@@ -83,9 +83,8 @@ This packet is encrypted and may show as "SSL Application Data" or "TDS:Data" de
 
 Otherwise, you will see a Response packet, which will either confirm the login (has the Login ACK token) or return a "Login Failed" error message to the client.
 
-Example of what you might see in the packet HEX data:
-
-   .C.h.a.n.g.e.d. .d.a.t.a.b.a.s.e. .c.o.n.t.e.x.t. .t.o. .'.A.C.C.O.U.N.T.I.N.G'
+Example of what you might see in the packet HEX data for a good login:  
+.C.h.a.n.g.e.d. .d.a.t.a.b.a.s.e. .c.o.n.t.e.x.t. .t.o. .'.A.C.C.O.U.N.T.I.N.G'
 
 ### Commands
 Commands are sent as either a TDS:SQLBatch or a TDS:RPSRequest packet. The former executes plain SQL Statements and the latter executes stored procedures. You may see TCP Continuation packets if the command is lengthy or in the Response packet if more than a few rows are returned.
