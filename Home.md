@@ -12,6 +12,10 @@ As part of the larger Microsoft push into Open Source and of making some of our 
 [[Cookbook - How Do I]]  
 [[Cookbook Scripts]]
 
+## Network Patterns
+
+[[Network Patterns]]
+
 ## Tools
 
 ### [[SQL Network Analyzer (SQLNA)|SQLNA]]
