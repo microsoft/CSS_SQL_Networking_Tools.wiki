@@ -66,7 +66,7 @@ Frame Time Offset Source IP    Dest IP      Description
 ## Parts of the Conversation Explained
 
 ### TCP 3-Way Handshake
-All TCP conversations start with a SYN packet (S flag set) sent from the client to the server. In Frame 6127, the client's IP address is 10.10.10.10 and the server IP address is 10.10.10.120. The client uses an ephemeral port (dynamically assigned by the OS) and connects to the server port, in this case port 1433. The server replies with it's own SYN packet with the ACK flag also set. finally, the client responds with a ACK packet to let the server know it received its SYN packet.
+All TCP conversations start with a SYN packet (S flag set) sent from the client to the server. In Frame 6127, the client's IP address is 10.10.10.10 and the server IP address is 10.10.10.120. The client uses an ephemeral port (dynamically assigned by the OS) and connects to the server port, in this case port 1433. The server replies with it's own SYN packet with the ACK flag also set. finally, the client responds with an ACK packet to let the server know it received its SYN packet.
 
 This establishes a basic TCP connection, the same way a TELNET command would. This part of the conversation is mediated by the operating system. At this point, the client and server know nothing about each other.
 
@@ -79,12 +79,14 @@ The server responds with it's information, such as whether it requires authentic
 The SSL Handshake begins with the Client Hello packet and then the Server Hello packet, plus some additional packets related to Secure Channel. This is where the security key is negotiated for encrypting packets. Normally, just the login packet is encrypted, but the client or the server could require data packets to be encrypted as well. Choosing TLS 1.0 or 1.2 happens at this stage of the login. The client or server may close the connection at this stage if the TLS versions don't line up or they do not have any cipher suites in common.
 
 ### Login
-This packet is encrypted and may show as "SSL Application Data" or "TDS:Data" depending on your network parser. If all the packets after this, also show as "SSL Application Data", then this means the connection is encrypted.
+This packet is encrypted and may show as "SSL Application Data" or "TDS:Data" depending on your network parser. If all the packets after this also show as "SSL Application Data", then this means the connection is encrypted.
 
 Otherwise, you will see a Response packet, which will either confirm the login (has the Login ACK token) or return a "Login Failed" error message to the client.
 
-Example of what you might see in the packet HEX data for a good login:  
+Example of what you might see in the packet HEX data for a good login:
+```
 .C.h.a.n.g.e.d. .d.a.t.a.b.a.s.e. .c.o.n.t.e.x.t. .t.o. .'.A.C.C.O.U.N.T.I.N.G'
+```
 
 ### Commands
 Commands are sent as either a TDS:SQLBatch or a TDS:RPSRequest packet. The former executes plain SQL Statements and the latter executes stored procedures. You may see TCP Continuation packets if the command is lengthy or in the Response packet if more than a few rows are returned.
