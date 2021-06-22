@@ -39,7 +39,7 @@ Frame Time Offset Source IP    Dest IP      Description
 The keep-alive exchange consists of a 4-packet sequence. The exact sequence may vary a little depending on timings. For regular TCP connections, the Keep-Alive exchange happens after the connection has been idle for two hours. For SQL Server connections, it occurs after 30 seconds.
 
 1. After 30 seconds of idle time, machine A (either the client or the server) will send the first Keep-Alive packet. This is like an ACK packet but with a payload of 1 byte.
-2. Machine B responds with a regular ACK packet.
+2. Machine B responds with a regular ACK packet (payload is 0 bytes).
 3. Machine B sends its Keep-Alive packet.
 4. Machine A responds with an ACK packet.
 
