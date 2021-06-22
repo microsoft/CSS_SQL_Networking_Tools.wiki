@@ -43,6 +43,8 @@ The keep-alive exchange consists of a 4-packet sequence. The exact sequence may 
 3. Machine B sends its Keep-Alive packet.
 4. Machine A responds with an ACK packet.
 
+The Keep-Alive exchange is controlled by the TCP.SYS service in the Windows Kernel and is below the awareness of applications.
+
 This exchange must happen within 1 second.
 
 A connection can go idle for several reasons:
@@ -50,6 +52,6 @@ A connection can go idle for several reasons:
 1. The client has turned its focus elsewhere and is done with SQL commands for the time being. The connection could be explicitly left open, which is not a good idea, or it was closed and the connection replaced in the connection pool.
 2. If the last packet before the Keep-Alive exchange was a TDS:SQLBatch or a TDS:RPCRequest, then the servre could be executing a long-running query.
 
-For short traces, you may just see the Keep-Alive exchanges and no preceding or following commands bein executed. This is normal, especially when using connection pooling. Connections may remain idle in the pool for several minutes.
+For short traces, you may just see the Keep-Alive exchanges and no preceding or following commands being executed. This is normal, especially when using connection pooling. Connections may remain idle in the pool for several minutes.
 
 The default command timeout will terminate a command after 20 seconds, but the application may increase the timeout to 120 or even 600 seconds for long-running queries. Setting the Command Timeout to 0 (infinite) is not a best practice as the application might hang indefinitely.
