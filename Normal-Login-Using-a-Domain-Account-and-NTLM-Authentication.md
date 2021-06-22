@@ -37,7 +37,8 @@ Frame Time Offset  Source IP    Dest IP      Description
 
 The difference between this login sequence and the SQL authentication sequence is the addition of two packets.  
 The NTLM Challenge packet is sent from the server to the client after the client sends the login packet.  
-The client then responds with credentials, which the server will confirm with the domain controller on its end.  
+The client then responds with credentials, which the server will confirm with the domain controller on its end.
+
 This exchange is allocated 1 second regardless of the Login Timeout setting in the connection string.
 
-Timeouts could be due to a thread-starved SQL Server, several simultaneous login requests resulting in queued authentication with the domain controller, a domain controller in a different geographical location, or a slow or non-responsive domain controller.
+Timeouts could result due to a thread-starved SQL Server, several simultaneous login requests resulting in queued authentication with the domain controller, a domain controller in a different geographical location, or a slow or non-responsive domain controller.
