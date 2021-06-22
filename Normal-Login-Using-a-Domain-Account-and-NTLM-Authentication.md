@@ -42,3 +42,5 @@ The client then responds with credentials, which the server will confirm with th
 This exchange is allocated 1 second regardless of the Login Timeout setting in the connection string.
 
 Timeouts could result due to a thread-starved SQL Server, several simultaneous login requests resulting in queued authentication with the domain controller, a domain controller in a different geographical location, or a slow or non-responsive domain controller.
+
+Note: The [Bad CheckSum] warnings are benign and are an indicator that checksum offloading is enabled, i.e. added at a lower level in the network stack than the trace is taken at. In the absence of other information, you can use this to determine whether the network trace was taken on the client or the server. In this case, it appears on the initial SYN packet, so the trace was taken on the client.
