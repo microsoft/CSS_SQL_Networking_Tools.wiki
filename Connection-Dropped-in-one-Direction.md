@@ -106,5 +106,11 @@ Frame  Time Offset  Source IP   Dest IP     Description
 ## Explanation of the Server Ending
 
 1. In the beginning, we see the same normal Keep-Alive exchange as in the client. In the server trace, this appears at offset 846.
-2. 
+2. Thirty seconds later, at offset 876 and Frame 3294074, the server sends a Keep-alive packet. It does not reach the client as indicated in the client trace. Therefore the client cannot acknowledge it and the server does not receive a Keep-Alive ACK. The server will continue sending Keep-Alive packets every second before resetting the connection.
+3. We do see the client's Keep-Alive packet sent at time offset 877 and Frame 3294251. The SQL Server machine receives this and sends the Keep-Alive ACK packet in the next frame.
+4. This pattern repeats for a total of 10 times.
+5. The server sends a RESET packet to the client. The client does not receive this.
+6. The server does, however, receive the RESET packet from the client.
+
+The server packets do not reach the client, so the ending is simpler and shorter, while the server ending is longer due to having visibility into the client side of the conversation and trying to respond to it.
 
