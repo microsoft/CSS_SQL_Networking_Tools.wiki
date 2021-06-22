@@ -1,6 +1,6 @@
 # Connection Dropped in one Direction
 
-This topic shows an example of a network device that drops packets from the server to the client but not from the client to the server. It will show two different forms of the Keep-Alive exchange failing.
+This topic shows an example of a network device that drops packets from the server to the client but not from the client to the server. It shows two different forms of the Keep-Alive exchange failing.
 
 ## Client Trace Ending
 
