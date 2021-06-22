@@ -113,3 +113,5 @@ Frame  Time Offset  Source IP   Dest IP     Description
 6. The server does, however, receive the RESET packet from the client.
 
 The server packets do not reach the client, so the ending is simpler and shorter, while the server ending is longer due to having visibility into the client side of the conversation and trying to respond to it.
+
+This pattern can also happen in the opposite direction where the client sees the server packets but the server does not see the client packets.
