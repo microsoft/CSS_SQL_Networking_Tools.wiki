@@ -27,12 +27,80 @@ Frame  Time Offset Source IP   Dest IP     Description
 
 --- Reset the connection because we have determined it is bad
 563371  47.3010520 10.10.10.80 10.10.10.22 TCP:[Keep alive ack]Flags=...A.R.., SrcPort=57644, DstPort=1433, PayloadLen=0, Seq=485443881, Ack=3
-
 ```
+
+1. In the beginning, we see a normal idle connection Keep-Alive exchange at time offset 6.9-7.2.
+2. Thirty seconds later, the client sends another Keep-Alive packet to the server at offset 37.2.
+3. This Keep-Alive packet is not responded to, so the client sends additional Keep-Alive packets at 1 second intervals.
+4. After sending 10 Keep-Alive packets, the client resets the connection after an additional 1 second.
+
 
 ## Server Trace Ending
 
 ```
+Frame  Time Offset  Source IP   Dest IP     Description
+------- ----------- ----------- ----------- ---------------------------------------------------------------------------------------------------
+--- Normal Keep-Alive exchange
+3286013 846.6853620 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+3286014 846.6854800 10.10.10.80 10.10.10.22 TCP:[Keep alive ack]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=0, Seq=485443881, Ack=3
+3286103 846.9202750 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3286104 846.9202900 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+
+--- Abnormal Keep-Alive exchange 1
+3294074 876.7022380 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+
+--- Abnormal Keep-alive exchange 2
+3294251 877.3623640 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3294252 877.3623820 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+3294302 877.7022670 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+
+--- Abnormal Keep-alive exchange 3
+3294461 878.3779980 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3294462 878.3780140 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+3294504 878.7022960 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+
+--- Abnormal Keep-alive exchange 4
+3294673 879.3936570 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3294674 879.3936720 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+3294707 879.7023290 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+
+--- Abnormal Keep-alive exchange 5
+3294825 880.3957140 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3294826 880.3957290 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+3294854 880.7023520 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+
+--- Abnormal Keep-alive exchange 6
+3295287 881.4028290 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3295288 881.4028450 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+3295330 881.7023900 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+
+--- Abnormal Keep-alive exchange 7
+3295767 882.4151100 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3295768 882.4151490 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+3295805 882.7024020 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+
+--- Abnormal Keep-alive exchange 8
+3296218 883.4163330 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3296219 883.4164070 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+3296235 883.7024780 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+
+--- Abnormal Keep-alive exchange 9
+3296407 884.4319290 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3296408 884.4320000 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+3296421 884.7024990 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+
+--- Abnormal Keep-alive exchange 10
+3296606 885.4388350 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3296607 885.4388990 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+3296623 885.7025340 10.10.10.22 10.10.10.80 TCP:[Keep alive]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=1, Seq=3891874347 - 3891874
+
+--- Abnormal Keep-alive exchange 11
+3296784 886.4399930 10.10.10.80 10.10.10.22 TCP:[Keep alive]Flags=...A...., SrcPort=57644, DstPort=1433, PayloadLen=1, Seq=485443880 - 48544388
+3296785 886.4400520 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A...., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+
+--- Server resets the connection and the client resets the connection
+3296807 886.7025570 10.10.10.22 10.10.10.80 TCP:[Keep alive ack]Flags=...A.R.., SrcPort=1433, DstPort=57644, PayloadLen=0, Seq=3891874348, Ack=
+3296921 887.4403310 10.10.10.80 10.10.10.22 TCP:Flags=...A.R.., SrcPort=57644, DstPort=1433, PayloadLen=0, Seq=485443881, Ack=3891874348, Win=0
 ```
 
 ## Explanation of What is Happening
