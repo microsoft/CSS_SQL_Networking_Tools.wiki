@@ -12,7 +12,7 @@ Note: IP addresses and machine names have been obfuscated into the 10.10.xxx.xxx
 
 [[Idle Connection with Keep-Alive Packets|Idle Connection with KeepAlive Packets]]
 
-[Normal Closing Connection]]  
+[[Normal Closing Connection]]  
 [[Normal MARS Closing Connection]]
 
 ### Abnormal Traces
