@@ -6,7 +6,7 @@ This article gives instructions for how to change the NETMON parser to recognize
 
 2. Rename the original file to tcp.npl.old.
 
-2. Open **c:\temp\tcp.npl** in Notepad and search for **1433**.
+2. Open **c:\temp\tcp.npl** in Notepad and search for **1433**. Make sure you set the Open dialog to show "All Files (*.*)".
 
 3. Add additional port numbers as illustrated below:
 
@@ -19,3 +19,5 @@ This article gives instructions for how to change the NETMON parser to recognize
 4. Save the file and copy back into the **C:\programdata\microsoft\Network Monitor 3\NPL\NetworkMonitor Parsers\Base** folder.
 
 5. Run NETON "As Administrator" to rebuild the parser.
+
+Note: You can also edit the file in place if you run your editor "As Administrator".
