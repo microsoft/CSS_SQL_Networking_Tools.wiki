@@ -6,7 +6,7 @@ This article gives instructions for how to change the NETMON parser to recognize
 
 2. Rename the original file to **tcp.npl.old**.
 
-2. Open **c:\temp\tcp.npl** in Notepad and search for **1433**. Make sure you set the Open dialog to show "All Files (*.*)".
+2. Open **c:\temp\tcp.npl** in Notepad and search for **1433**. Make sure you set the Open dialog to show "All Files (\*.\*)".
 
 3. Add additional port numbers as illustrated below:
 
