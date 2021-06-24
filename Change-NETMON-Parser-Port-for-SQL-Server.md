@@ -18,6 +18,6 @@ This article gives instructions for how to change the NETMON parser to recognize
 
 4. Save the file and copy back into the **C:\programdata\microsoft\Network Monitor 3\NPL\NetworkMonitor Parsers\Base** folder.
 
-5. Run NETON "As Administrator" to rebuild the parser.
+5. Run NETMON "As Administrator" to rebuild the parser.
 
 Note: You can also edit the file in place if you run your editor "As Administrator".
