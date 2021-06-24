@@ -31,7 +31,7 @@ Frame Offset    Source IP    Dest IP      Description
   397 9.5221071 10.10.10.104  10.10.10.22 TCP:Flags=...A...., SrcPort=4647, DstPort=1433, PayloadLen=0, Seq=157672649
 ```
 
-This is a non-pooled connection or we should see Keep-Alive packets associated with sending the connection back into the connection pool instead of the closing packets immediately. Pooling of connections is recommended in any sort of web application to allow connection re-use, reducing the number of connections to the server, and minimizing the cost and delay associate with new connections.
+This is a non-pooled connection or we should see Keep-Alive packets associated with sending the connection back into the connection pool instead of the closing packets immediately following the last response from the server. Pooling of connections is recommended in any sort of web or service application to allow connection re-use, reducing the number of connections to the server, and minimizing the cost and delay associate with new connections.
 
 ## Idle or pooled connection being closed
 
