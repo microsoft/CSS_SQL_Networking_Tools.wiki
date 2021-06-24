@@ -20,4 +20,5 @@ This article gives instructions for how to change the NETMON parser to recognize
 
 5. Run NETMON "As Administrator" to rebuild the parser.
 
-Note: You can also edit the file in place if you run your editor "As Administrator".
+Note: You can also edit the file in place if you run your editor "As Administrator".  
+Note: Turn on File extensions in Windows Explorer to make sure the file is not accidentally saved as **tcp.npl.txt**.
