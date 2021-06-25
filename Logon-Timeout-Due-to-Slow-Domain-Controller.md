@@ -21,14 +21,17 @@ Frame Time Offset Source IP   Dest IP     Description
   402  24.9293100 10.10.10.44 10.10.10.55  NLMP:NTLM CHALLENGE MESSAGE {TDS:35, TCP:34, IPv4:33}
   403  24.9302185 10.10.10.55 10.10.10.44  NLMP:NTLM AUTHENTICATE MESSAGEVersion:v2, Domain: EXTRANET, User: admgukrishn, Workstation: SW730V
 
---- Normally, the server would respond with a TDS:Response packet validating the login, but it's taking some time, so the Kernel sends an ACK packet as a placeholder
+--- Normally, the server would respond with a TDS:Response packet validating the login, but it's taking some time,
+--- so the Kernel (TCP.SYS) sends an ACK packet as a placeholder
   410  25.1296946 10.10.10.44 10.10.10.55 TCP:Flags=...A...., SrcPort=1433, DstPort=55419, PayloadLen=0, Seq=2598737640, Ack=1712314859, Win=
 
---- 13 seconds later, the client decides the connection was taking too long and initiates the closing sequence and the server ACKs this
+--- 13 seconds later, the client decides the connection was taking too long and initiates the closing sequence
+--- and the server ACKs this
   599  38.9303524 10.10.10.55 10.10.10.44 TCP:Flags=...A...F, SrcPort=55419, DstPort=1433, PayloadLen=0, Seq=1712314859, Ack=2598737640, Win=
   600  38.9303952 10.10.10.44 10.10.10.55 TCP:Flags=...A...., SrcPort=1433, DstPort=55419, PayloadLen=0, Seq=2598737640, Ack=1712314860, Win=
 
---- The server is still busy and does not send it's half of the closing handshake. Istead, after another 30 seconds, we perform a Keep-Alive exchange
+--- The server is still busy and does not send it's half of the closing handshake.
+--- Instead, after 30 seconds, we perform a Keep-Alive exchange
  1106  68.9230117 10.10.10.55 10.10.10.44 TCP:[Segment Lost]Flags=...A...., SrcPort=55419, DstPort=1433, PayloadLen=1, Seq=1712314859 - 17123
  1107  68.9230578 10.10.10.44 10.10.10.55 TCP:[Dup Ack #600]Flags=...A...., SrcPort=1433, DstPort=55419, PayloadLen=0, Seq=2598737640, Ack=17
  1108  68.9369020 10.10.10.44 10.10.10.55 TCP:[Segment Lost]Flags=...A...., SrcPort=1433, DstPort=55419, PayloadLen=1, Seq=2598737639 - 25987
