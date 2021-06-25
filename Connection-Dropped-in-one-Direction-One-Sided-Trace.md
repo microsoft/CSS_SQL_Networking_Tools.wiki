@@ -43,3 +43,7 @@ Frame  Delta     Source IP   Dest IP     Description
 --- The client terminates the connection
 523290 0.0002219 10.10.30.16 10.10.33.94 TCP:[Keep alive ack]Flags=...A.R.., SrcPort=63414, DstPort=55705, PayloadLen=0, Seq=49357040, Ack=3020705548, Win=0
 ```
+
+We see the client seems to be receiving packets from SQL Server okay, but that SQL Server is not seeing the client packets. Note the Acknowledgement number on the server packets remains at 49357040, much less that the client's Sequence number 49358420.
+
+This was eventually discovered to be a smart switch dropping the packets from the client to the server.
