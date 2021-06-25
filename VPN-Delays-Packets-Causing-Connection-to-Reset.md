@@ -54,5 +54,7 @@ Frame Time Offset Source IP   Dest IP     Description
 2. The RESET packet is sent when a packet is received after the connection has been closed.  
 3. The 17 RESET packets indicate that 17 packets from the server arrived after the connection was closed.
 4. Only 1 packet was sent from the server after the ACK+RESET packet (frame 23115), so the other 16 packets were in flight before then. The top of the trace segment shows two of them and the others go back before frame 23085 that was retransmitted, indicating that the ACK packet would have been delayed as well.
-5. The two computers were in different data centers. Local connections never exhibited any sort of issues, only ones over the VPN.
-6. We could also reproduce this issue using PSPING.EXE from www.sysinternals.com, indicating that the problem was definitely not related to SQL Server but had the potential to affect any application that was sensitive to timing.
+
+The two computers were in different data centers. Local connections never exhibited any sort of issues, only ones over the VPN.
+
+We could also reproduce this issue using PSPING.EXE from www.sysinternals.com, indicating that the problem was definitely not related to SQL Server but had the potential to affect any application.
