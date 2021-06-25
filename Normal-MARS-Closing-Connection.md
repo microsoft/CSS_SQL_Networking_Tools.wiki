@@ -69,4 +69,4 @@ On the client side, the packets appear in a different order, giving rise to the 
 12374 569.9173178 10.10.10.10 10.10.10.22 TCP:Flags=...A.R.., SrcPort=52965, DstPort=1433, PayloadLen=0, Seq=661892742, Ack=493774874, Win=0 
 ```
 
-The client sends the SMP:FIN followed immediately by the ACK+FIN. The next packet should be and ACK and the server's ACK+FIN packet per TCP rules, but we get the server's SMP:FIN instead. This is what results in the RESET due to the connection already being closed. Occasionally, you may also see the server's ACK+FIN packet, but that gets reset, as well.
+The client sends the SMP:FIN followed immediately by the ACK+FIN. The next packet should be and ACK and the server's ACK+FIN packet per TCP rules, but we get the server's SMP:FIN instead. This is what results in the RESET due to the the TCP layer not expecting what it considers to be a data packet arriving after the close sequence has been initaited. Occasionally, you may also see the server's ACK+FIN packet, but that gets reset, as well.
