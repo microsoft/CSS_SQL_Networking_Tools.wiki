@@ -57,7 +57,7 @@ Example of the SMP:FIN packet
 
 ## Reset Due to SMP:FIN
 
-The trace example above was taken on the server. In the connection close, you can see the SMP:FIN packet from the client closing the MARS session and the server sends its corresponding SMP:FIN packet. Then you see the ACK+FIN from the client followed immediately by a RESET packet.
+The trace example above was taken on the server. In the connection close, you can see the SMP:FIN packet from the client closing the MARS session and the server sends its corresponding SMP:FIN packet. Then you see the ACK+FIN from the client followed immediately by a RESET packet. This only makes sense if by looking at what the client sees.
 
 On the client side, the packets appear in a different order, giving rise to the RESET packet:
 
