@@ -19,7 +19,7 @@ Frame Time Offset Source IP   Dest IP     Description
 
 --- NTLM Challenge and response packets provide the user domain credentials to the server
   402  24.9293100 10.10.10.44 10.10.10.55  NLMP:NTLM CHALLENGE MESSAGE {TDS:35, TCP:34, IPv4:33}
-  403  24.9302185 10.10.10.55 10.10.10.44  NLMP:NTLM AUTHENTICATE MESSAGEVersion:v2, Domain: EXTRANET, User: admgukrishn, Workstation: SW730V
+  403  24.9302185 10.10.10.55 10.10.10.44  NLMP:NTLM AUTHENTICATE MESSAGEVersion:v2, Domain: CONTOSO, User: joe133, Workstation: JOEWKS
 
 --- Normally, the server would respond with a TDS:Response packet validating the login, but it's taking some time,
 --- so the Kernel (TCP.SYS) sends an ACK packet as a placeholder
