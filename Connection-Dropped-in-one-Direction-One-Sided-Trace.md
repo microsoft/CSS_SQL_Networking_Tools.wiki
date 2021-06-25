@@ -1,7 +1,7 @@
 # Connection Dropped in One Direction - One-Sided Trace
 
 In this example, we have only the trace from the client machine.  
-This is not an idle connection failure, but a data packet transmission failure.
+In general, a client trace and a server trace are required to confirm a packet drop issue. But, if you know the expected sequence of packets, sometimes you can tell from a one-sided trace.
 
 The application error is: A transport-level error has occurred when sending the request to the server. (provider: TCP Provider, error: 0 - An existing connection was forcibly closed by the remote host.)
 
