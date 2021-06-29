@@ -93,7 +93,7 @@ NMCAP can also be used to process existing files, such as joining several captur
 
 ### Using WireShark's EDITCAP.EXE to Split Large Trace Files
 
-The EDITCAP command does not split on file size, but rather on frame count, so the files may come out a bit uneven in size. A frame count of 200,000 will keep the split files under 1GB in size.
+The EDITCAP command does not split on file size, but rather on frame count, so the files may come out a bit uneven in size. A frame count of 200,000 should keep the split files under 1GB in size. If using Jumbo Frames, then you may want to lower this number.
 
 Note: Omit the **-F PCAP** argument if splitting PCAPNG files.
 
