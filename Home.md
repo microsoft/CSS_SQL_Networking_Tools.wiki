@@ -26,3 +26,6 @@ This is a GUI tool that builds the command-lines for SQL Network Analyzer.
 
 ### [[SQL Connectivity Check (SQLCHECK)|SQLCHECK]]
 This is a command-line C# tool that can be run on SQL Server machines and clients and reports on any settings that may affect connectivity.
+
+### [[SQL Benchmark Tool (SQLBENCH)|SQLBENCH]]
+This is a command-line C# tool that can be run on different machines and different databases and display timings for comparative analysis.
