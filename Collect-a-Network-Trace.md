@@ -90,3 +90,13 @@ NMCAP can also be used to process existing files, such as joining several captur
 | Extract a conversation | **NMCAP /inputcapture mytrace.cap /capture ipv4.address==10.10.10.10 AND tcp.port==1433 /file filteredoutput.cap** |
 | Extract a conversation in several files | **NMCAP /inputcapture mytrace.cap mytrace(1).cap mytrace(2).cap /capture ipv4.address==10.10.10.10 AND tcp.port==1433 /file filteredoutput.cap**<br>Wildcards are not supported for /inputcapture, files must be specified individually. |
 | Split a large file into smaller ones | **NMCAP /inputcapture mybigtrace.cap /capture /file mysmallfiles.chn:100M** |
+
+### Using WireShark's EDITCAP.EXE to Split Large Trace Files
+
+The EDITCAP command does not split on file size, but rather on frame count, so the files may come out a bit uneven in size. A frame count of 200,000 will keep the split files under 1GB in size.
+
+Note: Omit the **-F PCAP** argument if splitting PCAPNG files.
+
+```
+"C:\Program Files\Wireshark\editcap.exe" -c 200000 -F pcap Capture.pcap SplitCapture.pcap
+```
