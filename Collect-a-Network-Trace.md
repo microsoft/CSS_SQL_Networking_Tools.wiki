@@ -98,5 +98,5 @@ The EDITCAP command does not split on file size, but rather on frame count, so t
 Note: Omit the **-F PCAP** argument if splitting PCAPNG files.
 
 ```
-"C:\Program Files\Wireshark\editcap.exe" -c 200000 -F pcap Capture.pcap SplitCapture.pcap
+"C:\Program Files\Wireshark\editcap.exe" -c 200000 -F pcap BigCapture.pcap SplitCapture.pcap
 ```
