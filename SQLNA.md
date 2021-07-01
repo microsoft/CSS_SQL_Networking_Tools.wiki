@@ -154,14 +154,7 @@ This report lists all Named Pipes connections to SQL Server found in the network
 
 In this example, a connection was made to each of two SQL Server instances on the same server. Note the client port # is the same for both connections.
 
-```
-The following Named Pipes conversations we detected in the network trace:
-
-    Server Address  Pipe Name                               NETMON Filter (Client conv.)                     File  Frame     Offset             Time
-    --------------  --------------------------------------  -----------------------------------------------  ----  -----  ---------  ---------------
-    192.168.2.102   \\con2016\pipe\MSSQL$SQL2017\sql\query  IPV4.Address==192.168.2.101 AND tcp.port==62194     0     69  21.519245  05:32:59.340 PM
-    192.168.2.102   \\con2016\pipe\sql\query                IPV4.Address==192.168.2.101 AND tcp.port==62194     0    127  32.076712  05:33:09.897 PM
-```
+![Named Pipe Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_NAMEDPIPE.jpg)
 
 ### Attention Report
 
