@@ -42,6 +42,7 @@ Download the SQLNA.EXE and SQLNAUI.EXE executables to a folder of your choice. I
 * Listing all SQL conversations that end with a reset connection, along with statistics.
 * Listing all SQL conversations that do not complete a login, or where the LoginAck comes after the connection was closed.
 * Listing all connections to the DC that are not responded to.
+* Listing all Named Pipes connections found.
 * Listing all SQL conversations that had an Attention packet.
 * Listing all SQL conversations that did not use TLS 1.2 and whether requested by the client or forced by the server.
 * Listing all SQL conversations that were redirected (via Application Intent = readonly or the Azure DB Gateway) to another server.
@@ -146,6 +147,21 @@ Note: Some false positives may also be displayed:
 This report lists all failed connections (SYN packets with no response) to the identified domain controllers. The start and end offsets can be used to line up any failures with login failures and may point to issues with the DC affecting the timeliness of login processing. Events appearing in the histogram will show slightly earlier than the connection failure as this is based on the time of the final packet in the conversation.
 
 ![Domain Controller Login Failure Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_DC_LOGIN_FAILURE.jpg)
+
+### Named Pipes Report
+
+This report lists all Named Pipes connections to SQL Server found in the network trace. It does not perform an further analysis. This is mainly so you can alter the connection strings to use TCP, which allows for a better analysis.
+
+In this example, a connection was made to each of two SQL Server instances on the same server. Note the client port # is the same for both connections.
+
+```
+The following Named Pipes conversations we detected in the network trace:
+
+    Server Address  Pipe Name                               NETMON Filter (Client conv.)                     File  Frame     Offset             Time
+    --------------  --------------------------------------  -----------------------------------------------  ----  -----  ---------  ---------------
+    192.168.2.102   \\con2016\pipe\MSSQL$SQL2017\sql\query  IPV4.Address==192.168.2.101 AND tcp.port==62194     0     69  21.519245  05:32:59.340 PM
+    192.168.2.102   \\con2016\pipe\sql\query                IPV4.Address==192.168.2.101 AND tcp.port==62194     0    127  32.076712  05:33:09.897 PM
+```
 
 ### Attention Report
 
