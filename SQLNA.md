@@ -146,6 +146,18 @@ Note: Some false positives may also be displayed:
 * The login continues after the trace stopped.
 * Already opened encrypted connections. Note: most of these are suppressed.
 
+### Delayed Login Report
+
+This report shows connections where the login took more than 2 seconds and what stage of the login process contributed to the delay. Conversations in this report may be login failures and show in that report, as well, but it also may show some successful conversations that were not fatally delayed. The purpose of the report is to show if there is a pattern to the delays, even if not fatal.
+
+![Login Delay Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_LOGIN_DELAY.jpg)
+
+This report has the same breakdown as the Login Failure report, plus some additional columns:
+* AS = Time from the initial SYN packet until the server's ACK+SYN packet.
+* SS = Time from the Login packet (AD) until the SSPI packet.
+* LA = Time from the prior packet (AD, NR, or SS) until the login acknowledgement packet.
+* ER = Time from the prior packet (AD, NR, or SS) until the login failed (ERror) packet.
+
 ### Domain Controller Login Failure Report
 
 This report lists all failed connections (SYN packets with no response) to the identified domain controllers. The start and end offsets can be used to line up any failures with login failures and may point to issues with the DC affecting the timeliness of login processing. Events appearing in the histogram will show slightly earlier than the connection failure as this is based on the time of the final packet in the conversation.
