@@ -158,6 +158,8 @@ This report has the same breakdown as the Login Failure report, plus some additi
 * LA = Time from the prior packet (AD, NR, or SS) until the login acknowledgement packet.
 * ER = Time from the prior packet (AD, NR, or SS) until the login failed (ERror) packet.
 
+Packets not found in the login sequence are shown as blank in the report. The delay is from the last non-blank prior packet. If all prior packets are blank, then the delay is from the start of the network capture.
+
 ### Domain Controller Login Failure Report
 
 This report lists all failed connections (SYN packets with no response) to the identified domain controllers. The start and end offsets can be used to line up any failures with login failures and may point to issues with the DC affecting the timeliness of login processing. Events appearing in the histogram will show slightly earlier than the connection failure as this is based on the time of the final packet in the conversation.
