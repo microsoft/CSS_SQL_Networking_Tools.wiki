@@ -22,6 +22,8 @@ In many cases, SQL Server is not listening on port 1433. Since there is no speci
 [[Normal Closing Connection]]  
 [[Normal MARS Closing Connection]]
 
+### Capture Problems
+
 [[All Packets Duplicated]]
 
 ### Abnormal Traces
