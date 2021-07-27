@@ -25,6 +25,7 @@ In many cases, SQL Server is not listening on port 1433. Since there is no speci
 ### Capture Problems
 
 [[All Packets Duplicated]]
+[[Packets in One Direction]]
 
 ### Abnormal Traces
 
