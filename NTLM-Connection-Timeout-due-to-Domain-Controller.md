@@ -13,8 +13,9 @@
 ### Symptom
 
 Intermittently, the client application would get a login timeout error:
-
+```
 [Microsoft][SQL Server Native Client 11.0]Login timeout expired
+```
 
 ### Data Collection
 
