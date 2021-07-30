@@ -95,8 +95,61 @@ The following conversations with SQL Server 10.10.10.4 on port 1433 timed out or
 * The LoginAck column shows "Late" for all entries, meaning that the SQL Server successfully logged the user in, but that it took a while and the client timed out the connection.  
 * You can see the Duration for many of the connection attempts is 21 seconds, which is longer than the default of 15 seconds for the connection timeout value.
 
+This is further confirmed in the Slow Login report:
+
+```
+The following conversations with SQL Server 10.10.10.4 on port 1433 took more than 2 seconds to login or error out:
+Login progress durations are in milliseconds.
+
+    NETMON Filter (Client conv.)                  Files  Start Offset  End Offset         End Time  Frames    Duration  AS  PL  PR  CH  SH  KE  CE  AD  SS  NC  NR     LA  ER  Keep-Alives  Retransmits
+    --------------------------------------------  -----  ------------  ----------  ---------------  ------  ----------  --  --  --  --  --  --  --  --  --  --  --  -----  --  -----------  -----------
+    IPV4.Address==10.10.10.3 AND tcp.port==57714      0     11.537988   32.585142  10:35:47.380 AM      18   21.047154   0   0   0   0   0       0   0       0   0  21042                0            0
+    IPV4.Address==10.10.10.3 AND tcp.port==57719      0     12.639515   33.676661  10:35:48.472 AM      18   21.037146   0   0   0   0   0       0   0       0   0  21032                0            0
+    IPV4.Address==10.10.10.3 AND tcp.port==57726      0     26.267277   35.293956  10:35:50.089 AM      18    9.026679   0   0   0   0   0       0   0       0   0   9022                0            0
+    IPV4.Address==10.10.10.3 AND tcp.port==57727      0     27.376348   36.402662  10:35:51.198 AM      18    9.026314   0   0   0   0   0       0   1       1   2   9018                0            0
+    IPV4.Address==10.10.10.3 AND tcp.port==57722      0     15.843832   36.871136  10:35:51.666 AM      19   21.027304   0   0   0   0   0       0   0       0   0  21021                0            1
+    IPV4.Address==10.10.10.3 AND tcp.port==57723      0     23.251253   44.278744  10:35:59.074 AM      18   21.027491   0   0   0   0   0       1   0       0   0  21022                0            0
+    IPV4.Address==10.10.10.3 AND tcp.port==57728      0     30.580409  236.074560  10:39:10.870 AM      65  205.494151   0   0   0   0   0       0   0       0   0   2998               12            0
+```
+
+The Login Ack column (LA) shows the long durations (in ms). All other parts of the login are without appreciable delay.
+
+There also a number failed connections to DC01. They precede the end of the SQL Server logins by 12 seconds (End Time column).
+
+The 12 seconds is due to how the SYN timeout works.
+
+* The first SYN packet is sent. If no response in 3 seconds, then
+* The second SYN packet is sent. If no response in 6 seconds, then
+* the third SYN packet is sent. If no response in 12 seconds, then
+* Assume the connection is bad.
+
+What we see in the network trace is the duration of 9 seconds, the time between the first SYN packet and the last SYN packet (3 + 6). The end time is 12 seconds prior to the SQL Server Login Timeout because we still wait 12 seconds for a response even though this does not show in the network trace.
+
+```
+The following conversations with Domain Controller 10.10.10.1 failed to connect:
+
+    DC port  NETMON Filter (Client conv.)                  Files  Last Frame  Start Offset  End Offset         End Time  Frames  Duration
+    -------  --------------------------------------------  -----  ----------  ------------  ----------  ---------------  ------  --------
+      49673  IPV4.Address==10.10.10.5 AND tcp.port==58135      0        7870     11.544119   20.573426  10:35:35.369 AM       3  9.029307
+      49673  IPV4.Address==10.10.10.5 AND tcp.port==58136      0        8098     12.644529   21.667155  10:35:36.462 AM       3  9.022626
+      49673  IPV4.Address==10.10.10.5 AND tcp.port==58139      0        8858     15.849071   24.854640  10:35:39.650 AM       3  9.005569
+      49673  IPV4.Address==10.10.10.5 AND tcp.port==58140      0       12568     23.256426   32.264624  10:35:47.060 AM       3  9.008198
+```
+
+The traffic to the DC comes from SQL Server's physical IP address.
 
 ### Network Trace Exploration
+
+Filtering on a failing SQL Server conversation, we can see the details of the failed conversation.
+
+Filter: IPV4.Address==10.10.10.3 AND tcp.port==57714
+
+
+Filtering on the same conversation and adding the domain controller traffic, we can see more:
+
+Filter: (IPV4.Address==10.10.10.3 AND tcp.port==57714) OR (IPV4.Address==10.10.10.5 AND IPV4.Address==10.10.10.1)
+
+
 
 
 ### Conclusion
