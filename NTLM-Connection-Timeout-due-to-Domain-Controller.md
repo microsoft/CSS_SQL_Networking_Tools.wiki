@@ -27,7 +27,7 @@ Trace was probably taken on this IP address: 10.10.10.4, MAC Addr 001DD8A7211B, 
 Trace was probably taken on this IP address: 10.10.10.5, MAC Addr 001DD8A7211B, (20%)
 ```
 
-The network trace was taken on a machine with two IP addresses and the MAC address matches. The first address matches the SQL Servre IP address:
+The network trace was taken on a machine with two IP addresses and the MAC address matches. The first address matches the SQL Server IP address:
 
 ```
     IP Address   HostName       Port  ServerPipe  Version      Files  Clients  Conversations  Kerb Conv  NTLM Conv  MARS Conv  non-TLS 1.2 Conv  Redirected Conv  Frames       Bytes  Resets  Retransmits  IsClustered
