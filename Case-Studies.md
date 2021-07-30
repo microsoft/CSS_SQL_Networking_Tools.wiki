@@ -1,4 +1,4 @@
-#Case Studies
+# Case Studies
 
 This section contains a number of case studies that you may be able to use to resolve your own connectivity issues.
 
@@ -11,5 +11,5 @@ In many cases, SQL Server is not listening on port 1433. Since there is no speci
 
 [[Change NETMON Parser Port for SQL Server]]
 
-###Connection Timeout
+### Connection Timeout
 
