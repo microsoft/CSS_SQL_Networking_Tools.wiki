@@ -29,7 +29,7 @@ A driver BID Trace was collected to see what decisions the driver made during th
 
 ### BID Trace Analysis
 
-<BID Trace Image>
+< BID Trace Image >
 
 In the BID trace, we can see the TcpConnection::FInit and TcpConnection::FInitForAsync API calls to connect to both the Secondary Listener IP Address  (172.26.121.194 and ID 543# (yellow)) and the Primary Listener IP address (172.26.25.71 and ID 544# (green)).
 
