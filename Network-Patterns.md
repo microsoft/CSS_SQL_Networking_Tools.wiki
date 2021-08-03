@@ -2,7 +2,7 @@
 
 This section contains a number of networking scenarios that you can cross-check with your own traces.
 
-Note: IP addresses and machine names have been obfuscated into the 10.10.xxx.xxx or 192.168.xxx.xxx range with generic names, such as SQLPROD01.CONTOSO.COM.  
+Note: IP addresses and machine names have been obfuscated into the 10.xxx.xxx.xxx, 172.[16-31].xxx.xxx, or 192.168.xxx.xxx range with generic names, such as SQLPROD01.CONTOSO.COM.  
 Note: Traces shown are parsed using NETMON 3.4.
 
 ### Enable NETMON 3.4 to Parse SQL Servers on Ports other than 1433
