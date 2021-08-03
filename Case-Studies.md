@@ -15,4 +15,7 @@ In many cases, SQL Server is not listening on port 1433. Since there is no speci
 
 [[NTLM Connection Timeout due to Domain Controller]]
 
+### Intermittent Network Failure
+
+[[Network Device Interferes with Always-On Connections]]
 
