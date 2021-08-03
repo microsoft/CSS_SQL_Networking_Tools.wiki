@@ -37,7 +37,31 @@ Note: The order of IP addresses is random and depends on the order of IP address
 
 At the TcpConnection::CheckCompletedAsyncConnect (blue), we see that ID 543# (yellow), the secondary IP address "won" the race and the driver moves forward with logging into this IP address.
 
-**This is an unexpected finding.** Only the Listener IP address for the Primary node should be tied to a MAC address (network card). The other IP address(es) should be floating, i.e. they are not not tied to a MAC address and therefore cannot respond to the connection request.
+**This is an unexpected finding.** Only the Listener IP address for the Primary node should be tied to a MAC address (network card). The other IP address(es) should be floating, i.e. they are not not tied to a MAC address and therefore cannot respond to the connection request. SYN packets to the secondary should not be responded to. But they were.
+
+### TELNET Test
+
+Since the SYN packets were responded to by an unknown device, we decided to try to eliminate SQL Server from the process, since there was no SQL Server that responded to the packets, and settled on TELNET as the client.
+
+We were able to reproduce the issue with TELNET. In this case, we used another secondary Listener IP address, 172.26.6.54.
+
+The correct behavior should be that TELNET cannot reach the destination IP address.  
+We did see this for about 1-3 minutes.  
+Then, TELNET was able to connect. This is the undesired behavior.  
+We saw that for about 1-3 minutes.  
+And then the behavior changed and flipped between the two behaviors every couple of minutes.
+
+We took a network trace.
+
+< TELNET network trace >
+
+At the top of the trace, you see the expected behavior - a SYN packet, and then it is retransmitted after 3 seconds and 6 more seconds before determining the connection is bad, e.g. frames 961, 1468, 2593. This behavior is what keeps the driver from choosing the secondary IP address for the connection.
+
+Starting at frame 45893 is the undesirable behavior. TELNET sends a SYN packet, and then in frame 45894, someone responds with an ACK+SYN packet and 
+
+
+
+
 
 
 
