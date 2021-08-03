@@ -15,7 +15,7 @@ Several SSIS Jobs copy data to various Always-On clusters by connecting to the L
 
 After one weekend, the jobs started failing about 50% of the time with the following error message:
 
-Client unable to establish connection because an error was encountered during handshakes before login. Common causes include client attempting to connect to an unsupported version of SQL Server, server too busy to accept new connections or a resource limitation (memory or maximum allowed connections) on the server.
+_Client unable to establish connection because an error was encountered during handshakes before login. Common causes include client attempting to connect to an unsupported version of SQL Server, server too busy to accept new connections or a resource limitation (memory or maximum allowed connections) on the server._
 
 Restarting the job would normally allow the job to complete.
 
