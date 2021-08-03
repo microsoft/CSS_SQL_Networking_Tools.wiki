@@ -2,12 +2,12 @@
 
 ### The Players
 
-| IP Address | Computer Role |
-| :--------- | :--------------- |
-| 172.26.25.102 | Client in Datacenter A |
-| 172.26.26.71 | Always-On Listener IP Address in Data Center A |
-| 172.26.121.94 | Always-On  Listener IP Address in Data Center B |
-| 172.26.6.54 | Another Always-On Listener IP Address in Data Center B |
+| IP Address | Computer Role | Listener Role |
+| :--------- | :--------------- | :----------------- |
+| 172.26.25.102 | Client in Datacenter A | |
+| 172.26.26.71 | Always-On Listener IP Address in Data Center A | Primary |
+| 172.26.121.194 | Always-On  Listener IP Address in Data Center B | Secondary |
+| 172.26.6.54 | Another Always-On Listener IP Address in Data Center B | Secondary |
 
 ### Symptom
 
@@ -20,6 +20,19 @@ _Client unable to establish connection because an error was encountered during h
 Restarting the job would normally allow the job to complete.
 
 As a temporary workaround, the Connection Managers in the jobs were configured to connect directly to the Primary node computer name rather than the Listener name. This stabilized the jobs but there would be issues if a cluster needed to be failed over.
+
+### Data Collection
+
+Several network traces were taken but the failure was not readily apparent.
+
+A driver BID Trace was collected to see what decisions the driver made during the failure.
+
+### BID Trace Analysis
+
+<BID Trace Image>
+
+
+
 
 
 
