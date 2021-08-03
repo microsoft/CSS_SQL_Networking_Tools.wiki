@@ -55,9 +55,25 @@ We took a network trace.
 
 < TELNET network trace >
 
-At the top of the trace, you see the expected behavior - a SYN packet, and then it is retransmitted after 3 seconds and 6 more seconds before determining the connection is bad, e.g. frames 961, 1468, 2593. This behavior is what keeps the driver from choosing the secondary IP address for the connection.
+At the top of the trace, you see the expected behavior - a SYN packet, and then it is retransmitted after 3 seconds again after and 6 more seconds before determining the connection is bad. You can see this in frames 961, 1468, 2593, and the next group of 3 packets, etc. This behavior is what keeps the driver from choosing the secondary IP address for the connection.
 
-Starting at frame 45893 is the undesirable behavior. TELNET sends a SYN packet, and then in frame 45894, someone responds with an ACK+SYN packet and 
+Starting at frame 45893 is the undesirable behavior. TELNET sends a SYN packet, and then in frame 45894, some device responds with an ACK+SYN packet and in the next packet, the TCP 3-way handshake completes. This is what caused the bad behavior seen in the BID trace, the inactive IP address somehow manages to complete the TCP 3-way handshake and the driver incorrectly thinks this is the active IP address.
+
+A second network trace taken in the secondary's subnet shows the 3 SYN packets arriving from the client when the desired behavior is happening. These packets have the same IPV4 ID as we see in the trace above. However, when the undesirable behavior is happening, we see 3 SYN packets, as well, but they have different packet IDs. And the Time To Live value was 5 lower than the desirable case, indicating the packets originated somewhere in the middle of the network.
+
+### Hypothesis
+
+< network image >
+
+
+
+### Resolution
+
+The device identified was a BIG-IP F5 device. An F5 technician determined that SYN Cookie Protection was enabled and would cause the behavior that was seen.
+
+
+
+
 
 
 
