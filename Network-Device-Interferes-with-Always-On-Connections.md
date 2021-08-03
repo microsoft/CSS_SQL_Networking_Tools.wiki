@@ -31,7 +31,13 @@ A driver BID Trace was collected to see what decisions the driver made during th
 
 <BID Trace Image>
 
+In the BID trace, we can see the TcpConnection::FInit and TcpConnection::FInitForAsync API calls to connect to both the Secondary Listener IP Address  (172.26.121.194 and ID 543# (yellow)) and the Primary Listener IP address (172.26.25.71 and ID 544# (green)).
 
+Note: The order of IP addresses is random and depends on the order of IP addresses returned by the DNS API call to resolve the Listener name.
+
+At the TcpConnection::CheckCompletedAsyncConnect (blue), we see that ID 543# (yellow), the secondary IP address "won" the race and the driver moves forward with logging into this IP address.
+
+**This is an unexpected finding.** Only the Listener IP address for the Primary node should be tied to a MAC address (network card). The other IP address(es) should be floating, i.e. they are not not ties to a MAC address and therefore cannot respond.
 
 
 
