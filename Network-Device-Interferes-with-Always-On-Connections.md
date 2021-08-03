@@ -37,7 +37,7 @@ Note: The order of IP addresses is random and depends on the order of IP address
 
 At the TcpConnection::CheckCompletedAsyncConnect (blue), we see that ID 543# (yellow), the secondary IP address "won" the race and the driver moves forward with logging into this IP address.
 
-**This is an unexpected finding.** Only the Listener IP address for the Primary node should be tied to a MAC address (network card). The other IP address(es) should be floating, i.e. they are not not ties to a MAC address and therefore cannot respond.
+**This is an unexpected finding.** Only the Listener IP address for the Primary node should be tied to a MAC address (network card). The other IP address(es) should be floating, i.e. they are not not tied to a MAC address and therefore cannot respond to the connection request.
 
 
 
