@@ -29,7 +29,7 @@ A driver BID Trace was collected to see what decisions the driver made during th
 
 ### BID Trace Analysis
 
-< BID Trace Image >
+![BID Trace](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Case_Studies/DEVICE_INTERFERES_BID_TRACE.png)
 
 In the BID trace, we can see the TcpConnection::FInit and TcpConnection::FInitForAsync API calls to connect to both the Secondary Listener IP Address  (172.26.121.194 and ID 543# (yellow)) and the Primary Listener IP address (172.26.25.71 and ID 544# (green)).
 
@@ -53,7 +53,7 @@ And then the behavior changed and flipped between the two behaviors every couple
 
 We took a network trace.
 
-< TELNET network trace >
+![NETMON Trace of TELNET Traffic](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Case_Studies/DEVICE_INTERFERES_TELNET_TRACE.png)
 
 At the top of the trace, you see the expected behavior - a SYN packet, and then it is retransmitted after 3 seconds again after and 6 more seconds before determining the connection is bad. You can see this in frames 961, 1468, 2593, and the next group of 3 packets, etc. This behavior is what keeps the driver from choosing the secondary IP address for the connection.
 
@@ -63,14 +63,15 @@ A second network trace taken in the secondary's subnet shows the 3 SYN packets a
 
 ### Hypothesis
 
-< network image >
-
-
+![Traffic Diagram](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Case_Studies/DEVICE_INTERFERES_TRAFFIC_DIAGRAM.png)
 
 ### Resolution
 
 The device identified was a BIG-IP F5 device. An F5 technician determined that SYN Cookie Protection was enabled and would cause the behavior that was seen.
 
+[Article: K14805 - Configuring SYN cookie protection (11.4.x - 12.x) (f5.com)](https://support.f5.com/csp/article/K14805#:~:text=FastHTTP%3A%20Hardware%20SYN%20cookie%20protection%20is%20disabled%20in,servers%20as%20these%20do%20not%20support%20FastL4%20profiles.)
+
+> The BIG-IP SYN cookie feature protects the system against SYN flood attacks. The use of SYN cookies allows the BIG-IP system to maintain connections when the SYN queue begins to fill up during an attack. When the SYN Check Activation Threshold value is reached, the BIG-IP system responds to SYN requests by sending the SYN-ACK response that contains an encoded secret back to the client. The system then discards the SYN queue entry and waits for the ACK from the client. Certain BIG-IP platforms can perform hardware SYN cookie protection, while other platforms perform software-only SYN cookie protection.
 
 
 
