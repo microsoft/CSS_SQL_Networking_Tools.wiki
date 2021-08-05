@@ -63,23 +63,24 @@ A second network trace taken in the secondary's subnet shows the 3 SYN packets a
 
 ### Hypothesis
 
+In a further test, we used TELNET from a client in the secondary's subnet, and it never experienced the bad behavior. From the three tests, we concluded the following was going on:
+
 ![Traffic Diagram](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Case_Studies/DEVICE_INTERFERES_TRAFFIC_DIAGRAM.png)
 
 ### Resolution
 
-The device identified was a BIG-IP F5 device. An F5 technician determined that SYN Cookie Protection was enabled and would cause the behavior that was seen.
+The device hypothesized was identified a BIG-IP F5 device based on TRACERT results. An F5 technician determined that SYN Cookie Protection was enabled and would cause the behavior that was seen.
 
 [Article: K14805 - Configuring SYN cookie protection (11.4.x - 12.x) (f5.com)](https://support.f5.com/csp/article/K14805#:~:text=FastHTTP%3A%20Hardware%20SYN%20cookie%20protection%20is%20disabled%20in,servers%20as%20these%20do%20not%20support%20FastL4%20profiles.)
 
 > The BIG-IP SYN cookie feature protects the system against SYN flood attacks. The use of SYN cookies allows the BIG-IP system to maintain connections when the SYN queue begins to fill up during an attack. When the SYN Check Activation Threshold value is reached, the BIG-IP system responds to SYN requests by sending the SYN-ACK response that contains an encoded secret back to the client. The system then discards the SYN queue entry and waits for the ACK from the client. Certain BIG-IP platforms can perform hardware SYN cookie protection, while other platforms perform software-only SYN cookie protection.
 
+How the network device interacts with the MultiSubnetfailover traffic.
 
+With the SYN Cookie Protection enabled, the network device sees the SYN packets to the secondary IP address and they do not get an ACK from the server. This can look like a SYN flood denial of service attack. The network device tracks how much activity there is, and after a while, it decides to respond to the packets in order to short-circuit the "attack". This behavior confuses the driver and it assumes this response is a legitimate response from the primary server.
 
+After a while, the network device resets the counter and then the correct behavior happens, but the counter will still track the traffic and cause the problem all over again.
 
+SYN Attack Protect should be implemented on edge devices that let in external traffic and not on internal devices.
 
-
-
-
-
-
-
+After disabling this feature, the issue did not recur.
