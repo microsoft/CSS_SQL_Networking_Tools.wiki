@@ -64,6 +64,24 @@ Once a certificate is provisioned for SQL Server, the following message in the e
 
 We shall look into all these options in detail here.
 
+### SHA512 Certificates for Windows 2012R2, 2012, 2008R2, 8.1, 7
+
+This happens to older windows version connecting to a newer SQL servers that have a certificate encryption of SHA512 applied to them .   
+
+**Error Message:** A connection was successfully established, but then an error occurred during the login process. (Provider: SSL Provider, error: 0 - The Token supplied to the function is invalid.) (.Net SqlClient Data Provider).
+
+**Cause:** Windows versions do not have support for SHA512 Certificates.
+
+**Resolution:** Update the widows version with the appropriate windows update.
+
+* [Windows 2012R2](https://support.microsoft.com/en-us/topic/august-2014-update-rollup-for-windows-rt-8-1-windows-8-1-and-windows-server-2012-r2-9be84c81-4bf6-336a-3b8e-ef5420eef3ad)   
+* [Windows 2012 and 8](https://support.microsoft.com/en-us/topic/august-2014-update-rollup-for-windows-rt-windows-8-and-windows-server-2012-67d48750-24bb-46b4-5169-da48a511382a)   
+* [Windows 7 and 2008R2](https://support.microsoft.com/en-us/windows/windows-update-faq-8a903416-6f45-0718-f5c7-375e92dddeb2)
+
+Reference  
+     https://support.microsoft.com/en-us/topic/sha512-is-disabled-in-windows-when-you-use-tls-1-2-5863e74e-e5b6-cc3b-759b-ece8da875825
+
+
 ### Server initiated encryption
 
 The **Force Encryption** setting under _SQL Server Network Configuration_ -> _Protocols for <instance name>_ controls the server side encryption setting. The default value for this setting is set to No. When this setting is set to Yes, it indicates that all the clients connecting to SQL Server must be encrypted. Clients have no control on whether communication between them and the server are encrypted. This setting should be used carefully since encryption involves additional overhead during the pre-login handshake resulting in connection timeouts.
