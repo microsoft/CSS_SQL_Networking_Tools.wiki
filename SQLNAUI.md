@@ -34,7 +34,3 @@ Copy SQL Network Analyzer (SQLNA.EXE) and the UI (SQLNAUI.EXE) into the same fol
 
 The applications are written in C# and target the full .NET 4.x Framework on Windows.  
 Download version [1.5.1803.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.5.1803.0/SQLNA.zip) and unzip the executables.
-
-### Build Alignment
-
-SQL Network Analyzer UI changes a lot more slowly than SQL Network Analyzer. You only need to download a new version of SQL Network Analyzer UI if the command-line switches change.
