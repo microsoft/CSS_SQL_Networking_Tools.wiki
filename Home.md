@@ -33,3 +33,6 @@ This is a command-line C# tool that can be run on SQL Server machines and client
 
 ### [[SQL Benchmark Tool (SQLBENCH)|SQLBENCH]]
 This is a command-line C# tool that can be run on different machines and different databases and display timings for comparative analysis.
+
+### [[SQL Driver Security API Trace (SSPICLIENT)|SSPICLIENT]]
+This is an MFC Windows C++ Tool that can be run on client machines having SSPI or Kerberos errors and will log a detailed trace for analysis.
