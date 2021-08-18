@@ -8,6 +8,35 @@ This is a C++ MFC GUI tool that can perform a number of functions related to dri
 
 The application GUI consists of of a single form:
 
+![SSPIClient main page](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SSPICLIENT/SSPIClient.jpg)
+
+### Run SSPI Connection Test
+
+This is the primary function of this tool, to trace the SSPI security APIs used by the SQL Server ODBC Driver when connecting to SQL Server.
+
+Note: The ODBC Driver was chosen because the ODBC API was simpler than the OLE DB API to implement. However, the ODBC drivers and OLE DB Providers all share the same basic code under the covers when it comes to the security APIs. And the same holds true for the SqlClient .NET provider.
+
+1. By default, it will trace the SQL Server 2000 ODBC Driver that ships with Windows (Driver={SQL Server}). But if you click on the "Use latest SQL ODBC Driver (If Available)" checkbox, then it will use the latest driver it can find in the following order:
+
+* SQL Server Native Client
+* SQL Server Native Client 10.0
+* SQL Server Native Client 11.0
+* ODBC Driver 11 for SQL Server
+* ODBC Driver 13 for SQL Server
+* ODBC Driver 17 for SQL Server
+
+2. Enter the server name in the box provided. This can be in a number of formats including those below:
+
+* SQLProd01
+* SQLProd01.contoso.com
+* SQLProd01\Accounting
+* tcp:SQLProd01.contoso.com,1455
+
+3. Modify the log file path if you want to.
+
+4. If using SQL Credentials, click the "Use Integrated Login (Un-check For Standard)" checkbox to uncheck it and enter the user name and password in the additional boxes that appear.
+
+5. Click the "Run SSPI Connection Test" button to start the logging. A message box will be displayed on both success or error.
 
 ### Installation
 
