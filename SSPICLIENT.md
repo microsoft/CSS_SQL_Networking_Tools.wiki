@@ -38,6 +38,14 @@ Note: The ODBC Driver was chosen because the ODBC API was simpler than the OLE D
 
 5. Click the "Run SSPI Connection Test" button to start the logging. A message box will be displayed on both success or error.
 
+### Run Client Certificate Test
+
+
+
+### Flush Kerberos Tickets
+
+This performs the equivalent of the *klist purge* command. Do this before the other tests if you suspect the issue might be due to a stale Kerberos ticket.
+
 ### Installation
 
 Download version [2021.08.13.0]() and unzip the executable into a folder, such as c:\temp. No other installation is required.  
