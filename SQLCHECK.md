@@ -85,4 +85,6 @@ This report lists SQL Services installed on the computer and other services of i
 
 ### Sample Report
 
+The sample report is representative of what is collected. It may not show the latest fixes and features.
+
 [Sample Report](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLCHECK/sqlcheck_sample.txt)
