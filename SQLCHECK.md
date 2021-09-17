@@ -10,7 +10,7 @@ This is a command-line tool that will examine the current computer settings and 
 ### Installation
 
 This is a C# application that requires the full .NET 4x framework on Windows.  
-Download SQLCHECK.EXE to a folder of your choice. It is ready to use.  
+Download SQL_CHECK.ZIP and extract SQLCHECK.EXE to a folder of your choice, e.g. C:\TOOLS. It is ready to use.  
 Note: It requires an **Administrative command-line** (to read the SQL ERRORLOG file).
 
 Download version [1.0.1128.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1128.0/SQL_CHECK.zip) and unzip the executable.  
@@ -74,11 +74,12 @@ This report lists information regarding the local computer general security sett
 
 This report lists SQL Services installed on the computer and other services of interest, such as MSDTC, and IIS. It also lists service account properties and what Service Principal Names are defined and suggested SPNs for SQL Server.
 
+* Certificates in the certificate store, their attributes, and whether they are suitable for SQL Server to use.
 * Services of interest
 * Service account properties including whether it is trusted for delegation or used for constrained delegation
 * Constrained delegation SPNs for each, if any
 * SQL Server instances (SQL 2005 and later; SQL 2000 instances aren't shown)
-* Details for each SQL Server database engine
+* Details for each SQL Server database engine, including the certificate thumbprint
 * Suggested Service Principal Names for each instance and whether there are duplicates or the SPN is on the wrong service account
 
 ### Sample Report
