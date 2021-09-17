@@ -51,6 +51,7 @@ This report lists information about the local computer system, such as:
 * Are there any DNS aliases for this computer
 * Are the Program Files or Common Files folders located on a drive other than C:
 * Is there any low disk condition
+* Filter drivers and network mini drivers.
 * General network settings, such as TCP Chimney, RSS, and the Ephemeral Port range
 * Network adapters and their properties and offloading settings
 
