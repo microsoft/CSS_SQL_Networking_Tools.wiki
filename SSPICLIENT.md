@@ -3,7 +3,7 @@
 This is a C++ MFC GUI tool that can perform a number of functions related to driver security negotiations with the server:
 
 1. Trace the SSPI APIs while making a connection to the SQL Server.
-2. Check certificates.
+2. Check certificates. Traces an encrypted connection, which also performs certificate validation.
 3. Flush the Kerberos ticket cache for the current user.
 
 The application GUI consists of of a single form:
