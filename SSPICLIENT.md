@@ -40,7 +40,7 @@ Note: The ODBC Driver was chosen because the ODBC API was simpler than the OLE D
 * SQLProd01\Accounting
 * tcp:SQLProd01.contoso.com,1455
 
-3. Modify the log file path if you want to. Repeated tests will Append to the log file.
+3. Modify the log file path if you want to. Repeated tests will Append to the log file, otherwise.
 
 4. If using SQL Credentials, click the "Use Integrated Login (Un-check For Standard)" checkbox to uncheck it and enter the user name and password in the additional boxes that appear.
 
