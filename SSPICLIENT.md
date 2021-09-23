@@ -42,7 +42,7 @@ Note: The ODBC Driver was chosen because the ODBC API was simpler than the OLE D
 
 This test is the same as the one above, but ENCRYPT=YES is added to the connection string, so the certificate is validated in addition to the other SSPI API logs.
 
-The additional checks test whether the server name entered is a subset of the server name in the CN= portion of the certificate, and whether the certificate is in the trusted root store.
+The additional checks test whether the server name entered matches the Subject Name or one of the Subject Alternative Names on the certificate, and whether the certificate CA root is in the trusted root store.
 
 ### Flush Kerberos Tickets
 
