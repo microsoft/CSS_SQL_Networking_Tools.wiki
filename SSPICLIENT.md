@@ -10,6 +10,14 @@ The application GUI consists of of a single form:
 
 ![SSPIClient main page](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SSPICLIENT/SSPIClient.jpg)
 
+### Installation
+
+Download version [2021.08.13.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/2021.08.13.0/SSPI_CLIENT.zip) and unzip the executable into a folder, such as c:\temp. No other installation is required.  
+
+Launch by double-clicking on SSPIClient.exe in Windows Explorer. The log file (SSPIClient.log) will be written into the same folder where the executable is located. If run several times, the log will be appended to the existing file.
+
+The application is written in C++ and should run on Windows 7 and newer operating systems. It is an x86 application, so the 32-bit version of the driver must be present as well as the 64-bit driver.
+
 ### Run SSPI Connection Test
 
 This is the primary function of this tool, to trace the SSPI security APIs used by the SQL Server ODBC Driver when connecting to SQL Server.
@@ -47,11 +55,3 @@ The additional checks test whether the server name entered matches the Subject N
 ### Flush Kerberos Tickets
 
 This performs the equivalent of the *klist purge* command. Do this before the other tests if you suspect the issue might be due to a stale Kerberos ticket.
-
-### Installation
-
-Download version [2021.08.13.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/2021.08.13.0/SSPI_CLIENT.zip) and unzip the executable into a folder, such as c:\temp. No other installation is required.  
-
-Launch by double-clicking on SSPIClient.exe in Windows Explorer. The log file (SSPIClient.log) will be written into the same folder where the executable is located. If run several times, the log will be appended to the existing file.
-
-The application is written in C++ and should run on Windows 7 and newer operating systems. It is an x86 application, so the 32-bit version of the driver must be present as well as the 64-bit driver.
