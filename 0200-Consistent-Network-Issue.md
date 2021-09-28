@@ -101,6 +101,10 @@ In general, the firewall default behavior is to block the SQL Server and SQL Bro
 	TELNET SQLProd01 1433
 	PORTQRY -n SQLPROD01 -p udp -e 1434          SQL Browser uses UDP Port 1434
 ```
+If TELNET is not available, use the PowerShell Test-NetConnection command:
+```
+        Test-NetConnection SQLPROD01 -Port 1433   and    Test-NetConnection SQLPROD01.CONTOSO.COM -Port 1433
+```
 Make sure you checked which port SQL Server is listening on in the ERRORLOG file.  
 You may have to enable TELNET by adding it as a Windows Feature. This does not require a reboot. SQL Server must also be listening on TCP.  
 PORTQRY can be downloaded from the Microsoft download site.
@@ -153,13 +157,7 @@ If only a particular application fails and a UDL file succeeds, then it may be a
 
 ### 0200.6 Advanced Isolation
 
-Capture a client and server network trace. You can use NETSH. For this situation, the following should suffice for a consistent issue:
-```
-	NETSH TRACE START SCENARIO=NETCONNECTION CAPTURE=YES TRACEFILE=c:\temp\mycap.etl
-	-reproduce the issue-
-	NETSH TRACE STOP`
-```
-*** run on both the client and server at the same time ***
+Capture a client and server network trace ([[Collect a Network Trace]]). *** run on both the client and server at the same time ***
 
 If on Windows 2012 R2 or windows 8.1 or later, you can use NETSH to trace network traffic between processes on the same machine. Make sure you force the tcp: protocol in the connection string.
 
@@ -169,6 +167,8 @@ Use SQL Network Analyzer (on this site) for the initial report.
 
 
 ### 0200.6.2 BID Trace
-Microsoft can help you collect an internal driver trace and interpret the results.
+[[Collect a SQL Driver BID Trace]].
 
 For JDBC drivers, this page has instructions: https://docs.microsoft.com/en-us/sql/connect/jdbc/tracing-driver-operation?view=sql-server-ver15
+
+Collect a network trace in addition to the BID Trace or JDBC trace. Microsoft can help interpret the results.
