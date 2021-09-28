@@ -11,6 +11,11 @@ Note: Not all questions may be applicable to all issues but serve as a list of t
 * Big Picture Questions / Actions
 * New or Existing Problem
 
+### Automated Collection
+
+* Use the [[SQLCHECK]] tool to automatically gather such information as the computer name, IP addresses, domain, driver information, Alias, SQL instances, service accounts, and SPNs to kick-start your information gathering.
+* Run it on every Windows computer involved with the issue: Client, web server, SQL Server.
+
 ### Client Machine
 
 * Operating System name, edition, and version (Winver):
