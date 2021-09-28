@@ -8,6 +8,10 @@ These errors are consistent and repeatable every time. They point to a configura
 * General Network Error.
 * The specified network name is unreachable.
 * SQL Server does not exist or access denied. (this can also be an authentication error)
+* A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. 
+* Error Locating Server/Instance Specified.
+* Could not open a connection to SQL Server Microsoft SQL Server, Error:53. The network path was not found.
+* No connection could be made because the target machine actively refused it.
 
 ### 0200.2 Moving Parts
 
