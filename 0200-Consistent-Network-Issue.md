@@ -39,7 +39,7 @@ Note: **tcp** must be **lower case** when added before the server name.
 * If TELENET is not available as a command, add it as a Windows Feature. This does not require a reboot.
 * Newer versions of Windows have the Test-NetConnection PowerShell command, e.g.
 ```
-   Test_NetConnection SQLPROD01.CONTOSO.COM -Port 1433
+   Test-NetConnection SQLPROD01.CONTOSO.COM -Port 1433
 ```
 
 **0200.4.3** Assuming **0200.4.2** works, can you connect to the server using a UDL file?  
