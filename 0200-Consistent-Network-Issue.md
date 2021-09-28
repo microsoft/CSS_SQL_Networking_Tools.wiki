@@ -130,6 +130,10 @@ This could be bad default DNS suffixes. Try the fully qualified server name to t
 	PORTQRY -n SQLPROD01 -p udp -e 1434       and    PORTQRY -n SQLPROD01.Contoso.com -p udp -e 1434
 	PING SQLProd01                            and    PING SQLProd01.Contoso.com
 ```
+If TELNET is not available, use the PowerShell Test-NetConnection command:
+```
+        Test-NetConnection SQLPROD01 -Port 1433   and    Test-NetConnection SQLPROD01.CONTOSO.COM -Port 1433
+```
 This could be a TLS issue, e.g. the server uses TLS 1.2 and the client drivers have not been upgraded for it.  
 There could be a HOSTS file entry or a SQL Alias or a DNS Alias that directs the connection to another server. Use PING and TELNET. If they work and the driver fails, suspect a SQL Alias or TLS issue.
 
