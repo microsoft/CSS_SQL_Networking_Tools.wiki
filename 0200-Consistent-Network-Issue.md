@@ -159,11 +159,11 @@ If only a particular application fails and a UDL file succeeds, then it may be a
 
 Capture a client and server network trace ([[Collect a Network Trace]]). *** run on both the client and server at the same time ***
 
-If on Windows 2012 R2 or windows 8.1 or later, you can use NETSH to trace network traffic between processes on the same machine. Make sure you force the tcp: protocol in the connection string.
+Install WireShark with the NCAP driver to trace when the client and server are on the same machine.
 
 Your organization may have its own network infrastructure team that you can engage and may have a preferred tracing tool to perform the capture. They can use any tool as long as it saves in a format compatible with NETMON or WireShark. PCAP format is the most popular.
 
-Use SQL Network Analyzer (on this site) for the initial report.
+Run SQL Network Analyzer [SQLNA] and [SQLNAUI] against the network trace for an easy-to-read report.
 
 
 ### 0200.6.2 BID Trace
