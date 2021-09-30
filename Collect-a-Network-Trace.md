@@ -48,7 +48,7 @@ Note: Using the SCENARIO=NETCONNECTION command-line option results in a CAB file
 
 NETSH does not allow for a chained capture, but LOGMAN does. LOGMAN  cannot initiate a network capture, but can log the same provider as NETSH. By combining the commands into a batch file, you can get the best of both worlds:
 
-StartChainedCap.cmd
+StartChainedCap.cmd - pasting directly into the command window won't work because of the % symbols in the command are treated differently
 ```
 netsh trace start capture=yes maxsize=1 TRACEFILE=.\delete_me.etl
 logman start ndiscap -p Microsoft-Windows-NDIS-PacketCapture -mode newfile -max 200 -o .\%computername%%%d.etl -ets
