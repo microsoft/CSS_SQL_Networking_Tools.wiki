@@ -36,7 +36,7 @@ Driver={ODBC Driver 17 for SQL Server};Server=SQLProd01;Database=Northwind;Trust
 Run the 32-bit command-line: c:\windows\syswow64\cmd.exe  
 Open UDL file: start _c:\temp\test.udl_
 
-If you see the **Microsoft Jet 4.0 OLE DB Provider**, you are successful.
+If you see the **Microsoft Jet 4.0 OLE DB Provider**, you are successful in loading the 32-bit dialog.
 
 ### Connection Permutations
 
