@@ -1,6 +1,24 @@
 # SQL Benchmark Tool (SQLBENCH)
 
-This is a command-line tool that will run a fixed set of operations on CPU and memory, the file system, and a SQL Server database, so you can get a comparative summary between different clients and servers. CPU and memory tests are always run locally. File and SQL tests can be run locally or remotely.
+This is a command-line tool that will run a predefined set of benchmark tests on CPU and memory, the file system, and a SQL Server database. This allows you to get a comparative summary between different servers. CPU and memory tests are always run locally. File and SQL tests can be run locally or remotely (UNC path for file and remote SQL Server respectively).
+
+## Scenarios
+
+### Scenario 1: 
+Bill moved his SQL Server from a regular computer to a VM. His users complain their apps run slower.
+1. From a client machine, run the SQL test to the old SQL Server and the new SQL Server and compare.
+1. From a client machine, run the file test to both SQL Servers and compare. Maybe the virtual network is slower?
+1. Run the CPU test on both SQL Servers. Are the CPU stats significantly different?
+
+### Scenario 2: 
+Jane upgraded from SQL 2012 to SQL 2019 on a new machine. Users complain it’s slower on the new machine.
+
+1. From a client machine, run the SQL test to the old SQL Server and the new SQL Server and compare.
+1. From a client machine, run the file test to both SQL Servers and compare. Maybe the network card is slower?
+1. Run the CPU test on both SQL Servers. Are the CPU stats significantly different?
+
+
+
 
 ## Usage
 ```
