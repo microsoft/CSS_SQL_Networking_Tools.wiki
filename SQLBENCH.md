@@ -32,11 +32,16 @@ SQLBENCH.EXE [-n timestorun] [-cpu] [[-file "folderpath"]...] [[-sql "connection
     -output the output path where various output files are written (MathTests.csv, Database.csv, File.csv). The path must already exist.
 
 ## Installation
+1. Download [SQL_BENCH.ZIP v1.0.239.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/7333148/SQL_BENCH.zip) 
+1. Extract SQLBENCH.EXE to a folder of your choice. It is ready to use.  
+
+## Software requirements
 
 This is a C# application that requires the full .NET 4x framework on Windows.  
-Download SQL_BENCH.ZIP and extract SQLBENCH.EXE to a folder of your choice. It is ready to use.  
-[SQL_BENCH.ZIP v1.0.239.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/7333148/SQL_BENCH.zip)  
-It does not require administrative permissions, but you must have permission to the folder, file share, or SQL Server database that you are benchmarking.
+
+## Permissions
+
+SQLBENCH does not require Administrative permissions, but you must have permission to the folder, file share, or SQL Server database that you are benchmarking.
 
 ## Output files
 
