@@ -2,28 +2,33 @@
 
 This is a command-line tool that will run a fixed set of operations on CPU and memory, the file system, and a SQL Server database, so you can get a comparative summary between different clients and servers. CPU and memory tests are always run locally. File and SQL tests can be run locally or remotely.
 
-### Usage
+## Usage
 ```
-     SQLBENCH.EXE [-n timestorun] [-cpu] [[-file "folderpath"]...] [[-sql "connectionstring"]...] [-output "folderpath"]
+SQLBENCH.EXE [-n timestorun] [-cpu] [[-file "folderpath"]...] [[-sql "connectionstring"]...] [-output "folderpath"]
 ```
 
-### Installation
+## Installation
 
 This is a C# application that requires the full .NET 4x framework on Windows.  
 Download SQL_BENCH.ZIP and extract SQLBENCH.EXE to a folder of your choice. It is ready to use.  
 [SQL_BENCH.ZIP v1.0.239.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/7333148/SQL_BENCH.zip)  
 It does not require administrative permissions, but you must have permission to the folder, file share, or SQL Server database that you are benchmarking.
 
-### Disclaimers
+## Output files
 
-Note: All tests write to the Console Window and a file called TestLog.txt.  
-Note: The CPU/memory test writes a file called MathTests.csv to the current folder or a folder of your choice.  
-Note: The File test creates a file in the specified folder and reads and writes to it. It writes to a file called File.csv.  
-Note: The SQL test creates a TABLE called P1 in the server and database specified and reads and writes to it. It writes to a file called Database.csv.  
+- All tests write to the Console Window and a file called TestLog.txt.  
+- CPU/memory test writes a file called **MathTests.csv** to the current folder or a folder of your choice  
+- File test creates a file called **test123.bin** in the specified folder (-file switch) and reads and writes to it. It writes to a file called **File.csv**.  
+- The SQL test creates a TABLE called **P1** in the server and database specified and reads and writes to it. It writes to a file called **Database.csv**. The table is removed at the end of the run. 
 
-This tool does not communicate with any external systems other than a SQL Server or File Server as specified in the command line and to write the three log files to the current folder or the folder specified. It does not modify the system in any way other than as described above. The test table is removed at the end of the run.
 
-### Sample Output - Database Test
+> Important: 
+> This tool does not communicate with any external systems other than a SQL Server or File Server as specified in the command line and to write the three log files to the current folder or the folder specified. It does not modify the system in any way other than as described above. The test table is removed at the end of the run.
+
+## Sample executions
+
+### Database Test - sample output
+
 ```
 c:\> SQLBENCH -sql "server=sqlprod01.contoso.com;integrated security=sspi;database=northwind"
 
@@ -52,9 +57,10 @@ Database Test duration: 249,755 ms.
 End of Tests.
 ```
 
-### Sample Output - CPU Test
+### CPU Test - sample output
 ```
-C:\Tools\SQLBench\SQL_BENCH>SQLBENCH.EXE -n 10 -cpu -output "c:\temp"
+C:\Tools\SQLBench\SQL_BENCH> SQLBENCH.EXE -n 10 -cpu -output "c:\temp"
+
 SQL Benchmark Tool - Version 1.0.0.237
 Copyright (c) Microsoft Corporation.
 Licensed under the MIT license.
@@ -160,3 +166,94 @@ Tree Span Post order: 38,124,285 operations per second.
 
 End of Tests.
 ```
+
+### File I/O Test - Sample Output
+
+```
+C:\Tools\SQLBench\SQL_BENCH>SQLBENCH.EXE -n 10 -output "c:\temp" -file "c:\temp"
+
+SQLBENCH.EXE -n 10 -output "c:\temp" -file "c:\temp"
+SQL Benchmark Tool - Version 1.0.0.237
+Copyright (c) Microsoft Corporation.
+Licensed under the MIT license.
+Written by the CSS SQL Networking Team.
+
+Machine Name: WINSERVER
+Processors: 8
+OS Version: 6.2.9200.0
+Version: 2009
+.NET Version: 4.0.30319.42000
+User Name: CONTOSO\johndoe
+Current Directory: C:\Tools\SQLBench\SQL_BENCH
+
+File Test: c:\temp\test123.bin
+File Creation (100,000 * 512-byte records): 261,947 milli-seconds.
+File Sequential Read: 366,533 operations per second.
+File Sequential Write: 363,616 operations per second.
+File Random Read: 188,249 operations per second.
+File Random Write: 193,045 operations per second.
+
+File Test: c:\temp\test123.bin
+File Creation (100,000 * 512-byte records): 259,193 milli-seconds.
+File Sequential Read: 333,989 operations per second.
+File Sequential Write: 378,719 operations per second.
+File Random Read: 188,482 operations per second.
+File Random Write: 187,480 operations per second.
+
+File Test: c:\temp\test123.bin
+File Creation (100,000 * 512-byte records): 294,520 milli-seconds.
+File Sequential Read: 383,011 operations per second.
+File Sequential Write: 383,797 operations per second.
+File Random Read: 188,179 operations per second.
+File Random Write: 193,753 operations per second.
+
+File Test: c:\temp\test123.bin
+File Creation (100,000 * 512-byte records): 304,550 milli-seconds.
+File Sequential Read: 351,583 operations per second.
+File Sequential Write: 371,593 operations per second.
+File Random Read: 188,386 operations per second.
+File Random Write: 187,407 operations per second.
+
+File Test: c:\temp\test123.bin
+File Creation (100,000 * 512-byte records): 264,599 milli-seconds.
+File Sequential Read: 373,698 operations per second.
+File Sequential Write: 384,212 operations per second.
+File Random Read: 189,002 operations per second.
+File Random Write: 190,699 operations per second.
+
+File Test: c:\temp\test123.bin
+File Creation (100,000 * 512-byte records): 282,925 milli-seconds.
+File Sequential Read: 384,288 operations per second.
+File Sequential Write: 371,109 operations per second.
+File Random Read: 190,837 operations per second.
+File Random Write: 191,157 operations per second.
+
+File Test: c:\temp\test123.bin
+File Creation (100,000 * 512-byte records): 265,713 milli-seconds.
+File Sequential Read: 365,451 operations per second.
+File Sequential Write: 365,512 operations per second.
+File Random Read: 162,361 operations per second.
+File Random Write: 171,214 operations per second.
+
+File Test: c:\temp\test123.bin
+File Creation (100,000 * 512-byte records): 285,547 milli-seconds.
+File Sequential Read: 345,103 operations per second.
+File Sequential Write: 347,230 operations per second.
+File Random Read: 160,851 operations per second.
+File Random Write: 152,128 operations per second.
+
+File Test: c:\temp\test123.bin
+File Creation (100,000 * 512-byte records): 285,117 milli-seconds.
+File Sequential Read: 358,287 operations per second.
+File Sequential Write: 371,253 operations per second.
+File Random Read: 162,813 operations per second.
+File Random Write: 148,787 operations per second.
+
+File Test: c:\temp\test123.bin
+File Creation (100,000 * 512-byte records): 249,974 milli-seconds.
+File Sequential Read: 374,377 operations per second.
+File Sequential Write: 383,640 operations per second.
+File Random Read: 191,419 operations per second.
+File Random Write: 189,734 operations per second.
+
+End of Tests.
