@@ -236,6 +236,8 @@ Here are some common scenarios and how to correct them.
 * Validate which driver the application is using. PROCMON or Process Explorer from www.sysinternals.com can help with this. You should be able to locate the DLL name in the trace or the list of handles the application has open. If you cannot determine this with any certainty, omit all the -m arguments when starting the trace.
 * Clear any -A named executables using the -CLEANUP command and -A command together. Restart the application.
 * Make sure the application is not a .NET Core application. BID tracing does not work in this scenario.
+* There may be a pending installation. Reboot the machine.
+* Install the latest driver version.
 
 ### Linux and Mac ODBC Driver BID Tracing
 
