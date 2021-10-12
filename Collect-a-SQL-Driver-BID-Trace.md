@@ -237,7 +237,7 @@ Here are some common scenarios and how to correct them.
 * Clear any -A named executables using the -CLEANUP command and -A command together. Restart the application.
 * Make sure the application is not a .NET Core application. BID tracing does not work in this scenario.
 * There may be a pending installation. Reboot the machine.
-* Install the latest driver version.
+* Install the latest driver version. Restart the application or service you are tracing.
 
 ### Linux and Mac ODBC Driver BID Tracing
 
