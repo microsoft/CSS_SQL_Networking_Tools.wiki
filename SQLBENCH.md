@@ -45,10 +45,10 @@ SQLBENCH does not require Administrative permissions, but you must have permissi
 
 ## Output files
 
-- All tests write to the Console Window and a file called TestLog.txt.  
+- All tests write to the Console Window and a file called **TestLog.txt**
 - CPU/memory test writes a file called **MathTests.csv** to the current folder or a folder of your choice  
-- File test creates a file called **test123.bin** in the specified folder (-file switch) and reads and writes to it. It writes to a file called **File.csv**.  
-- The SQL test creates a TABLE called **P1** in the server and database specified and reads and writes to it. It writes to a file called **Database.csv**. The table is removed at the end of the run. 
+- File test creates a file called **test123.bin** in the specified folder (-file switch) and reads and writes to it. It writes to a file called **File.csv**  
+- The SQL test creates a TABLE called **P1** in the server and database specified and reads and writes to it. It writes to a file called **Database.csv** (the specified database must already exist before the test)
 
 
 > Important: 
