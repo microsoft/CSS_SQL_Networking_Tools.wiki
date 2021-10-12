@@ -51,16 +51,23 @@ NETSH does not allow for a chained capture, but LOGMAN does. LOGMAN  cannot init
 StartChainedCap.cmd  
 Pasting the commands directly into the command window won't work because of the % symbols in the command are treated differently.
 ```
+IPCONFIG /flushdns
+NBTSTAT -R
+Powershell -command "Get-WmiObject Win32_LogonSession | Where-Object {$_.AuthenticationPackage -ne 'NTLM'} | ForEach-Object {c:\windows\system32\klist.exe purge -li ([Convert]::ToString($_.LogonId, 16))}"
 netsh trace start capture=yes maxsize=1 TRACEFILE=.\delete_me.etl
 logman start ndiscap -p Microsoft-Windows-NDIS-PacketCapture -mode newfile -max 200 -o .\%computername%%%d.etl -ets
+tasklist > .\TasklistAtStart.txt
 ```
 
 The NETSH command starts the capture into a small circular file called delete_me.etl. LOGMAN piggy-backs this and logs to the computername file with a numeric suffix every 200MB (-max 200). Keep this size small to allow faster opening and filtering. Both files are stored in the current directory.
 
 StopChainedCap.cmd
 ```
+tasklist > .\TasklistAtEnd.txt
 logman stop ndiscap -ets
 netsh trace stop
+del .\deleteme.etl
+rename deleteme.cab network_settings.cab
 ```
 
 ### Sample NMCAP Commands
