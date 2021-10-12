@@ -22,3 +22,32 @@ Note: The File test creates a file in the specified folder and reads and writes 
 Note: The SQL test creates a TABLE called P1 in the server and database specified and reads and writes to it. It writes to a file called Database.csv.  
 
 This tool does not communicate with any external systems other than a SQL Server or File Server as specified in the command line and to write the three log files to the current folder or the folder specified. It does not modify the system in any way other than as described above. The test table is removed at the end of the run.
+
+### Sample Output - Database Test
+```
+c:\> SQLBENCH -sql "server=sqlprod01.contoso.com;integrated security=sspi;database=northwind"
+
+SQL Benchmark Tool - Version 1.0.229.0
+Copyright (c) Microsoft Corporation.
+Licensed under the MIT license.
+Written by the CSS SQL Networking Team.
+
+Machine Name: WIN10CLIENT
+Processors: 12
+OS Version: 6.2.9200.0
+Version: 1809
+.NET Version: 4.0.30319.42000
+User Name: CONTOSO\johndoe
+Current Directory: c:\temp
+
+Database Test: server=sqlprod01.contoso.com;integrated security=sspi;database=northwind
+Connection Open: 415 operations per second.
+Connection Close: 7,901 operations per second.
+Insert Row: 235 operations per second.
+Write BLOB: 167 operations per second.
+Read Rows: 958 operations per second.
+Read BLOB: 211 operations per second.
+Database Test duration: 249,755 ms.
+
+End of Tests.
+```
