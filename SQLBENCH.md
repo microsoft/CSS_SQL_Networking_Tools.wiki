@@ -11,6 +11,7 @@ This is a command-line tool that will run a fixed set of operations on CPU and m
 
 This is a C# application that requires the full .NET 4x framework on Windows.  
 Download SQLBENCH.EXE to a folder of your choice. It is ready to use.  
+[SQL_BENCH.ZIP v1.0.237.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/7331559/SQL_BENCH.zip)  
 It does not require administrative permissions, but you must have permission to the folder, file share, or SQL Server database that you are benchmarking.
 
 ### Disclaimers
