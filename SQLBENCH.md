@@ -7,6 +7,12 @@ This is a command-line tool that will run a fixed set of operations on CPU and m
 SQLBENCH.EXE [-n timestorun] [-cpu] [[-file "folderpath"]...] [[-sql "connectionstring"]...] [-output "folderpath"]
 ```
 
+    -n      the time in seconds to execute the SQLBENCH.EXE test tool </br>
+    -cpu    starts the CPU test
+    -file   starts the I/O test
+    -sql    starts the SQL Server test
+    -output the output path where various output files are written (MathTests.csv, Database.csv, File.csv). The path must already exist.
+
 ## Installation
 
 This is a C# application that requires the full .NET 4x framework on Windows.  
