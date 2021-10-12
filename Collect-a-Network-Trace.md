@@ -69,7 +69,7 @@ tasklist > .\TasklistAtEnd.txt
 logman stop ndiscap -ets
 netsh trace stop
 del .\deleteme.etl
-rename deleteme.cab network_settings.cab
+rename .\deleteme.cab .\network_settings.cab
 ```
 
 ### Sample NMCAP Commands
