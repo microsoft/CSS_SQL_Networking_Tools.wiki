@@ -49,6 +49,7 @@ Note: Using the SCENARIO=NETCONNECTION command-line option results in a CAB file
 NETSH does not allow for a chained capture, but LOGMAN does. LOGMAN  cannot initiate a network capture, but can log the same provider as NETSH. By combining the commands into a batch file, you can get the best of both worlds:
 
 StartChainedCap.cmd  
+These commands clear various caches before starting the trace. A TASKLIST helps correlate process ID's in the trace to application names.  
 Pasting the commands directly into the command window won't work because of the % symbols in the command are treated differently.
 ```
 IPCONFIG /flushdns
@@ -61,7 +62,8 @@ tasklist > .\TasklistAtStart.txt
 
 The NETSH command starts the capture into a small circular file called delete_me.etl. LOGMAN piggy-backs this and logs to the computername file with a numeric suffix every 200MB (-max 200). Keep this size small to allow faster opening and filtering. Both files are stored in the current directory.
 
-StopChainedCap.cmd
+StopChainedCap.cmd  
+Delete the temporary etl file created by NETSH and give the CAB file a better name.
 ```
 tasklist > .\TasklistAtEnd.txt
 logman stop ndiscap -ets
