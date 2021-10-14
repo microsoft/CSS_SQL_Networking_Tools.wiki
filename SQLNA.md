@@ -11,22 +11,22 @@ SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/
 
 1. Analyzes a .CAP, .PCAP or PCAPNG files. The output is written to c:\temp\mytrace.log
 
-```
-SQLNA c:\temp\mytrace.cap
-SQLNA c:\temp\mytrace.pcap
-SQLNA c:\temp\mytrace.pcapng
-```
+   ```
+   SQLNA c:\temp\mytrace.cap
+   SQLNA c:\temp\mytrace.pcap
+   SQLNA c:\temp\mytrace.pcapng
+   ```
 
 1. Analyzes multiple .CAP files from a capture. The output is written to d:\temp\trace.log
-```
-     SQLNA c:\temp\mytrace*.cap /output d:\temp\trace.log
-```
+   ```
+   SQLNA c:\temp\mytrace*.cap /output d:\temp\trace.log
+   ```
 
 1. Analyzes .CAP file from a capture and filters out traffic for the specified SQL server and port. 
 
-```
-     SQLNA c:\temp\mytrace.cap /sql 10.0.0.2,1433     
-```
+   ```
+   SQLNA c:\temp\mytrace.cap /sql 10.0.0.2,1433     
+   ```
 
 ### Supported input files formats, link types and protocols
 
