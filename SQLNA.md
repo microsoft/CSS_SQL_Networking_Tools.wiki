@@ -22,7 +22,7 @@ SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/
    SQLNA c:\temp\mytrace*.cap /output d:\temp\trace.log
    ```
 
-1. Analyzes .CAP file from a capture and filters out traffic for the specified SQL server and port. 
+1. Analyzes .CAP file from a capture and highlights traffic for the specified SQL server and port if there isn't enough traffic in the capture.
 
    ```
    SQLNA c:\temp\mytrace.cap /sql 10.0.0.2,1433     
