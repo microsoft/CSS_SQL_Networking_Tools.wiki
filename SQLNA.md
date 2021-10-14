@@ -39,13 +39,16 @@ Note: SQL Network Analyzer **only analyzes TCP traffic**, not Named Pipes or Sha
 
 ### Installation
 
+1. Download the [version 1.5.1864.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/7245879/SQL_NETWORK_ANALYZER.zip) zip that includes both **SQLNA.EXE** and **SQLNAUI.EXE** 
+1. Extract (unzip) to a folder of your choice. It is ready to use.  
+
+### Software Requirements
+
 This is a C# application and requires the full .NET 4.x framework on Windows.
-Download the SQLNA.EXE and SQLNAUI.EXE executables to a folder of your choice. It is ready to use.  
-Download version [1.5.1864.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/7245879/SQL_NETWORK_ANALYZER.zip) and unzip the executables.
 
 ### Graphical Command Builder
 
-[[SQL Server Network Analyzer UI|SQLNAUI]] provides a graphical interface to select files for parsing and setting options. Download SQLNAUI.EXE into the same folder as SQLNA.EXE. It is ready to use and will build the command-line and execute SQLNA.EXE from the GUI interface.
+[[SQL Server Network Analyzer UI|SQLNAUI]] provides a graphical interface to select files for parsing and setting options. SQLNAUI.EXE must reside in the same folder as SQLNA.EXE. It will build the command-line and execute SQLNA.EXE from the GUI interface.
 
 
 ### Reports
