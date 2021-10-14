@@ -4,23 +4,38 @@ This is a command-line tool that will read a network packet capture file or a se
 
 ### Usage
 ```
-     SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/filterFmt NETMON | WireShark | Auto]
+SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/filterFmt NETMON | WireShark | Auto]
 ```
-Examples:
+
+### Examples:
+
+1. Analyzes a .CAP, .PCAP or PCAPNG files. The output is written to c:\temp\mytrace.log
+
 ```
-     SQLNA c:\temp\mytrace.cap         ... writes to c:\temp\mytrace.log
-     SQLNA c:\temp\mytrace.pcap        ... writes to c:\temp\mytrace.log
-     SQLNA c:\temp\mytrace.pcapng      ... writes to c:\temp\mytrace.log
-
-     SQLNA c:\temp\mytrace*.cap /output c:\temp\trace.log
-
-     SQLNA c:\temp\mytrace.cap /sql 10.0.0.2,1433     ... hints at SQL Server
-
-Supported file formats:  NETMON 2.x, PCAP, PCAPNG, ETL.  (ETL files must end with .ETL)
-Supported link types:    Ethernet, Wi-Fi, NDIS, Linux Cooked Capture
-Supported protocols:     IPV4, IPV6, GRE, ERSPAN II & III, VNETTag, 802.1Q, TCP, UDP, SMP, SSRP, TDS, KerberosV5, DNS
+SQLNA c:\temp\mytrace.cap
+SQLNA c:\temp\mytrace.pcap
+SQLNA c:\temp\mytrace.pcapng
 ```
-Note: **SQL Network Analyzer only analyzes TCP traffic**, not Named Pipes or Shared Memory. The client and server need to be on different machines for conversations to show in the network trace.
+
+1. Analyzes multiple .CAP files from a capture. The output is written to d:\temp\trace.log
+```
+     SQLNA c:\temp\mytrace*.cap /output d:\temp\trace.log
+```
+
+1. Analyzes .CAP file from a capture and filters out traffic for the specified SQL server and port. 
+
+```
+     SQLNA c:\temp\mytrace.cap /sql 10.0.0.2,1433     
+```
+
+### Supported input files formats, link types and protocols
+
+- Supported file formats:  NETMON 2.x, PCAP, PCAPNG, ETL.  (ETL files must end with .ETL)
+- Supported link types:    Ethernet, Wi-Fi, NDIS, Linux Cooked Capture
+- Supported protocols:     IPV4, IPV6, GRE, ERSPAN II & III, VNETTag, 802.1Q, TCP, UDP, SMP, SSRP, TDS, KerberosV5, DNS
+
+
+Note: SQL Network Analyzer **only analyzes TCP traffic**, not Named Pipes or Shared Memory. The client and server need to be on different machines for conversations to show in the network trace.
 
 ### Installation
 
