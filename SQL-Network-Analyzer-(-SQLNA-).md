@@ -6,6 +6,14 @@ SQL Network Analyzer (SQLNA) is a command-line tool that will read a network pac
 SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/filterFmt NETMON | WireShark | Auto]
 ```
 
+    captureFile   the network capture input file (e.g. .CAP, .PCAP, .ETL)
+    /output       an output folder where the analysis .log file is created. The file will be named the same as the capture file
+    /sql          this is a hint in case there is little traffic to a SQL Server. This forces SQLNA to recognize it as SQL Server traffic
+    /listConv     lists successful conversations that have executed at least one command. This could generate lots of info and is off by default.
+    /filterfmt    changes the way IP addresses and ports are displayed in tables. By default they are separate columns, but the switch can force NETMON filter strings or WireShark filter strings or have the app auto-detect and decide which one to choose. For example, if you always use WireShark, even for .cap files, then you can force a WireShark filter string for all files. The Auto option applies NETMON filter strings for .ETL and .CAP files and WireShark filter strings for .PCAP and .PCAPNG files
+
+
+
 ### Examples:
 
 1. Analyzes a .CAP, .PCAP or PCAPNG files. The output is written to c:\temp\mytrace.log
