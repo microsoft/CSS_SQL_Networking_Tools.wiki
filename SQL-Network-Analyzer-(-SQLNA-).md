@@ -83,22 +83,24 @@ This is a C# application and requires the full .NET 4.x framework on Windows.
 
 ### Reports
 
-* Listing all files read including the beginning and ending timestamps found in each file to help line up with other logs.
-* Listing the amount of SQL Server traffic found compared to overall TCP traffic.
-* Listing all SQL Servers found, regardless of port number, along with statistics about each server.
-* Listing all Domain Controllers found and how many DNS, Kerberos, LDAP, and MSRPC conversations are seen for them.
-* Optional, off by default: Listing statistics about all successful connections that execute queries.
-* Listing all SQL conversations that end with a reset connection, along with statistics.
-* Listing all SQL conversations that do not complete a login, or where the LoginAck comes after the connection was closed.
-* Listing all connections to the DC that are not responded to.
-* Listing all Named Pipes connections found.
-* Listing all SQL conversations that had an Attention packet.
-* Listing all SQL conversations that did not use TLS 1.2 and whether requested by the client or forced by the server.
-* Listing all SQL conversations that were redirected (via Application Intent = readonly or the Azure DB Gateway) to another server.
-* Listing ephemeral port usage.
-* Listing SQL Browser traffic.
-* Listing failed Kerberos SPN requests.
-* Listing failed DNS requests.
+The .log file lists a rich set of data points:
+
+* All files read including the beginning and ending timestamps found in each file to help line up with other logs.
+* The amount of SQL Server traffic found compared to overall TCP traffic.
+* All SQL Servers found, regardless of port number, along with statistics about each server.
+* All Domain Controllers found and how many DNS, Kerberos, LDAP, and MSRPC conversations are seen for them.
+* Optional, off by default: Statistics about all successful connections that execute queries.
+* All SQL conversations that end with a reset connection, along with statistics.
+* All SQL conversations that do not complete a login, or where the LoginAck comes after the connection was closed.
+* All connections to the DC that are not responded to.
+* All Named Pipes connections found.
+* All SQL conversations that had an Attention packet.
+* All SQL conversations that did not use TLS 1.2 and whether requested by the client or forced by the server.
+* All SQL conversations that were redirected (via Application Intent = readonly or the Azure DB Gateway) to another server.
+* Ephemeral port usage.
+* SQL Browser traffic.
+* Failed Kerberos SPN requests.
+* Failed DNS requests.
 * A CSV file with statistics on each TCP and UDP conversation that you can filter and pivot in Excel.
 * A diagnostic file containing the console window output plus additional information.
 
