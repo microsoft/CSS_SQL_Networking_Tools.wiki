@@ -16,7 +16,7 @@ SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/
 
 ### Examples:
 
-1. Analyzes a .CAP, .PCAP or PCAPNG files. The output is written to c:\temp\mytrace.log
+1. Analyzes a .CAP, .PCAP or PCAPNG files. The output in all three cases is written to c:\temp\mytrace.log
 
    ```
    SQLNA c:\temp\mytrace.cap
