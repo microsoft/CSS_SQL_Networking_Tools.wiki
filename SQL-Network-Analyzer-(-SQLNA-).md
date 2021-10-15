@@ -29,9 +29,32 @@ SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/
 
 ### Supported input files formats, link types and protocols
 
-- Supported file formats:  NETMON 2.x, PCAP, PCAPNG, ETL.  (ETL files must end with .ETL)
-- Supported link types:    Ethernet, Wi-Fi, NDIS, Linux Cooked Capture
-- Supported protocols:     IPV4, IPV6, GRE, ERSPAN II & III, VNETTag, 802.1Q, TCP, UDP, SMP, SSRP, TDS, KerberosV5, DNS
+#### Supported file formats:  
+  - NETMON 2.x
+  - PCAP
+  - PCAPNG
+  - ETL.  (ETL files must end with .ETL)
+
+#### Supported link types:    
+  - Ethernet
+  - Wi-Fi
+  - NDIS
+  - Linux Cooked Capture
+
+#### Supported protocols:
+  - IPV4
+  - IPV6
+  - GRE
+  - ERSPAN II & III
+  - VNETTag
+  - 802.1Q
+  - TCP
+  - UDP
+  - SMP
+  - SSRP
+  - TDS
+  - KerberosV5
+  - DNS
 
 
 Note: SQL Network Analyzer **only analyzes TCP traffic**, not Named Pipes or Shared Memory. The client and server need to be on different machines for conversations to show in the network trace.
