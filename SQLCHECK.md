@@ -6,7 +6,6 @@ This is a command-line tool that will examine the current computer settings and 
 ```
      SQLCHECK > c:\temp\SQLCHECK.LOG
 ```
-
 ### Installation
 
 This is a C# application that requires the full .NET 4x framework on Windows.  
