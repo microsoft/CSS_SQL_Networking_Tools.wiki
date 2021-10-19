@@ -133,13 +133,12 @@ This is the same whether you follow the manual registry and LOGMAN procedures in
 
 1. Configuration. Update the registry so applications will load the trace driver. Restart the application you wish to trace after completing this step. If you reboot the machine or run IISRESET, you may trace more processes than you wish, which can bloat the trace file. You can also optionally configure the trace to target [all instances of] a single executable using the -A switch. 32-bit applications (or 32-bit and 64-bit) can be configured using the -WOWMODE switch and the BOTH or ONLY settings.
 ```
-CSCRIPT BID2ETWCONFIG.VBS CONFIG -SETUP -WOWMODE BOTH | ONLY -A c:\windows\system32\notepad.exe
+CSCRIPT BIDTRACE.VBS CONFIG -SETUP -WOWMODE BOTH | ONLY -A c:\windows\system32\notepad.exe
 ```
 | Key Word | What it does |
 | :--------- | :-------- |
 | CSCRIPT | Runs the script in console mode so you do not get confirmation dialogs. |
-| BID2ETWCONFIG.VBS | The old VBScript file where all the LOGMAN and registry commands are generated. |
-| BIDTRACE.VBS | The new VBScript file where all the LOGMAN and registry commands are generated. |
+| BIDTRACE.VBS | The VBScript file where all the LOGMAN and registry commands are generated. |
 | CONFIG | This indicates a configuration option as opposed to a tracing option. |
 | -SETUP | Causes the registry to be changed so applications will load the trace driver. |
 | -WOWMODE ONLY<br>-WOWMODE BOTH | Optional arguments to trace only 32-bit applications<br>or both 32-bit and 64-bit applications. Default is 64-bit only. |
@@ -147,7 +146,6 @@ CSCRIPT BID2ETWCONFIG.VBS CONFIG -SETUP -WOWMODE BOTH | ONLY -A c:\windows\syste
 
 The most common usage is:
 ```
-CSCRIPT BID2ETWCONFIG.VBS CONFIG -SETUP
 CSCRIPT BIDTRACE.VBS CONFIG -SETUP
 ```
 
@@ -155,56 +153,70 @@ CSCRIPT BIDTRACE.VBS CONFIG -SETUP
 
 2. Start the trace.
 ```
-CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m provider.1 -m provider.1 -c 0x6307f | 0x630ff -FILEMODE CIRCULAR | NEWFILE -MAXFILE 1024 -o c:\temp\output_folder
 CSCRIPT BIDTRACE.VBS START MYTRACE -m provider.1 -m provider.1 -c 0x6307f | 0x630ff -FILEMODE CIRCULAR | NEWFILE -MAXFILE 1024 -o c:\temp\output_folder -NETWORK
 ```
+Use -NETWORK if you want the network traced at the same time as the BID trace.
 
 | Key Word | What it does |
 | :--------- | :-------- |
 | CSCRIPT | Runs the script in console mode so you do not get confirmation dialogs. |
-| BID2ETWCONFIG.VBS | The old VBScript file where all the LOGMAN and registry commands are generated. |
-| BIDTRACE.VBS | The new VBScript file where all the LOGMAN and registry commands are generated. |
+| BIDTRACE.VBS | The VBScript file where all the LOGMAN and registry commands are generated. |
 | START tracename | Sets up the LOGMAN session and names the trace. There should be no reason to change the default name. |
 | -m provder.1 | Specify one or more provider trace names with or without the .1 suffix, .e.g. -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI. Omit to trace all components. |
 | -c tracelevel | Specifies how verbose the trace is. In general, use -c 0x630ff for full verbosity, which may include network packet data. For slightly less verbose traces, use -c 0x6307f. |
 | -FILEMODE NEWFILE<br>-FILEMODE CIRCULAR | Optional argument to determine whether to log into multiple files<br>or into a circular buffer. Circular is the default. |
 | -MAXFILE size | Optional argument to specify the maximum size for a single file or the circular buffer. Both Excel and NETMON have file size limitations, so multiple smaller files is generally better than a single multi-gigabyte file. If you know the timestamp of the issue, it will help in choosing the file to analyze. |
 | -o folderpath | Optional argument specifying the folder in which to put the output. We recommend you use this argument. |
+| -NETWORK | Collects an optional chained NETSH trace in addition to the BID trace. This is recommended. If you start the trace using -NETWORK, stop it with -NETWORK, as well. |
 
 To trace SqlClient producing chained output with files of 512MB each:
 ```
-CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI.1 -c 0x630ff -FILEMODE NEWFILE -MAXFILE 512
 CSCRIPT BIDTRACE.VBS START MYTRACE -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI.1 -c 0x630ff -FILEMODE NEWFILE -MAXFILE 512 -NETWORK
 ```
 
 To Trace SQL Native Client 11 and SQL Server 2012 on the same machine with a circular buffer of 2GB:
 ```
-CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m SQLNCLI11.1 -m SQLSERVER.SNI11.1 -c 0x630ff -FILEMODE CIRCULAR -MAXFILE 2048
 CSCRIPT BIDTRACE.VBS START MYTRACE -m SQLNCLI11.1 -m SQLSERVER.SNI11.1 -c 0x630ff -FILEMODE CIRCULAR -MAXFILE 2048 -NETWORK
 ```
 Note: Using the BIDTRACE.VBS script with a circular buffer will still result in a chained network trace.
 
-2.1. We strongly recommend taking a **NETSH** network trace (see [[Collect a Network Trace]]) on the same machine the BID trace is taken on - assuming client and server are on different machines. If you can see the error in the network trace, you can get the process and thread numbers from the NETSH trace and use that to filter the BID trace and use the timestamp to narrow your research.
+When starting a BID Trace, various other commands are run to flush buffers, such as:
+```
+IPCONFIG /flushdns
+NBTSTAT -R
+Flush Kerberos tickets for all processes:
+Powershell -command "Get-WmiObject Win32_LogonSession | Where-Object {$_.AuthenticationPackage -ne 'NTLM'} | ForEach-Object {c:\windows\system32\klist.exe purge -li ([Convert]::ToString($_.LogonId, 16))}"
+tasklist
+```
+
+2.1. We strongly recommend taking a **NETSH** network trace (see [[Collect a Network Trace]]) on the same machine the BID trace is taken on - assuming client and server are on different machines. If you do not want a network trace or want to use a different trace tool, omit the -NETWORK argument from the command-line.
+
+Note: -NETWORK is preferred because both the NETSH and BID traces can be filtered by process ID got from the task list in the logmanstart.out file or from each other.
 
 2.2. Wait until the issue reproduces.
 
 3. Stop the trace.
 ```
-CSCRIPT BID2ETWCONFIG.VBS STOP MYTRACE
 CSCRIPT BIDTRACE.VBS STOP MYTRACE -NETWORK
 ```
+If you started the trace with -NETWORK, stop the trace with -NETWORK, too. Otherwise, the network trace will keep running.
 
-3.1. Wait for the command to complete and return you back to the command prompt.
-
-3.2. If you ran a NETSH trace, terminate it: `NETSH TRACE STOP`. Again, wait for the command to complete and return you to the command prompt or the trace may be corrupt.
+3.1. Wait for the command to complete and return you back to the command prompt. It may take a couple of minutes if you specified the -NETWORK option.
 
 Note: Closing the console window will not terminate the traces; they will continue to run in the background. However, you can open a new Admin command prompt and terminate them.
+
+If you need to manually stop the network trace, use the following commands:
+```
+logman query -ets                     view what traces are running
+logman stop mytracenetwork -ets       this name is the same name as for the BID Trace with "network" added to the end.
+netsh trace show status               confirm whether the netsh trace is running
+netsh trace stop                      terminate the netsh trace; do last as this takes a couple of minutes
+```
 
 Note: You can capture multiple traces (steps 2 and 3) after step 1 is completed and the application restarted the one time.
 
 4. Deregister the trace driver when all tracing is done.
 ```
-CSCRIPT BID2ETWCONFIG.VBS CONFIG -CLEANUP
 CSCRIPT BIDTRACE.VBS CONFIG -CLEANUP
 ```
 
@@ -218,23 +230,7 @@ Note: Many people never perform step 4.
 Note: You may get empty folders as a result of the CONFIG commands in addition to the trace folder. These can be ignored.
 
 ### BID Trace Script Files and Command Summary
-This section provides two different versions of the bid trace script file.  
-The original version does not capture any data other than the BID trace itself.  
-The new version captures additional data, including a Tasklist, and optionally, a chained NETSH network trace.
-
-The original BID trace script file can be copied from this link: [bid2etwConfig.vbs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/bid2etwConfig.txt)
-
-Sample Commands:
-```
-CSCRIPT BID2ETWCONFIG.VBS CONFIG -SETUP
-CSCRIPT BID2ETWCONFIG.VBS START MYTRACE -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI.1 -c 0x630ff -FILEMODE NEWFILE -MAXFILE 512
-CSCRIPT BID2ETWCONFIG.VBS STOP MYTRACE
-CSCRIPT BID2ETWCONFIG.VBS CONFIG -CLEANUP
-CSCRIPT BID2ETWCONFIG.VBS CONFIG -MOFCOMP
-```
-BID Trace files generated by this script are Out*.etl
-
-The new BID trace script file can be copied from this link: [BidTrace.vbs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/BidTrace.txt)
+The BID trace script file can be copied from this link: [BidTrace.vbs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/BidTrace.txt)
 
 Sample Commands:
 ```
@@ -253,15 +249,14 @@ This script generates the following files:
 
 ### Converting the ETL file to CSV.
 
-ETL files use MOF files to define their format. You must use the MOFCOMP command from the Admin command prompt to process the MOF files and let the trace files be interpreted properly. This is a one-time operation unless new drivers get added down the road.
+ETL files use MOF files to define their format. You must use the MOFCOMP command from the Admin command prompt to process the MOF files and let the trace files be interpreted properly. This is a one-time operation unless new drivers get added in the future.
 
 The following script command generates the MOF files for the drivers listed above and compiles them for you.
 ```
-CSCRIPT BID2ETWCONFIG.VBS CONFIG -MOFCOMP
 CSCRIPT BIDTRACE.VBS CONFIG -MOFCOMP
 ```
 
-Once the MOF files have been compiled, use the TRACERPT command to convert the ETL file into a CSV file. If you have multiple ETL files, you will have to run the TRACERPT command on each file separately. Pasting the commands into a .BAT file helps automate the process.
+Once the MOF files have been compiled, use the TRACERPT command to convert the ETL file into a CSV file. If you have multiple ETL files, you will have to run the TRACERPT command on each file separately. Pasting the commands into a .BAT or .CMD file helps automate the process.
 ```
 TRACERPT out1.etl /of csv /o out1.csv
 TRACERPT out2.etl /of csv /o out2.csv
@@ -309,7 +304,7 @@ Analysis of BID traces is beyond the scope of this wiki. A Microsoft engineer fr
 
 ### References
 
-Most of these articles cover the manual steps for Windows tracing that the BID2ETWCONFIG.VBS performs for you.
+Most of these articles cover the manual steps for Windows tracing that the BIDTRACE.VBS performs for you.
 
 * https://bobsql.com/using-sql-servers-snitrace-to-troubleshoot-networking-issues-2/
 * Older (manual) instructions: https://docs.microsoft.com/en-us/previous-versions/sql/sql-server-2008/cc765421(v=sql.100)
