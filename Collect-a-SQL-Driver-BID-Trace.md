@@ -49,7 +49,7 @@ The BID trace can record events from a variety of drivers. You should specify as
 
 From an Admin command prompt, use **tasklist /m /fi "imagename eq _myApp.exe_"** to list the DLLs in a specific process to identify the driver name in the table below.
 
-The following extract from the [BidTrace.vbs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/BidTrace.txt) script shows drivers that can be traced and their LOGMAN guids:
+The following extract from the [BIDTrace.vbs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/BIDTrace.txt) script shows drivers that can be traced and their LOGMAN guids:
 ```
         "{8B98D3F2-3CC6-0B9C-6651-9649CCE5C752}","{8B98D3F3-3CC6-0B9C-6651-9649CCE5C752}","MSDADIAG","ETW", _
         "{04C8A86F-3369-12F8-4769-24E484A9E725}","{04C8A870-3369-12F8-4769-24E484A9E725}","ADODB","1",      _
