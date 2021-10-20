@@ -230,7 +230,7 @@ Note: Many people never perform step 4.
 Note: You may get empty folders as a result of the CONFIG commands in addition to the trace folder. These can be ignored.
 
 ### BID Trace Script Files and Command Summary
-The BID trace script file can be copied from this link: [BidTrace.vbs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/BidTrace.txt)
+The BID trace script file can be copied from this link: [BidTrace.vbs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/BIDTrace.txt)
 
 Sample Commands:
 ```
