@@ -34,7 +34,7 @@ Pipe Results to a File:
 
 ### Installation
 
-Download xxxx and unzip into a folder. It is ready to run from the command-line.
+Download version [1.0.1198.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1198.0/DBTEST.zip) and unzip into a folder. It is ready to run from the command-line.
 
 ### Sample Output
 ```
