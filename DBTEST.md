@@ -4,7 +4,7 @@ The Database Connection Test (DBTEST) tool is designed to show connection timing
 
 Use this tool to test connections/commands in an ad hoc manner and eliminate/confirm the failing application as being related to the cause of the issue.
 
-Can connect to non-SQL Server databases.
+Can connect to non-SQL Server databases via ODBC or OLE DB.
 
 ### Usage
 ```
