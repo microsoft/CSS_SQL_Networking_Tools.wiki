@@ -34,6 +34,8 @@ Download xxxx and unzip into a folder. It is ready to run from the command-line.
 
 ### Sample Output
 ```
+C:\Tools> dbtest -connect "server=con2016;database=NorthWind;integrated security=sspi" -command "select * from customers" -cursor dataset -top 5 > c:\temp\dbtest.log
+
 Database Test v1.0.1198.0
 Run on: 11/04/2021 04:29:41 PM
 Run by: MEGACORP\User1
