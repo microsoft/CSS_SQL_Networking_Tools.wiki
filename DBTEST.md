@@ -31,3 +31,33 @@ Pipe Results to a File:
 ### Installation
 
 Download xxxx and unzip into a folder. It is ready to run from the command-line.
+
+### Sample Output
+```
+Database Test v1.0.1198.0
+Run on: 11/04/2021 04:29:41 PM
+Run by: MEGACORP\User1
+
+Command Line Arguments: -connect server=con2016;database=NorthWind;integrated security=sspi -command select * from customers -cursor dataset -top 5
+Provider Type:          SQLCLIENT
+Command Timeout:        30 seconds
+Cursor Type:            DATASET
+Rows to Display:        5
+
+11/04/2021 04:29:41.8199196 PM  Beginning Test ...
+11/04/2021 04:29:41.8668277 PM  Connected successfully in 46 milliseconds.
+11/04/2021 04:29:41.8668277 PM  Executed command and filled DataSet successfully in 0 milliseconds. 91 rows read.
+11/04/2021 04:29:41.8668277 PM  Approximate memory usage: 475,104 bytes
+
+    CustomerID  CompanyName                         ContactName         ContactTitle          Address                        City         Region  PostalCode  Country  Phone           Fax           
+    ----------  ----------------------------------  ------------------  --------------------  -----------------------------  -----------  ------  ----------  -------  --------------  --------------
+    ALFKI       Alfreds Futterkiste                 Maria Anders        Sales Representative  Obere Str. 57                  Berlin               12209       Germany  030-0074321     030-0076545   
+    ANATR       Ana Trujillo Emparedados y helados  Ana Trujillo        Owner                 Avda. de la Constituci¢n 2222  M‚xico D.F.          05021       Mexico   (5) 555-4729    (5) 555-3745  
+    ANTON       Antonio Moreno Taquer¡a             Antonio Moreno      Owner                 Mataderos  2312                M‚xico D.F.          05023       Mexico   (5) 555-3932                  
+    AROUT       Around the Horn                     Thomas Hardy        Sales Representative  120 Hanover Sq.                London               WA1 1DP     UK       (171) 555-7788  (171) 555-6750
+    BERGS       Berglunds snabbk”p                  Christina Berglund  Order Administrator   Berguvsv„gen  8                Lule†                S-958 22    Sweden   0921-12 34 65   0921-12 34 67 
+
+Test Completed.
+
+All Tests Complete.
+```
