@@ -36,3 +36,6 @@ This is a command-line C# tool that can be run on different machines and differe
 
 ### [[SQL Driver Security API Trace (SSPICLIENT)|SSPICLIENT]]
 This is an MFC Windows C++ Tool that can be run on client machines having SSPI or Kerberos errors and will log a detailed trace for analysis.
+
+### [[Database Connection Test|DBTEST]]
+This is a command-line C# tool that can be run on a client to test connections to SQL Server and other ODBC or OLE DB data sources. It will record how long it takes to connect and how long to execute a command and retrieve the results. It can optionally display some or all rows in the console window, and can be set to repeat the connection/command at set intervals as a reliability test.
