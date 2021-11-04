@@ -67,3 +67,5 @@ Test Completed.
 
 All Tests Complete.
 ```
+
+Note: if running a connection reliability test, adding Pooling=false to the connection string will force the tool to make a new connection for each test.
