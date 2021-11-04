@@ -1,3 +1,4 @@
+# SQL Network Analyzer (SQLNA)
 
 SQL Network Analyzer (SQLNA) is a command-line tool that will read a network packet capture file or a series of chained files and produce a report highlighting potential areas of interest.
 
