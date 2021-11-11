@@ -6,7 +6,7 @@ This section of the Wiki contains troubleshooting techniques for a variety of Mi
 
 When troubleshooting SQL connectivity issues, the thing most often being debugged is your data center. It is very rare that the driver has a connectivity bug and the issue is usually related to an ancillary technology that is used by the driver, such as:
 
-* The DNS service [[DSNPAGE]]
+* The DNS service
 * The Windows security subsystem (LSSAS) and domain controller
 * The file system and registry
 * Firewalls, routers, and switches
