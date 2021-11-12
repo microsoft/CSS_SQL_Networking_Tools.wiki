@@ -33,4 +33,4 @@ Preferences are stored in HKEY_CURRENT_USER\SOFTWARE\Microsoft\SQL Network Analy
 Copy SQL Network Analyzer (SQLNA.EXE) and the UI (SQLNAUI.EXE) into the same folder. In general, copy the files to the desktop for easy access, or locate in a "Tools" folder. You do not have to copy the files into the network capture folder. Launch by double-clicking on SQLNAUI.EXE in Windows Explorer or on the desktop.
 
 The applications are written in C# and target the full .NET 4.x Framework on Windows.  
-Download version [1.5.1864.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/7245879/SQL_NETWORK_ANALYZER.zip) and unzip the executables.
+Download version [version 1.5.1871.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/7529615/SQL_NETWORK_ANALYZER.zip) and unzip the executables.
