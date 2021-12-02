@@ -115,7 +115,15 @@ There are at least three scenarios for this issue:
 If the domain name is not specified, then it is a failing SQL login. If it is specified, then it is a failing Windows Integrated login.
 The two main causes for this message are either (a) the database requested is off-line or otherwise not available or (b) the user does not have permissions to the requested database. In either case, this is generally an internal SQL permissions issue and not related to issues with NTLM or Kerberos infrastructure.
 
-### 0400.7 Get a Security Network Capture
+### 0400.7 SSPI Context Messages
+
+1. Download and run the SSPIClient tool from the client to the SQL Server machine.  
+1. Use the following KLIST command to manually try to retrieve the SQL Server SPN. e.g.
+```
+KLIST GET MSSQLSvc\SQLProd01.contoso.com:1433
+```
+
+### 0400.8 Get a Security Network Capture
 The following is if you want to engage Microsoft to assist with troubleshooting. This is a combination of network capture, Problem Steps Recorder (PSR.EXE) capture, and NETLOGON capture.
 
 Run on the client and server machines at the same time. If the application is a 3-tier or n-tier architecture, run on intermediate servers, as well.
