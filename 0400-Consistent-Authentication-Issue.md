@@ -37,7 +37,7 @@ SETSPN -L FABRIKAM\SQL_SVC_01 >> c:\temp\spns.txt        >> appends to a file
 ```
 
 ### 0400.4 Directory Services Specific Error Messages
-If the SQL Server ERROLOG file contains the following messages and you have confirmed that this is the issue you are dealing with:
+If the SQL Server ERRORLOG file contains the following messages and you have confirmed that this is the issue you are dealing with:
 ```
 	Error -2146893039 (0x80090311): No authority could be contacted for authentication.
 	Error -2146893052 (0x80090304): The Local Security Authority cannot be contacted.
