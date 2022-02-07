@@ -99,6 +99,7 @@ The .log file lists a rich set of data points:
 * All SQL conversations that had an Attention packet.
 * All SQL conversations that did not use TLS 1.2 and whether requested by the client or forced by the server.
 * All SQL conversations that were redirected (via Application Intent = readonly or the Azure DB Gateway) to another server.
+* Was PKTMON used to take the trace, are there any drops or delays longer than 2ms.
 * Ephemeral port usage.
 * SQL Browser traffic.
 * Failed Kerberos SPN requests.
