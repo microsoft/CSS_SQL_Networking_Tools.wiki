@@ -17,15 +17,16 @@ SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/
 
 ### Examples:
 
-1. Analyzes a .CAP, .PCAP or PCAPNG files. The output in all three cases is written to c:\temp\mytrace.log
+1. Analyzes a .CAP, .PCAP, .PCAPNG, and NETSH and PKTMON .ETL files. The output in all cases is written to c:\temp\mytrace.log
 
    ```
    SQLNA c:\temp\mytrace.cap
    SQLNA c:\temp\mytrace.pcap
    SQLNA c:\temp\mytrace.pcapng
+   SQLNA c:\temp\mytrace.etl
    ```
 
-1. Analyzes multiple .CAP files from a capture. The output is written to d:\temp\trace.log
+1. Analyzes multiple chained capture files as if it was a single larger trace file by using a wildcard for the file name. The output is written to d:\temp\trace.log
    ```
    SQLNA c:\temp\mytrace*.cap /output d:\temp\trace.log
    ```
@@ -42,12 +43,13 @@ SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/
   - NETMON 2.x
   - PCAP
   - PCAPNG
-  - ETL.  (ETL files must end with .ETL)
+  - ETL  (ETL files must end with .ETL)
 
 #### Supported link types:    
   - Ethernet
   - Wi-Fi
   - NDIS
+  - PKTMON
   - Linux Cooked Capture
 
 #### Supported protocols:
