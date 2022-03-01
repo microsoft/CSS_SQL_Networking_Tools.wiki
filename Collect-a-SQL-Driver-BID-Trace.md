@@ -115,8 +115,8 @@ Driver and client-side component trace names:
 | SYSTEM.DATA.ORACLECLIENT | Low-level tracing for System.Data.OracleClient. Use with SYSTEM.DATA. |
 | SYSTEM.DATA.ENTITY | Entity Framework trace points |
 | SQLOLEDB<br>SQLSRV32<br>DBNETLIB | SQL 2000 OLE DB<br>SQL 2000 ODBC<br>SQL 2000 driver common network layer. Use with one of the above.<br>These components are deprecated legacy and should not be used for new development. |
-| SQLNCLI<br>SQLNCLI10<br>SQLNCLI11<br>MSOLEDBSQL | SQL Server Native Client 2005 OLE DB and ODBC (unsupported)<br>SQL Server Native Client 2008 and 2008 R2 OLE DB and ODBC<br>SQL Server Native Client 2012 and 2014 OLE DB and ODBC<br>Microsoft OLE DB Driver for SQL Server (18) |
-| MSODBCSQL11<br>MSODBCSQL13<br>MSODBCSQL17 | ODBC Driver 11 for SQL Server<br>ODBC Driver 13 for SQL Server<br>ODBC Driver 17 for SQL Server |
+| SQLNCLI<br>SQLNCLI10<br>SQLNCLI11<br>MSOLEDBSQL<br>MSOLEDBSQL19 | SQL Server Native Client 2005 OLE DB and ODBC (unsupported)<br>SQL Server Native Client 2008 and 2008 R2 OLE DB and ODBC<br>SQL Server Native Client 2012 and 2014 OLE DB and ODBC<br>Microsoft OLE DB Driver for SQL Server (18) |
+| MSODBCSQL11<br>MSODBCSQL13<br>MSODBCSQL17 | ODBC Driver 11 for SQL Server<br>ODBC Driver 13 for SQL Server<br>ODBC Driver 17 for SQL Server<br>ODBC Driver 18 for SQL Server |
 | ODBC<br>OLEDB | ODBC Driver Manager tracing - similar to an ODBC trace<br>OLE DB API tracing |
 
 Other trace points are for more specialty components, such as ADO, the client cursor engine, or JET ADOX APIs.
