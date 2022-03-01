@@ -11,7 +11,7 @@ How to collect a trace of various SQL Server drivers.
 Get a history of logins from the SQL Server.
 
 [[Determine if a Firewall is Blocking SQL Server]]  
-How to use TELNET or Get-NetConnection to test for a firewall issue.
+How to use TELNET or Test-NetConnection to test for a firewall issue.
 
 [[Determine If I Am Connected to SQL Server using Kerberos Authentication]]  
 Different methods to determine your authentication type. Kerberos is required for delegated credentials to work.
