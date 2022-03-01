@@ -47,7 +47,7 @@ In this case, take a BID trace/Xevent SNI Trace of both the client and server.
 
 The BID trace can record events from a variety of drivers. You should specify as few as necessary in order to take the trace. In order to do this, you should know which driver the application is using and what the SQL Server version is. There are also generic trace points for ODBC, OLE DB, and ADO, that can help even if not using a Microsoft driver. Since most applications use the SqlClient managed Provider, using System.Data and System.Data.SNI are common trace points.
 
-From an Admin command prompt, use **tasklist /m /fi "imagename eq _myApp.exe_"** to list the DLLs in a specific process to identify the driver name in the table below.
+From an Admin command prompt, use **tasklist /m /fi "imagename eq _myApp.exe_"** to list the DLLs in a specific process to identify the driver name in the table below. You can also run the [[SQL Connectivity Check (SQLCHECK)|SQLCHECK]] tool, which lists each process and what providers are currently loaded by them.
 
 The following extract from the [BIDTrace.vbs](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/Wiki_Workflows/BIDTrace.txt) script shows drivers that can be traced and their LOGMAN guids:
 ```
