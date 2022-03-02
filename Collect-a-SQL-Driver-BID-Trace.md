@@ -260,8 +260,8 @@ CSCRIPT BIDTRACE.VBS CONFIG -MOFCOMP
 
 Once the MOF files have been compiled, use the TRACERPT command to convert the ETL file into a CSV file. If you have multiple ETL files, you will have to run the TRACERPT command on each file separately. Pasting the commands into a .BAT or .CMD file helps automate the process.
 ```
-TRACERPT bidtrace1.etl /of csv /o out1.csv
-TRACERPT bidtrace2.etl /of csv /o out2.csv
+TRACERPT bidtrace1.etl /of csv /o bidtrace1.csv
+TRACERPT bidtrace2.etl /of csv /o bidtrace2.csv
 ...
 ```
 Or use PowerShell in the folder where the traces are:
