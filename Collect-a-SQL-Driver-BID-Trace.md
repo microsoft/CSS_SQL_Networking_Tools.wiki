@@ -264,9 +264,9 @@ TRACERPT bidtrace1.etl /of csv /o out1.csv
 TRACERPT bidtrace2.etl /of csv /o out2.csv
 ...
 ```
-Or use PowerShell in the folder where the reaces are:
+Or use PowerShell in the folder where the traces are:
 ```
-foreach($file in Get-ChildItem _bidtrace*.etl_) { tracerpt "$file" /of csv /o "$($file.basename).csv" }
+foreach($file in Get-ChildItem bidtrace*.etl) { tracerpt "$file" /of csv /o "$($file.basename).csv" }
 ```
 
 You can open the CSV file in Excel if it contains fewer than 1 million rows.  
