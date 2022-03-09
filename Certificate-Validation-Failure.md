@@ -31,7 +31,7 @@ This also implies the client will try to validate the certificate.
     - PreloginOptionData: 
      + VersionData: 
      - EncryptionData: 
-        Encryption: ENCRYPT_ON 1 (0x1)
+        Encryption: ENCRYPT_ON 1 (0x1)    <----- Data Encryption is Requested by the client
      + InstOptData: 
      + ThreadIDData: 
      + MARSData: 
@@ -62,7 +62,7 @@ For data encryption, the client tries to validate the certificate after receivin
        CertLength: 514 (0x202)
      - Certificates: 
         CertificateLength: 511 (0x1FF)
-      + X509Cert: Issuer: SSL_Self_Signed_Fallback, Subject: SSL_Self_Signed_Fallback
+      + X509Cert: Issuer: SSL_Self_Signed_Fallback, Subject: SSL_Self_Signed_Fallback   <---- this is SQL Server's Self-Generated Certificate
       HandShakeType: Server Key Exchange(0x0C)
       Length: 233 (0xE9)
       ServerKeyExchange: Binary Large Object (233 Bytes)
@@ -79,3 +79,15 @@ The client terminates the connection.
 ```
 
 # Explanation
+
+When the client requests data encryption (Encrypt=yes or Use Encryption or Data=True) or the server requires data encryption (Force Encryption=Yes), then the client driver will try to validate the server certificate.
+
+Note: If encryption is not requested, then the Login packet is still encrypted but the certificate is not validated.
+
+In order to validate the server certificate, the client's computer (CA) certificate store must contain a copy of the server certificate or a trusted root certificate or a trusted intermediate certificate. When you buy a certificate from a 3rd-party certificate authority, Windows usually comes preinstalled with the root certificate and you normally don't have to do anything.
+
+If your company has a certificate authority, then you need to push out the root or intermediate certificates via a Group Policy or add them manually.
+
+If you have a self-signed certificate, then you generally need to add that manually if the number of clients needing it are small, but you can use a Group Policy. Export it from the SQL Server _**without**_ the Private Key for security.
+
+If SQL Server is not using a certificate, then it will generate one for itself. As a short-term mitigation, set TrustServerCertificate=Yes in the applications' connection string. For a long-term mitigation, purchase or generate a certificate for the server.
