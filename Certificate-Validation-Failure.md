@@ -16,7 +16,8 @@ TCP 3-way handshake establishes a basic TCP connection.
 593    8:34:51 AM 3/9/2022  10.10.10.20  10.10.10.10  TCP:Flags=.E.A..S., SrcPort=1433, DstPort=56277, PayloadLen=0, 
 596    8:34:51 AM 3/9/2022  10.10.10.10  10.10.10.20  TCP:Flags=...A...., SrcPort=56277, DstPort=1433, PayloadLen=0, 
 
-The PreLogin packet from the client inidcates data encryption is required. This also implies the client will try to validate the certificate.
+The PreLogin packet from the client inidcates data encryption is required.
+This also implies the client will try to validate the certificate.
 
 599    8:34:51 AM 3/9/2022  7.2773307  10.10.10.10  10.10.10.20  TDS:Prelogin, Flags=...AP..., SrcPort=56277, DstPort=1433, PayloadLen=104,
 
@@ -37,7 +38,8 @@ The PreLogin packet from the client inidcates data encryption is required. This 
 
 602    8:34:51 AM 3/9/2022  10.10.10.20  10.10.10.10  TDS:Response
 
-The SSL/TLS handshake results in the server sending a certificate to the client. For data encryption, the client tries to validate the certificate.
+The SSL/TLS handshake results in the server sending a certificate to the client.
+For data encryption, the client tries to validate the certificate after receiving frame 617 (Server Hello).
 
 605    8:34:51 AM 3/9/2022  10.10.10.10  10.10.10.20  TLS:TLS Rec Layer-1 HandShake: Client Hello.
 614    8:34:51 AM 3/9/2022  10.10.10.20  10.10.10.10  TCP:Flags=...A...., SrcPort=1433, DstPort=56277, PayloadLen=0,
@@ -65,7 +67,8 @@ The SSL/TLS handshake results in the server sending a certificate to the client.
       HandShakeType: Server Hello Done(0x0E)
       Length: 0 (0x0)
 
-The certificate is a SSL_Self_Signed_Fallback certificate, which means that it cannot be validated, so the client terminates the connection.
+The certificate is a SSL_Self_Signed_Fallback certificate, which means that it cannot be validated.
+The client terminates the connection.
 
 686    8:34:51 AM 3/9/2022  10.10.10.10  10.10.10.20  TCP:Flags=...A...F, SrcPort=56277, DstPort=1433, PayloadLen=0,
 710    8:34:51 AM 3/9/2022  10.10.10.20  10.10.10.10  TCP:Flags=...A...., SrcPort=1433, DstPort=56277, PayloadLen=0,
