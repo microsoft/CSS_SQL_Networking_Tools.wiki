@@ -80,7 +80,7 @@ The client terminates the connection.
 
 # Explanation
 
-When the client requests data encryption (Encrypt=yes or Use Encryption or Data=True) or the server requires data encryption (Force Encryption=Yes), then the client driver will try to validate the server certificate.
+When the client requests data encryption (Encrypt=yes or Use Encryption for Data=True) or the server requires data encryption (Force Encryption=Yes), then the client driver will try to validate the server certificate.
 
 Note: If encryption is not requested, then the Login packet is still encrypted but the certificate is not validated.
 
