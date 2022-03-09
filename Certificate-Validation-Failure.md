@@ -7,6 +7,8 @@ A connection was successfully established with the server, but then an error occ
 (provider: SSL Provider, error: 0 - The certificate chain was issued by an authority that is not trusted.)  
 ---> System.ComponentModel.Win32Exception: _**The certificate chain was issued by an authority that is not trusted**_
 
+# Network Trace
+
 ```
 Frame  Date and Time        Source IP    Dest IP      Description
 -----  -------------------  -----------  -----------  -----------------------------------------------------------------------------------
@@ -76,3 +78,4 @@ The client terminates the connection.
 719    8:34:51 AM 3/9/2022  10.10.10.10  10.10.10.20  TCP:Flags=...A...., SrcPort=56277, DstPort=1433, PayloadLen=0,
 ```
 
+# Explanation
