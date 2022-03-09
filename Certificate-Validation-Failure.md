@@ -18,7 +18,7 @@ TCP 3-way handshake establishes a basic TCP connection.
 593    8:34:51 AM 3/9/2022  10.10.10.20  10.10.10.10  TCP:Flags=.E.A..S., SrcPort=1433, DstPort=56277, PayloadLen=0, 
 596    8:34:51 AM 3/9/2022  10.10.10.10  10.10.10.20  TCP:Flags=...A...., SrcPort=56277, DstPort=1433, PayloadLen=0, 
 
-The PreLogin packet from the client inidcates data encryption is required.
+The PreLogin packet from the client indicates data encryption is required.
 This also implies the client will try to validate the certificate.
 
 599    8:34:51 AM 3/9/2022  7.2773307  10.10.10.10  10.10.10.20  TDS:Prelogin, Flags=...AP..., SrcPort=56277, DstPort=1433, PayloadLen=104,
