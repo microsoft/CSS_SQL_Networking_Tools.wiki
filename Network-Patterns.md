@@ -37,3 +37,8 @@ In many cases, SQL Server is not listening on port 1433. Since there is no speci
 [[Server has a Connection Backlog]]  
 [[VPN Delays Packets Causing Connection to Reset]]  
 
+### Other Failures
+
+[[Certificate Validation Failure]]  
+
+
