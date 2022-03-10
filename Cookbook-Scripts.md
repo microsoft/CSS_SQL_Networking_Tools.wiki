@@ -13,4 +13,4 @@ This section contains various SQL, PowerShell, VBScript, and CMD scripts to perf
 
 | Description | Shell | Command |
 | :--------- | :--------- | :--------------- |
-| List Jumbo Frames Settings | PowerShell | You can see this in the SQLCheck output</b>Get-NetAdapterAdvancedProperty |
+| List Jumbo Frames Settings | PowerShell | You can see this in the SQLCheck output<br/>Get-NetAdapterAdvancedProperty |
