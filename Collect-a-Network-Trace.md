@@ -105,8 +105,20 @@ NMCAP can also be used to process existing files, such as joining several captur
 
 The EDITCAP command does not split on file size, but rather on frame count, so the files may come out a bit uneven in size. A frame count of 200,000 should keep the split files under 1GB in size. If using Jumbo Frames, then you may want to lower this number.
 
-Note: Omit the **-F PCAP** argument if splitting PCAPNG files.
+Note: Omit the **-F pcap** argument if splitting PCAPNG files. 'pcap' must be in lower case.
 
 ```
 "C:\Program Files\Wireshark\editcap.exe" -c 200000 -F pcap BigCapture.pcap SplitCapture.pcap
+```
+
+### Using WireShark's TSHARK.EXE extract a conversation from Very Large Trace Files ( > 4GB)
+
+Note: Omit the **-F pcap** argument if splitting PCAPNG files.'pcap' must be in lower case.
+
+You should include some aspect the filter in the output file name to be able to distinguish between files.
+
+```
+"C:\Program Files\Wireshark\tshark.exe" -r sourcetracefile.pcap
+                                        -Y "ip.addr==10.10.10.10 and tcp.port==50288"
+                                        -w filteredoutput.10.10.10.10.50288.pcap -F pcap
 ```
