@@ -113,7 +113,8 @@ Note: Omit the **-F pcap** argument if splitting PCAPNG files. 'pcap' must be in
 
 ### Using WireShark's TSHARK.EXE extract a conversation from Very Large Trace Files ( > 4GB)
 
-Note: Omit the **-F pcap** argument if splitting PCAPNG files.'pcap' must be in lower case.
+Note: Omit the **-F pcap** argument if splitting PCAPNG files.'pcap' must be in lower case.  
+Note: The filter string must be quoted if it contains any spaces.
 
 You should include some aspect the filter in the output file name to be able to distinguish between files.
 
