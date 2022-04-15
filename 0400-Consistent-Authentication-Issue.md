@@ -47,7 +47,7 @@ then this is an Active Directory issue. The domain controller cannot be contacte
 If you need assistance, the Microsoft Active Directory team can assist in diagnosing this issue.
 
 ### 0400.5 Login Failed Error Codes
-If you are troubleshooting a Login Failed error message, the SQL Server ERRORLOG file can give more information in the SQL State value with Error 184456 (Login Failed).
+If you are troubleshooting a Login Failed error message, the SQL Server ERRORLOG file can give more information in the SQL State value with Error 18456 (Login Failed).
 
 | State | Description |
 | ----: | :---------- |
