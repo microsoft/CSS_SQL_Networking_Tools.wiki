@@ -110,12 +110,25 @@ The PowerShell script below automatically builds the NMCAP command above that ex
 # 
 # Extract-NetConversation.ps1 
 # 
-# PowerShell script to extract a conversation using NMCAP that is spread across multiple chained files
+# A PowerShell script to extract a conversation using NMCAP that is spread across multiple chained files.
 #
-# USAGE: .\Extract-NetConversation *.cap "IPV4.Address==10.10.10.10 AND tcp.port==1433"
+# Requirements: NETMON must be installed to use the NMCAP tool.
+#
+# Arguments:
+#
+#    File Filter:    *.cap - avoid using this if you re-run the script as it will also gather the filtered files.
+#                    Use something more specific, such as sqlprod01(*).cap or even sql*.cap
+#
+#    Capture Filter: Any valid NETMON filter. Surround with "quotes" if the filter string contains spaces.
+#                    Use the client's IP address and port number for the most narrow filter.
+#
+#    Output File:    Any file name. You can incorporate the IP address and port number to distinguish from other filtered files.
+#
+#
+# USAGE: .\Extract-NetConversation sql*.cap "IPV4.Address==10.10.10.10 AND tcp.port==1433" filtered.10.10.10.10.1433.cap
 # 
 #------------------------------- 
-param ([string]$FileFilter = "*.cap", [string]$CaptureFilter = "")
+param ([string]$FileFilter = "*.cap", [string]$CaptureFilter = "", [string]$OutFileName = "filteredoutput.cap")
 Set-ExecutionPolicy Unrestricted -Scope CurrentUser
 
 # Get the list of files and concatenate the names into a string
@@ -126,7 +139,7 @@ foreach ($direntry in $direntries) { $filestring += "$($direntry.Name) " }
 
 # Build and execute the command string - cannot just execute it directly because of the concatenation
 
-$command = "NMCAP /inputcapture $filestring /capture $CaptureFilter /file filteredoutput.cap"
+$command = "NMCAP /inputcapture $filestring /capture $CaptureFilter /file $OutFileName"
 $command | cmd       # Executes the command via cmd.exe
 ```
 
