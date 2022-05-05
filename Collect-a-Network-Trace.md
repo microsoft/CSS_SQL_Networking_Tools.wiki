@@ -101,6 +101,35 @@ NMCAP can also be used to process existing files, such as joining several captur
 | Extract a conversation in several files | **NMCAP /inputcapture mytrace.cap mytrace(1).cap mytrace(2).cap /capture ipv4.address==10.10.10.10 AND tcp.port==1433 /file filteredoutput.cap**<br>Wildcards are not supported for /inputcapture, files must be specified individually. |
 | Split a large file into smaller ones | **NMCAP /inputcapture mybigtrace.cap /capture /file mysmallfiles.chn:100M** |
 
+### PowerShell Script Using NMCAP to Extract From a Multiple Files
+
+The PowerShell script below automatically builds the NMCAP command above that extracts a conversation across multiple input files. This is especially useful if there are a large number of input files.
+
+```
+#------------------------------- 
+# 
+# Extract-NetConversation.ps1 
+# 
+# PowerShell script to extract a conversation using NMCAP that is spread across multiple chained files
+#
+# USAGE: .\Extract-NetConversation *.cap "IPV4.Address==10.10.10.10 AND tcp.port==1433"
+# 
+#------------------------------- 
+param ([string]$FileFilter = "*.cap", [string]$CaptureFilter = "")
+Set-ExecutionPolicy Unrestricted -Scope CurrentUser
+
+# Get the list of files and concatenate the names into a string
+
+$filestring = ""
+$direntries = get-childitem -filter $FileFilter | sort-object -property LastWriteTime
+foreach ($direntry in $direntries) { $filestring += "$($direntry.Name) " }
+
+# Build and execute the command string - cannot just execute it directly because of the concatenation
+
+$command = "NMCAP /inputcapture $filestring /capture $CaptureFilter /file filteredoutput.cap"
+$command | cmd       # Executes the command via cmd.exe
+```
+
 ### Using WireShark's EDITCAP.EXE to Split Large Trace Files
 
 The EDITCAP command does not split on file size, but rather on frame count, so the files may come out a bit uneven in size. A frame count of 200,000 should keep the split files under 1GB in size. If using Jumbo Frames, then you may want to lower this number.
