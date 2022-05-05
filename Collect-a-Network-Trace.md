@@ -101,7 +101,7 @@ NMCAP can also be used to process existing files, such as joining several captur
 | Extract a conversation in several files | **NMCAP /inputcapture mytrace.cap mytrace(1).cap mytrace(2).cap /capture ipv4.address==10.10.10.10 AND tcp.port==1433 /file filteredoutput.cap**<br>Wildcards are not supported for /inputcapture, files must be specified individually. |
 | Split a large file into smaller ones | **NMCAP /inputcapture mybigtrace.cap /capture /file mysmallfiles.chn:100M** |
 
-### PowerShell Script Using NMCAP to Extract From a Multiple Files
+### PowerShell Script Using NMCAP to Extract From Multiple Files
 
 The PowerShell script below automatically builds the NMCAP command above that extracts a conversation across multiple input files. This is especially useful if there are a large number of input files.
 
