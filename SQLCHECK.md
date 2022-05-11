@@ -12,7 +12,7 @@ This is a C# application that requires the full .NET 4x framework on Windows.
 Download SQL_CHECK.ZIP and extract SQLCHECK.EXE to a folder of your choice, e.g. C:\TOOLS. It is ready to use.  
 Note: It requires an **Administrative command-line** (to read the SQL ERRORLOG file).
 
-Download version [1.0.1221.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1221.0/SQL_CHECK.zip)
+Download version [1.0.1224.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1224.0/SQL_CHECK.zip)
 
 ### Disclaimers
 
