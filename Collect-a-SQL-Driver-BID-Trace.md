@@ -173,13 +173,14 @@ Use -NETWORK if you want the network traced at the same time as the BID trace.
 
 To trace SqlClient producing chained output with files of 512MB each:
 ```
-CSCRIPT BIDTRACE.VBS START MYTRACE -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI.1 -c 0x630ff -FILEMODE NEWFILE -MAXFILE 512 -NETWORK
+CSCRIPT BIDTRACE.VBS START MYTRACE -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI.1 -c 0x630ff -FILEMODE NEWFILE -MAXFILE 250 -NETWORK
 ```
 
 To Trace SQL Native Client 11 and SQL Server 2012 on the same machine with a circular buffer of 2GB:
 ```
 CSCRIPT BIDTRACE.VBS START MYTRACE -m SQLNCLI11.1 -m SQLSERVER.SNI11.1 -c 0x630ff -FILEMODE CIRCULAR -MAXFILE 2048 -NETWORK
 ```
+Note: You won't be able to open the converted trace file in Excel if it contains more than 1 million rows.
 Note: Using the BIDTRACE.VBS script with a circular buffer will still result in a chained network trace.
 
 When starting a BID Trace, various other commands are run to flush buffers, such as:
@@ -237,7 +238,7 @@ The BID trace script file can be copied from this link: [BidTrace.vbs](https://g
 Sample Commands:
 ```
 CSCRIPT BIDTRACE.VBS CONFIG -SETUP
-CSCRIPT BIDTRACE.VBS START MYTRACE -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI.1 -c 0x630ff -FILEMODE NEWFILE -MAXFILE 512 -NETWORK
+CSCRIPT BIDTRACE.VBS START MYTRACE -m SYSTEM.DATA.1 -m SYSTEM.DATA.SNI.1 -c 0x630ff -FILEMODE NEWFILE -MAXFILE 250 -NETWORK
 CSCRIPT BIDTRACE.VBS STOP MYTRACE -NETWORK
 CSCRIPT BIDTRACE.VBS CONFIG -CLEANUP
 CSCRIPT BIDTRACE.VBS CONFIG -MOFCOMP
