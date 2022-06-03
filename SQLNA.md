@@ -223,7 +223,7 @@ This report lists all failed connections (SYN packets with no response) to the i
 
 ### Named Pipes Report
 
-This report lists all Named Pipes connections to SQL Server found in the network trace. It does not perform an further analysis. This is mainly so you can alter the connection strings to use TCP, which allows for a better analysis.
+This report lists all Named Pipes connections to SQL Server found in the network trace. It does not perform any further analysis. This is mainly so you can alter the connection strings to use TCP, which allows for a better analysis.
 
 In this example, a connection was made to each of two SQL Server instances on the same server. Note the client port # is the same for both connections.
 
