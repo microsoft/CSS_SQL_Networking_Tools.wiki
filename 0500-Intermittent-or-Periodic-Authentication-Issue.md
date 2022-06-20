@@ -55,11 +55,12 @@ The ERRORLOG may also include other domain-related errors, such as the following
 	SSPI handshake failed with error code 0x80090311 while establishing a connection with integrated security; the connection has been closed.
 	SSPI handshake failed with error code 0x80090304 while establishing a connection with integrated security; the connection has been closed.
 ```	
-	These codes translate as following:
+	These codes translate as follows:
 ```	
 	 Error -2146893039 (0x80090311): No authority could be contacted for authentication.
          Error -2146893052 (0x80090304): The Local Security Authority cannot be contacted.
 ```
+This sort of issue should be troubleshot as an Active Directory issue.
 
 **0500.5.3 Examine Client System Event Log**  
 The system event log will have various events, such as KERBEROS, LSA, and NETLOGON events, which indicate the computer was not able to connect to the domain controller for a period of time. To make them easier to find, filter on Error, Warning, and Critical events only. The event times need to be around the time of the outage. If there is a match, this would be an Active Directory issue.
