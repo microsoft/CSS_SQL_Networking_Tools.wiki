@@ -47,7 +47,7 @@ Since the issue is intermittent, we can assume configuration, such as Kerberos S
 **0500.5.1 Are multiple domains or data centers involved?**  
 If multiple domains or data centers are involved, check whether the users in the local domain/data center have a good experience while users in the other domain or data center do not. If that is the case, it could be a communication latency between data centers or between domain controllers. Use PING to check network latency. Use the RUNAS command with various users to test credential validation latency issues. These commands can eliminate SQL Server from the issue and show a more fundamental issue with the networking infrastructure or domain controller performance.
 
-0500.5.2 SQL Server ERRORLOG
+**0500.5.2 SQL Server ERRORLOG**
 The SQL Server ERRORLOG may reveal performance issues on SQL Server, such as entries indicating I/O was taking longer than 15 seconds. The SQL Performance team to have a PSSDIAG run and analyzed. You may want to do this, anyway, if the network trace reveals delays with the SQL Server responses.
 
 The ERRORLOG may also include other domain-related errors, such as the following that indicate some sort of Active Directory performance issue:
