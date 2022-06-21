@@ -91,6 +91,8 @@ This happens when the client is on an Azure VM or other Azure service, such as A
 
 **Resolution:** Replace the SQL Server certificate with a SHA256 certificate.
 
+Reference: https://docs.microsoft.com/en-us/azure/security/fundamentals/ocsp-sha-1-sunset
+
 ### Server initiated encryption
 
 The **Force Encryption** setting under _SQL Server Network Configuration_ -> _Protocols for <instance name>_ controls the server side encryption setting. The default value for this setting is set to No. When this setting is set to Yes, it indicates that all the clients connecting to SQL Server must be encrypted. Clients have no control on whether communication between them and the server are encrypted. This setting should be used carefully since encryption involves additional overhead during the pre-login handshake resulting in connection timeouts.
