@@ -26,7 +26,7 @@ Secure Socket Layer (**SSL**) is a security protocol used to encrypt communicati
 Essentially, three keys are used to set up the SSL connection: the public, private, and session keys. Anything encrypted with the public key can only be decrypted with the private key, and vice versa.
 Because encrypting and decrypting with private and public key takes a lot of processing power, they are only used during the SSL Handshake to create a symmetric session key. After the secure connection is made, the session key is used to encrypt all transmitted data.
 
-<sub>Reference: https://www.digicert.com/ssl/</sub>
+Reference: https://www.digicert.com/ssl
 
 **Note: SQL Server also supports the TLS 1.2 protocol as discussed here. Steps to enable encryption when TLS 1.2 protocol is enabled is same as SSL which is being discussed in this post.**
 
@@ -51,7 +51,7 @@ Configuration manager cannot be used to provision the certificate when the insta
 * If the SQL virtual server is currently on this node, failover to another node in your cluster, and then reboot the node where the registry change occurred.
 * Registry key must be copied to each node of the failover cluster followed by a reboot.
 
-<sub>Reference: https://blogs.msdn.microsoft.com/jorgepc/2008/02/19/enabling-certificate-for-ssl-on-a-sql-server-2005-clustered-installation/</sub>
+Reference: https://blogs.msdn.microsoft.com/jorgepc/2008/02/19/enabling-certificate-for-ssl-on-a-sql-server-2005-clustered-installation
 
 Once a certificate is provisioned for SQL Server, the following message in the errorlog indicates that certificate has met all the requirements and certificate is ready for use.
 ```
@@ -129,7 +129,7 @@ The following table summarizes different combinations and the net encryption res
 | Yes | Yes | Yes | Yes | Encryption always occurs but may use a self-signed server certificate. |
 
  
-<sub>Reference: [Encrypting connections in SQL Server 2005 & SQL Native Client with SSL](https://blogs.msdn.microsoft.com/sql_protocols/2005/11/10/encrypting-connections-in-sql-server-2005-sql-native-client-with-ssl/)</sub>
+Reference: [Encrypting connections in SQL Server 2005 & SQL Native Client with SSL](https://blogs.msdn.microsoft.com/sql_protocols/2005/11/10/encrypting-connections-in-sql-server-2005-sql-native-client-with-ssl/)
 
 The column encrypt_option in sys.dm_exec_connections DMV shows whether the communication between the client that made the connection to the server is encrypted. Network monitor may also be used to validate that the communication between a client and server is encrypted.
 
@@ -148,7 +148,7 @@ New-SelfSignedCertificate -DnsName hostname.domain.com -CertStoreLocation cert:\
 1. The Server Authentication property or the AT_KEYEXCHANGE property is not set.
 1. The Certificate is using Subject Alternate Names (SAN), which is not understood by SSCM.
 
-<sub>Reference: https://thesqldude.com/tag/openssl/​</sub>
+Reference: https://thesqldude.com/tag/openssl
 
 ### Troubleshooting Scenarios where SQL Server fails to start after a certificate has been provisioned for SSL
 
