@@ -72,7 +72,7 @@ This happens to older windows version connecting to a newer SQL servers that hav
 
 **Cause:** Windows versions do not have support for SHA512 Certificates.
 
-**Resolution:** Update the widows version with the appropriate windows update.
+**Resolution:** Update the windows version with the appropriate windows update.
 
 * [Windows 2012R2](https://support.microsoft.com/en-us/topic/august-2014-update-rollup-for-windows-rt-8-1-windows-8-1-and-windows-server-2012-r2-9be84c81-4bf6-336a-3b8e-ef5420eef3ad)   
 * [Windows 2012 and 8](https://support.microsoft.com/en-us/topic/august-2014-update-rollup-for-windows-rt-windows-8-and-windows-server-2012-67d48750-24bb-46b4-5169-da48a511382a)   
@@ -81,6 +81,15 @@ This happens to older windows version connecting to a newer SQL servers that hav
 Reference  
      https://support.microsoft.com/en-us/topic/sha512-is-disabled-in-windows-when-you-use-tls-1-2-5863e74e-e5b6-cc3b-759b-ece8da875825
 
+### SHA1 Certificates on Azure Clients
+
+This happens when the client is on an Azure VM or other Azure service, such as Azure Data Factory, and the server presents a SHA1 certificate to the client.
+
+ **Error Message:** Provider: SSL Provider, error: 0 - The Token supplied to the function is invalid.
+
+**Cause:** Azure clients do not support SHA1 Certificates. If SQL Server is using a self-generated certificate, SQL 2017 and above use SHA256 for the self-generated certificate. Earlier versions use SHA1 for the self-signed certificate. Run [[SQL Connectivity Check (SQLCHECK)|SQLCHECK]] on the server and read the report near the end, or read the SQL Server ERRORLOG file, or take a network trace for direct confirmation.
+
+**Resolution:** Replace the SQL Server certificate with a SHA256 certificate.
 
 ### Server initiated encryption
 
