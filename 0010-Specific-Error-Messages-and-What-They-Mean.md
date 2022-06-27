@@ -13,7 +13,14 @@ This message is seen in the client application. It specifically indicates a Netw
 
 ### Error -2146893039 (0x80090311): No authority could be contacted for authentication.
 
-This error is seen in the SQL Server ERRORLOG file. This is an Active Directory error; Windows could not connect to the domain controller. The System Event Log may also log SCHANNEL, KERBEROS, or NETLOGON events related to this error message. Your domain controller may be bad, offline, or overloaded for a period of time. Domain controller logs may give more information. This should be troubleshot as an Active Directory issue and not a SQL Connectivity issue.
+This error is seen in the SQL Server ERRORLOG file. This is an Active Directory error; Windows could not connect to the domain controller. The System Event Log may also log SCHANNEL, KERBEROS, or NETLOGON events related to this error message. Your domain controller may be bad, offline, or overloaded for a period of time. Domain controller logs may give more information.
+
+This assumes all connections are going through NTLM; because of this, we are receiving specific Directory Service Error Messages: No Local Security Authority Could be Contacted.
+
+* Solution proposed: Create SPNs for each SQL instance and ensure application will connect using Kerberos.
+* Workaround: Increase MaxConcurrentApi to something larger than 10, as per the article: [performance-tuning-ntlm-authentication-maxconcurrentapi](https://docs.microsoft.com/en-us/troubleshoot/windows-server/windows-security/performance-tuning-ntlm-authentication-maxconcurrentapi).
+
+In case the issue persists after adding the SPNs or applying the workaround, please engage Windows Directory Services.  
 
 ### Error -2146893052 (0x80090304): The Local Security Authority cannot be contacted.
 
