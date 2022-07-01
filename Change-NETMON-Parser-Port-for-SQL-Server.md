@@ -20,5 +20,5 @@ This article gives instructions for how to change the NETMON parser to recognize
 
 5. Run NETMON "As Administrator" to rebuild the parser.
 
-Note: You can also edit the file in place if you run your editor "As Administrator".  
+Note: You can also edit the file in place if you run your editor "As Administrator" or give your user account explicit permissions to the Network Monitor 3 folder and let the permissions be inherited by the subfolders and files.  
 Note: Turn on File Name Extensions in Windows Explorer to make sure the file is not accidentally saved as **tcp.npl.txt**.
