@@ -182,17 +182,17 @@ TCPDUMP command options
 |-s | Set packet truncation | 0=no truncation, max truncation=65535 |
 |-C #number | Sets the File size in MB | -C 200 |
 |-W #number | Sets the number if files | -W 20 |
-|-w $path | Sets the path and file name for trace | -w /tmp/trace.cap |
+|-w $path | Sets the path and file name for trace | -w /tmp/trace.pcap |
 
 Examples: 
 
 Consistent issue
 ```
-tcpdump -i any -s 0 -w /tmp/MSTS/networktrace.cap
+tcpdump -i any -s 0 -w /tmp/MSTS/networktrace.pcap
 ```
 
 Intermittent issue
 ```
-tcpdump -a any -s 0 -C 200 -W 50 -w /tmp/MSTS/networktrace.cap
+tcpdump -a any -s 0 -C 200 -W 50 -w /tmp/MSTS/networktrace.pcap
 ```
 For the full list of command option: https://www.tcpdump.org/manpages/tcpdump.1.html
