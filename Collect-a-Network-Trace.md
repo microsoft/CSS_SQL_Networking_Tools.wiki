@@ -179,7 +179,7 @@ TCPDUMP command options
 |Option|Description|Example|
 | :---------- | :------ |:------|
 |-i (Interface)|Select the interface you want to trace|-i eth0, -i any (for all interfaces)
-|-s | Set packet truncation | 0=no truncation, max truncation=65535 |
+|-s #number | Set packet truncation | 0=no truncation, max truncation=65535 |
 |-C #number | Sets the File size in MB | -C 200 |
 |-W #number | Sets the number if files | -W 20 |
 |-w $path | Sets the path and file name for trace | -w /tmp/trace.pcap |
