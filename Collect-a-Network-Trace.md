@@ -165,3 +165,34 @@ You should include some aspect the filter in the output file name to be able to 
                                         -Y "ip.addr==10.10.10.10 and tcp.port==50288"
                                         -w filteredoutput.10.10.10.10.50288.pcap -F pcap
 ```
+
+### Using TCPDUMP for Linux captures.
+Where to get TCPDUMP if it is not installed.
+
+|Distribution|Command|
+|:---------|:---------|
+|Debian, Ubuntu, Linux Mint|sudo apt install tcpdump|
+|CentOS, Fedora, AlmaLinux, Red Hat|sudo dnf install tcpdump |
+|Arch Linux, Manjaro | sudo pacman -S tcpdump |
+
+TCPDUMP command options
+|Option|Description|Example|
+| :---------- | :------ |:------|
+|-i (Interface)|Select the interface you want to trace|-i eth0, -i any (for all interfaces)
+|-s | Set packet truncation | 0=no truncation, max truncation=65535 |
+|-C #number | Sets the File size in MB | -C 200 |
+|-W #number | Sets the number if files | -W 20 |
+|-w $path | Sets the path and file name for trace | -w /tmp/trace.cap |
+
+Examples: 
+
+Consistent issue
+```
+tcpdump -i any -s 0 -w /tmp/MSTS/networktrace.cap
+```
+
+Intermittent issue
+```
+tcpdump -a any -s 0 -C 200 -W 50 -w /tmp/MSTS/networktrace.cap
+```
+For the full list of command option: https://www.tcpdump.org/manpages/tcpdump.1.html
