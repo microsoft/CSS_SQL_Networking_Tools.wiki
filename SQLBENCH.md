@@ -25,7 +25,7 @@ Jane upgraded from SQL 2012 to SQL 2019 on a new machine. Users complain it’s 
 SQLBENCH.EXE [-n timestorun] [-cpu] [[-file "folderpath"]...] [[-sql "connectionstring"]...] [-output "folderpath"]
 ```
 
-    -n      the time in seconds to execute the SQLBENCH.EXE test tool
+    -n      the number of times to run the test(s)
     -cpu    starts the CPU test
     -file   starts the I/O test
     -sql    starts the SQL Server test
