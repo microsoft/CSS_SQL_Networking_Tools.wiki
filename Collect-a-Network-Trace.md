@@ -192,7 +192,9 @@ tcpdump -i any -s 0 -w /tmp/MSTS/networktrace.pcap
 ```
 
 Intermittent issue
+Issues that require a longer duration for the traces to be run without overwriting data:
+This command will create a chain trace of 50 files at 200MB.
 ```
-tcpdump -a any -s 0 -C 200 -W 50 -w /tmp/MSTS/networktrace.pcap
+tcpdump -i any -s 0 -C 200 -W 50 -w /tmp/MSTS/networktrace.pcap
 ```
 For the full list of command option: https://www.tcpdump.org/manpages/tcpdump.1.html
