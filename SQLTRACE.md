@@ -44,6 +44,44 @@ BIDProviderList = System.Data System.Data.SNI
 * 32-bit apps can be traced via the BIDWOW line. No=64-bit, Only=32-bit, Both=32-bit and 64-bit.
 * What specific drivers are traced is controlled by the BIDProviderList. This is space-delimited. There are 3 versions of this line - two are commented out, but only one can be active at a time. You can customize or combine the lines to include only the providers you want, mixing and matching from multiple lists.
 
+```
+################## NETWORK TRACE ##########
+##
+## Only traces on Windows
+## For more information on network tracing, see: https://github.com/microsoft/CSS_SQL_Networking_Tools/wiki/Collect-a-Network-Trace
+##
+
+NETTrace   = Yes      # Controls the overall category of collection
+NETSH      = Yes      # Default for Windows; built-in
+NETMON     = No       # Must be installed separately
+WIRESHARK  = No       # WireShark can see VPN traffic, must be installed separately
+Pktmon     = No       # Windows 2019 and later, Windows 11 and later, Windows 10 builds equivalent to Windows 2019.
+```
+
+* NETTrace controls the overall section.
+* Specific network trace providers can be enabled on the following lines. We recommend NETSH except for special circumstances.
+* Pktmon is not currently implemented.
+* NETMON and/or WireShark must be installed separately in order to be used.
+* Selecting more than one network trace provider is allowed, but not recommended because of performance and storage issues.
+
+```
+################## AUTH TRACE #############
+##
+## Equivalent to parts of the Directory Services Auth trace script, but more focused
+##
+
+AUTHTrace      = Yes    # Controls the overall category of collection
+ssl            = Yes    # Certificate logs
+credssp_ntlm   = Yes    # NTLM logs
+KERBEROS       = Yes    # Kerbberos logs
+LSA            = Yes    # Local security authority logs
+EventViewer    = Yes    # Application, System, and Security event logs
+```
+
+* AuthTrace controls the overall section.
+* Various security providers can be individually enabled or disabled, but this is not recommended.
+* The EventViewer setting collects the last 24 hours of various event logs.
+
 ### Usage
 SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and 64-bit driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). 
 
