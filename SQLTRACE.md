@@ -18,6 +18,7 @@ SQLTrace is driven by settings in the SQLTrace.ini file. It collects the followi
 * Driver traces for 64-bit .NET apps using System.Data.SqlClient.
 * Auth traces, including Kerberos, LSA, SSL, NTLM.
 * Windows Event logs for the last 24 hours, including Application, Security, System, CAPI2, and Kerberos.
+* SQL Server ERRORLOG files.
 
 ### INI Configuration
 
