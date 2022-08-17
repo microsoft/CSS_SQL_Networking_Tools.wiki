@@ -91,7 +91,7 @@ SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file
 
 ### Disclaimers
 
-Note: This tool does not trace .NET Core drivers, JDBC Drivers, or anything on Linux or MAC operating systems.
+Note: This tool does not trace .NET Core drivers, JDBC Drivers, or anything on Linux or MAC operating systems.  
 Note: This tool captures various logs. It does not change any system settings.  
 Note: This tool does save the log files to the current folder or a specified folder.  
 Note: This tool does not communicate with any external systems.  
