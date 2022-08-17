@@ -21,6 +21,25 @@ SQLTrace is driven by settings in the SQLTrace.ini file. It collects the followi
 
 ### INI Configuration
 
+The default SQLTrace.ini file is given below. It is divided into 3 parts: BID Trace, Network Trace, and Auth Trace.
+
+```
+################## BID TRACE ##############
+##
+## Only traces on Windows
+## Does not trace JDBC Drivers
+## Does not trace .NET Core Microsoft.Data.SqlClient
+## For more information on BID Tracing, including Linux, see: https://github.com/microsoft/CSS_SQL_Networking_Tools/wiki/Collect-a-SQL-Driver-BID-Trace
+##
+
+BIDTrace        = Yes                                   # Controls the overall category of collection
+BIDWOW          = No                                    # No | Only | Both     (whether 32-bit apps are traced)
+BIDProviderList = System.Data System.Data.SNI
+
+# BIDProviderList = OLEDB SQLOLEDB DBNETLIB MSOLEDBSQL MSOLEDBSQL19                         # These are the currently supported OLE DB Providers
+# BIDProviderList = ODBC SQLSRV32 DBNETLIB MSODBCSQL11 MSODBCSQL13 MSODBCSQL17 MSODBCSQL18  # These are the currently supported ODBC Drivers
+```
+
 ### Usage
 SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and 64-bit driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). 
 
