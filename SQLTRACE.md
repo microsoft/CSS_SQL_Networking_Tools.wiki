@@ -98,6 +98,7 @@ SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file
 * Start begins tracing what is controlled by the INI file. You can optionally specify an alternate INI file. A folder will be created in the current directory with a time-stamp-generated name unless you specify otherwise.
 * Stop terminates the traces. This may take a while as NETSH can take 2-5 minutes to stop and organize the traces. DO NOT terminate the command Window as traces will continue running in the background.
 * Cleanup removes the BID Trace registry keys. This step is optional and will not affect application performance if they are left in place.
+* If you use a custom INI file, make sure to use it with each command.
 
 ### Disclaimers
 
