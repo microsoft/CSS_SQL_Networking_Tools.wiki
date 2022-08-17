@@ -86,8 +86,18 @@ EventViewer    = Yes    # Application, System, and Security event logs
 SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and 64-bit driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). 
 
 ```
-     TBD
+   .\SQLTrace.ps1 -Help
+   .\SQLTrace.ps1 -Setup [-INIFile SQLTrace.ini]
+   .\SQLTrace.ps1 -Start [-INIFile SQLTrace.ini] [-LogFolder folderpath]
+   .\SQLTrace.ps1 -Stop [-INIFile SQLTrace.ini]
+   .\SQLTrace.ps1 -Cleanup [-INIFile SQLTrace.ini]
 ```
+
+* Help lists the above usage.
+* Setup is required once before taking BID traces. And application you want to trace must be restarted if it is a web site or a service app or other type of long-running applications. Applications, such as SSIS, which launch a new process for every job, do not need to be restarted.
+* Start begins tracing what is controlled by the INI file. You can optionally specify an alternate INI file. A folder will be created in the current directory with a time-stamp-generated name unless you specify otherwise.
+* Stop terminates the traces. This may take a while as NETSH can take 2-5 minutes to stop and organize the traces. DO NOT terminate the command Window as traces will continue running in the background.
+* Cleanup removes the BID Trace registry keys. This step is optional and will not affect application performance if they are left in place.
 
 ### Disclaimers
 
