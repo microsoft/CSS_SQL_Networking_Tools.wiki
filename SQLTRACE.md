@@ -40,6 +40,10 @@ BIDProviderList = System.Data System.Data.SNI
 # BIDProviderList = ODBC SQLSRV32 DBNETLIB MSODBCSQL11 MSODBCSQL13 MSODBCSQL17 MSODBCSQL18  # These are the currently supported ODBC Drivers
 ```
 
+This section is turned on or off by the BIDTrace=Yes|No line.  
+32-bit apps can be traced via the BIDWOW line. No=64-bit, Only=32-bit, Both=32-bit and 64-bit.  
+What specific drivers are traced is controlled by the BIDProviderList. This is space-delimited. There are 3 versions of this line - two are commented out, but only one can be active at a time. You can customize or combine the lines to include only the providers you want, mixing and matching from multiple lists.
+
 ### Usage
 SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and 64-bit driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). 
 
