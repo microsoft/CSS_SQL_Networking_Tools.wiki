@@ -16,25 +16,19 @@ BID Traces rely on the Event Tracing for Windows (ETW) infrastructure. This is w
 
 ## Prerequisites for Linux Tracing
 
-Download the dotnet tool:
+Download the dotnet tool: [Install .NET on Linux distributions - .NET](https://docs.microsoft.com/en-us/dotnet/core/install/linux?WT.mc_id=dotnet-35129-website)  
 
-[Install .NET on Linux distributions - .NET](https://docs.microsoft.com/en-us/dotnet/core/install/linux?WT.mc_id=dotnet-35129-website)  
-e.g. for Ubuntu using apt-get
-
+e.g. for Ubuntu using apt-get:
 ```
 	sudo apt-get install -y dotnet-runtime-6.0
-
 ```
 Installing dotnet-trace:
-
 ```
 	dotnet tool install --global dotnet-trace
-
 ```
-SSH is used for the command windows.
+SSH is used for the command windows.  
 WinSCP is used to copy the files to the Windows machine.
 
-Download PerfView:
+Download PerfView: [Releases · microsoft/perfview (github.com)](https://github.com/Microsoft/perfview/releases)
 
-[Releases · microsoft/perfview (github.com)](https://github.com/Microsoft/perfview/releases)
 
