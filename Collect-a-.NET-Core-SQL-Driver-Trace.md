@@ -73,7 +73,7 @@ dotnet-trace collect –process-id 8734 --providers Microsoft.Data.SqlClient.Eve
 ### Application Window
 Press ENTER to un-pause the application. This step is only for testing a paused Console app. A service would not require this step.
 
-###Trace Window
+### Trace Window
 This will show the trace status. You can terminate the trace early by CTRL+C (tracing a service) or let it run to the end (console app).
 ```
 [00:00:01:03]   Recording trace 1.2843   (MB)
