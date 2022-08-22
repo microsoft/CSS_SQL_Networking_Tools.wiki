@@ -51,7 +51,7 @@ Gandalf@ubuntuvm:~$
 
 Once both sessions are open ...
 
-### Application Window
+#### Application Window
 We have to start our test app and pause it, but something like a .NET Core web service would already be running, in which case this step can be skipped.
 ```
 cd dbcoretest
