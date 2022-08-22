@@ -51,7 +51,7 @@ Gandalf@ubuntuvm:~$
 
 Once both sessions are open ...
 
-# Application Window
+### Application Window
 We have to start our test app and pause it, but something like a .NET Core web service would already be running.
 ```
 cd dbcoretest
@@ -61,7 +61,7 @@ cd dbcoretest
 Press ENTER to begin the test:
 ```
 
-## In the Trace Window
+### Trace Window
 Get the process ID and start the trace.
 ```
 dotnet-trace ps
@@ -70,11 +70,11 @@ dotnet-trace ps
 dotnet-trace collect –process-id 8734 --providers Microsoft.Data.SqlClient.EventSource
 ```
 
-## Application Window
+### Application Window
 Press ENTER to un-pause the application. This step is only for testing a paused Console app. A service would not require this step.
 
 ##Trace Window
-This will show the trace status. You can terminate the trace early by CTRL+C or let it run to the end.
+This will show the trace status. You can terminate the trace early by CTRL+C (tracing a service) or let it run to the end (console app).
 ```
 [00:00:01:03]   Recording trace 1.2843   (MB)
 Press <Enter> or <Ctrl+C> to exit...
@@ -84,3 +84,5 @@ Trace completed.
 
 Once the trace is complete, copy the trace file to a Windows machine and analyze it with PerfView.  
 The trace file name will be similar to this: DBCoreTest_20220726_194805.nettrace
+
+## Tracing an Application from Startup
