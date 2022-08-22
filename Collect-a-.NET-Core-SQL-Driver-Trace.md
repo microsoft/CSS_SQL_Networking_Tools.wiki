@@ -11,7 +11,8 @@ BID Traces rely on the Event Tracing for Windows (ETW) infrastructure. This is w
 ## Trace Event Name
 
 * The name of the trace event is **Microsoft.Data.SqlClient.EventSource**.
-* You can use this in PerfView on Windows to trace .NET Core apps on Windows.
+* You can use this in PerfView on Windows to trace .NET Core apps on Windows.  
+PerfView Guide: https://docs.microsoft.com/en-us/sql/connect/ado-net/enable-eventsource-tracing?view=sql-server-ver16#use-perfview-to-collect-trace-log
 * This is also the trace name used in the examples below.
 
 ## Prerequisites for Linux Tracing
@@ -29,8 +30,7 @@ Installing dotnet-trace:
 SSH is used for the command windows.  
 WinSCP is used to copy the files to the Windows machine.
 
-Download PerfView: [Releases · microsoft/perfview (github.com)](https://github.com/Microsoft/perfview/releases)  
-PerfView Guide: https://docs.microsoft.com/en-us/sql/connect/ado-net/enable-eventsource-tracing?view=sql-server-ver16#use-perfview-to-collect-trace-log
+Download PerfView: [Releases · microsoft/perfview (github.com)](https://github.com/Microsoft/perfview/releases)
 
 ## Test Application Details
 
