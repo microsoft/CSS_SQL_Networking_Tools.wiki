@@ -2,7 +2,7 @@
 
 ## .NET Driver Trace vs. a BID Trace
 
-BID Traces rely on the Event Tracing for Windows (ETW) infrastructure. This is what Windows drivers use. However, .NET Core apps are not targeted specifically at Windows and therefore cannot use the .NET Event Tracing infrastructure. Fortunately, the .NET Core run-time provides the DOTNET-TRACE command to collect these traces on non-Windows operating systems.
+BID Traces rely on the Event Tracing for Windows (ETW) infrastructure. This is what Windows drivers use. However, .NET Core apps are not targeted specifically at Windows and therefore cannot use the ETW infrastructure. Fortunately, the .NET Core run-time provides the DOTNET-TRACE command to collect these traces on non-Windows operating systems.
 
 * If you are tracing Microsoft drivers specifically for Windows: [[Collect a SQL Driver BID Trace]]
 * If you are tracing Microsoft ODBC Drivers for Linux: [[Collect a SQL Driver BID Trace]] - near the bottom
