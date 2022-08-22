@@ -26,7 +26,7 @@ This trace has a number of major disadvantages over BID traces:
 ### What Cannot Be Traced using BID Tracing
 
 * The Microsoft JDBC Driver. See https://docs.microsoft.com/en-us/sql/connect/jdbc/tracing-driver-operation?view=sql-server-ver15
-* .NET Core System.Data and Microsoft.Data libraries. These can be traced using PerfView.  
+* .NET Core System.Data and Microsoft.Data libraries. These can be traced using PerfView. [[Collect a .NET Core SQL Driver Trace]]  
 Download: https://github.com/Microsoft/perfview/blob/main/documentation/Downloading.md  
 PerfView Guide: https://docs.microsoft.com/en-us/sql/connect/ado-net/enable-eventsource-tracing?view=sql-server-ver16#use-perfview-to-collect-trace-log
 * Non-Microsoft drivers and Providers. These often have their own trace functionality.
