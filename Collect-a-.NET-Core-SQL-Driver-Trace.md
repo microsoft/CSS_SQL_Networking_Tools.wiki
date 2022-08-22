@@ -101,7 +101,7 @@ Once both sessions are open ...
 ### Trace Window
 Set up the trace port:
 ```
-dotnet-trace collect --diagnostic-port mss.sock --providers Microsoft.Data.SqlClient.EventSource
+dotnet-trace collect --diagnostic-port test.sock --providers Microsoft.Data.SqlClient.EventSource
 
 Provider Name                           Keywords            Level               Enabled By
 Microsoft.Data.SqlClient.EventSource    0xFFFFFFFFFFFFFFFF  Verbose(5)          --providers
