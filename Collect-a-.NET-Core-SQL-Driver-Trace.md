@@ -52,17 +52,17 @@ Gandalf@ubuntuvm:~$
 Once both sessions are open ...
 
 ### Application Window
-We have to start our test app and pause it, but something like a .NET Core web service would already be running.
+We have to start our test app and pause it, but something like a .NET Core web service would already be running, in which case this step can be skipped.
 ```
 cd dbcoretest
 
-./DBCoreTest -connect "Server=SQLTest01;database=northwind;uid=xxxx;pwd=xxxx;encrypt=false" -command "Select * from customers" -wait -timeout 90
+./DBCoreTest -connect "Server=SQLProd01;database=northwind;uid=xxxx;pwd=xxxx;encrypt=false" -command "Select * from customers" -wait -timeout 90
 
 Press ENTER to begin the test:
 ```
 
 ### Trace Window
-Get the process ID and start the trace.
+Get the process ID and start the trace. If you have multiple applications, choose the process ID of the application to trace.
 ```
 dotnet-trace ps
 8734  DBCoreTest  /home/Gandalf/dbcoretest/DBCoreTest
@@ -73,7 +73,7 @@ dotnet-trace collect –process-id 8734 --providers Microsoft.Data.SqlClient.Eve
 ### Application Window
 Press ENTER to un-pause the application. This step is only for testing a paused Console app. A service would not require this step.
 
-##Trace Window
+###Trace Window
 This will show the trace status. You can terminate the trace early by CTRL+C (tracing a service) or let it run to the end (console app).
 ```
 [00:00:01:03]   Recording trace 1.2843   (MB)
@@ -86,3 +86,49 @@ Once the trace is complete, copy the trace file to a Windows machine and analyze
 The trace file name will be similar to this: DBCoreTest_20220726_194805.nettrace
 
 ## Tracing an Application from Startup
+
+This scenario requires two ssh sessions to the Linux machine. A typical command might be:
+```
+ssh Gandalf@10.10.10.10
+Gandalf@10.10.10.10's password:
+Welcome to Ubuntu 18.04.6 LTS (GNU/Linux 5.4.0-1089-azure x86_64)
+...
+Gandalf@ubuntuvm:~$
+```
+
+Once both sessions are open ...
+
+### Trace Window
+Set up the trace port:
+```
+dotnet-trace collect --diagnostic-port mss.sock --providers Microsoft.Data.SqlClient.EventSource
+
+Provider Name                           Keywords            Level               Enabled By
+Microsoft.Data.SqlClient.EventSource    0xFFFFFFFFFFFFFFFF  Verbose(5)          --providers
+
+Waiting for connection on /home/Gandalf/test.sock
+Start an application with the following environment variable: DOTNET_DiagnosticPorts=/home/Gandalf/test.sock
+Process        : test.sock
+Output File    : /home/Gandalf/test.sock_20220822_143811.nettrace
+```
+
+### Application Window
+Change to the application folder and export the environment variable. Start the application.
+```
+cd dbcoretest
+export DOTNET_DiagnosticPorts=/home/Gandalf/test.sock
+
+./DBCoreTest -connect "Server=SQLProd01;database=northwind;uid=xxxx;pwd=xxxx;encrypt=false" -command "waitfor delay '00:01:00';Select * from customers" -timeout 90
+...
+All Tests Complete.
+```
+
+### Trace Window
+This will show the trace status. You can terminate the trace early by CTRL+C (tracing a service) or let it run to the end (console app).
+```
+[00:00:01:03]   Recording trace 1.2843   (MB)
+Press <Enter> or <Ctrl+C> to exit...
+
+Trace completed.
+```
+Copy /home/Gandalf/test.sock_20220822_143811.nettrace to a Windows machine folder and analyze with PerfView.
