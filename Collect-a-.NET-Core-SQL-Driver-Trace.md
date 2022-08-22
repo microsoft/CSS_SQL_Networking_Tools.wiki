@@ -61,7 +61,7 @@ cd dbcoretest
 Press ENTER to begin the test:
 ```
 
-### Trace Window
+#### Trace Window
 Get the process ID and start the trace. If you have multiple applications, choose the process ID of the application to trace.
 ```
 dotnet-trace ps
@@ -70,10 +70,10 @@ dotnet-trace ps
 dotnet-trace collect –process-id 8734 --providers Microsoft.Data.SqlClient.EventSource
 ```
 
-### Application Window
+#### Application Window
 Press ENTER to un-pause the application. This step is only for testing a paused Console app. A service would not require this step.
 
-### Trace Window
+#### Trace Window
 This will show the trace status. You can terminate the trace early by CTRL+C (tracing a service) or let it run to the end (console app).
 ```
 [00:00:01:03]   Recording trace 1.2843   (MB)
@@ -98,7 +98,7 @@ Gandalf@ubuntuvm:~$
 
 Once both sessions are open ...
 
-### Trace Window
+#### Trace Window
 Set up the trace port:
 ```
 dotnet-trace collect --diagnostic-port test.sock --providers Microsoft.Data.SqlClient.EventSource
@@ -112,7 +112,7 @@ Process        : test.sock
 Output File    : /home/Gandalf/test.sock_20220822_143811.nettrace
 ```
 
-### Application Window
+#### Application Window
 Change to the application folder and export the environment variable. Start the application.
 ```
 cd dbcoretest
@@ -123,7 +123,7 @@ export DOTNET_DiagnosticPorts=/home/Gandalf/test.sock
 All Tests Complete.
 ```
 
-### Trace Window
+#### Trace Window
 This will show the trace status. You can terminate the trace early by CTRL+C (tracing a service) or let it run to the end (console app).
 ```
 [00:00:01:03]   Recording trace 1.2843   (MB)
