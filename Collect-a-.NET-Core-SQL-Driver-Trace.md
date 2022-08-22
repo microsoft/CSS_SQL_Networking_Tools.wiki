@@ -56,7 +56,7 @@ We have to start our test app and pause it, but something like a .NET Core web s
 ```
 cd dbcoretest
 
-./DBCoreTest -connect "Server=SQLProd01;database=northwind;uid=xxxx;pwd=xxxx;encrypt=false" -command "Select * from customers" -wait -timeout 90
+./DBCoreTest -connect "Server=SQLProd01;database=northwind;...;encrypt=false" -command "Select * from customers" -wait
 
 Press ENTER to begin the test:
 ```
@@ -118,7 +118,7 @@ Change to the application folder and export the environment variable. Start the 
 cd dbcoretest
 export DOTNET_DiagnosticPorts=/home/Gandalf/test.sock
 
-./DBCoreTest -connect "Server=SQLProd01;database=northwind;uid=xxxx;pwd=xxxx;encrypt=false" -command "waitfor delay '00:01:00';Select * from customers" -timeout 90
+./DBCoreTest -connect "Server=SQLProd01;database=northwind;...;encrypt=false" -command "Select * from customers"
 ...
 All Tests Complete.
 ```
