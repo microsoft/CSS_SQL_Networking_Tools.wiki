@@ -29,7 +29,8 @@ Installing dotnet-trace:
 SSH is used for the command windows.  
 WinSCP is used to copy the files to the Windows machine.
 
-Download PerfView: [Releases · microsoft/perfview (github.com)](https://github.com/Microsoft/perfview/releases)
+Download PerfView: [Releases · microsoft/perfview (github.com)](https://github.com/Microsoft/perfview/releases)  
+PerfView Guide: https://docs.microsoft.com/en-us/sql/connect/ado-net/enable-eventsource-tracing?view=sql-server-ver16#use-perfview-to-collect-trace-log
 
 ## Test Application Details
 
