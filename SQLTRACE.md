@@ -8,7 +8,36 @@ This is a PowerShell script that drives built-in Windows data collectors (LOGMAN
 Download SQL_TRACE.ZIP and extract SQLTrace.ps1 and SQLTrace.ini to a folder of your choice, e.g. C:\MSDATA.  
 Note: It requires an **Administrative PowerShell command-prompt** in order to run. It will not run in CMD.EXE.
 
-Download version [1.0.0.0055](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/9409846/SQLTrace.zip)
+Download version [1.0.0.0055](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/9409846/SQLTrace.zip) and unzip it into a folder, such as C:\MS.
+
+### Usage
+SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and 64-bit driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). See the **INI Configuration** section below for how to customize the trace.
+
+```
+   .\SQLTrace.ps1 -Help
+   .\SQLTrace.ps1 -Setup [-INIFile SQLTrace.ini]
+   .\SQLTrace.ps1 -Start [-INIFile SQLTrace.ini] [-LogFolder folderpath]
+   .\SQLTrace.ps1 -Stop [-INIFile SQLTrace.ini]
+   .\SQLTrace.ps1 -Cleanup [-INIFile SQLTrace.ini]
+```
+
+* Help lists the above usage.
+* Setup is required once before taking BID traces. And application you want to trace must be restarted if it is a web site or a service app or other type of long-running applications. Applications, such as SSIS, which launch a new process for every job, do not need to be restarted.
+* Start begins tracing what is controlled by the INI file. You can optionally specify an alternate INI file. A folder will be created in the current directory with a time-stamp-generated name unless you specify otherwise.
+* Stop terminates the traces. This may take a while as NETSH can take 2-5 minutes to stop and organize the traces. DO NOT terminate the command Window as traces will continue running in the background.
+* Cleanup removes the BID Trace registry keys. This step is optional and will not affect application performance if they are left in place.
+* If you use a custom INI file, make sure to use it with each command.
+
+### Taking a Trace
+Taking a trace requires several steps:
+
+1. Customize the SQLTrace.ini file if you want some tracing options other than the default, especially if you want to trace ODBC Drivers or OLE DB Providers. See the **INI Configuration** section below.
+1. Initialize the BID Tracing registry, if collecting BID traces. note: BID Tracing is enabled by default.
+1. Restart the service or application you are tracing. For some applications, such as SSIS packages, a new instance of DTEXEC or ISServerExec are launched when the package is run, so a restart does not make sense.
+1. Start the trace collection.
+1. Reproduce the issue or wait for the error to occur.
+1. Stop the trace.
+1. Zip the output folder and upload to Microsoft.
 
 ### What is Collected
 SQLTrace is driven by settings in the SQLTrace.ini file. It collects the following items by default. Changing the INI file can enable or disable specific items for capture.
@@ -82,24 +111,6 @@ EventViewer    = Yes    # Application, System, and Security event logs
 * AuthTrace controls the overall section.
 * Various security providers can be individually enabled or disabled, but this is not recommended.
 * The EventViewer setting collects the last 24 hours of various event logs.
-
-### Usage
-SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and 64-bit driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). 
-
-```
-   .\SQLTrace.ps1 -Help
-   .\SQLTrace.ps1 -Setup [-INIFile SQLTrace.ini]
-   .\SQLTrace.ps1 -Start [-INIFile SQLTrace.ini] [-LogFolder folderpath]
-   .\SQLTrace.ps1 -Stop [-INIFile SQLTrace.ini]
-   .\SQLTrace.ps1 -Cleanup [-INIFile SQLTrace.ini]
-```
-
-* Help lists the above usage.
-* Setup is required once before taking BID traces. And application you want to trace must be restarted if it is a web site or a service app or other type of long-running applications. Applications, such as SSIS, which launch a new process for every job, do not need to be restarted.
-* Start begins tracing what is controlled by the INI file. You can optionally specify an alternate INI file. A folder will be created in the current directory with a time-stamp-generated name unless you specify otherwise.
-* Stop terminates the traces. This may take a while as NETSH can take 2-5 minutes to stop and organize the traces. DO NOT terminate the command Window as traces will continue running in the background.
-* Cleanup removes the BID Trace registry keys. This step is optional and will not affect application performance if they are left in place.
-* If you use a custom INI file, make sure to use it with each command.
 
 ### Disclaimers
 
