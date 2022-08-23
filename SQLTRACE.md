@@ -8,7 +8,7 @@ This is a PowerShell script that drives built-in Windows data collectors (LOGMAN
 Download SQL_TRACE.ZIP and extract SQLTrace.ps1 and SQLTrace.ini to a folder of your choice, e.g. C:\MSDATA.  
 Note: It requires an **Administrative PowerShell command-prompt** in order to run. It will not run in CMD.EXE.
 
-Download version **TBD**
+Download version 1.0.0.0055 from https://github.com/microsoft/CSS_SQL_Networking_Tools/files/9409846/SQLTrace.zip
 
 ### What is Collected
 SQLTrace is driven by settings in the SQLTrace.ini file. It collects the following items by default. Changing the INI file can enable or disable specific items for capture.
