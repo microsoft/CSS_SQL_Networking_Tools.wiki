@@ -5,6 +5,7 @@ This page provides a tutorial on performing certain standard actions that are re
 Different ways to collect a network trace for different circumstances.
 
 [[Collect a SQL Driver BID Trace]]   
+{{Collect a .NET Core SQL Driver Trace]] - Microsoft.Data.sqlClient on Linux  
 How to collect a trace of various SQL Server drivers.
 
 [[Collect the Connectivity Ring Buffer]]  
