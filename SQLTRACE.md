@@ -8,7 +8,7 @@ This is a PowerShell script that drives built-in Windows data collectors (LOGMAN
 Download SQL_TRACE.ZIP and extract SQLTrace.ps1 and SQLTrace.ini to a folder of your choice, e.g. C:\MSDATA.  
 Note: It requires an **Administrative PowerShell command-prompt** in order to run. It will not run in CMD.EXE.
 
-Download version [1.0.0.0055](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/9409846/SQLTrace.zip) and unzip it into a folder, such as C:\MS.
+Download version [1.0.0.0055](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/9409846/SQLTrace.zip) and unzip it into a folder, such as C:\MSDATA.
 
 ### Usage
 SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and 64-bit driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). See the **INI Configuration** section below for how to customize the trace.
@@ -33,7 +33,7 @@ Taking a trace requires several steps:
 
 1. Customize the SQLTrace.ini file if you want some tracing options other than the default, especially if you want to trace ODBC Drivers or OLE DB Providers. See the **INI Configuration** section below.
 1. Run the ADMIN PowerShell command-line and CD to the folder containing SQLTrace.ini.  
-```   CD C:\MS```
+```   CD C:\MSDATA```
 1. Initialize the BID Tracing registry, if collecting BID traces. Note: BID Tracing is enabled by default.  
 ```   .\SQLTrace.ps1 -setup```
 1. Restart the service or application you are tracing. For some applications, such as SSIS packages, a new instance of DTEXEC or ISServerExec are launched when the package is run, so a restart does not make sense.
