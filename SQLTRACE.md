@@ -32,10 +32,10 @@ SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file
 Taking a trace requires several steps:
 
 1. Customize the SQLTrace.ini file if you want some tracing options other than the default, especially if you want to trace ODBC Drivers or OLE DB Providers. See the **INI Configuration** section below.
-1. Run the ADMIN PowerShell command-line and CD to the folder containing SQLTrace.ini.
-```CD C:\MS```
-1. Initialize the BID Tracing registry, if collecting BID traces. note: BID Tracing is enabled by default.
-```.\SQLTrace.ps1 -setup```
+1. Run the ADMIN PowerShell command-line and CD to the folder containing SQLTrace.ini.  
+```   CD C:\MS```
+1. Initialize the BID Tracing registry, if collecting BID traces. note: BID Tracing is enabled by default.  
+```   .\SQLTrace.ps1 -setup```
 1. Restart the service or application you are tracing. For some applications, such as SSIS packages, a new instance of DTEXEC or ISServerExec are launched when the package is run, so a restart does not make sense.
 1. Start the trace collection.
 1. Reproduce the issue or wait for the error to occur.
