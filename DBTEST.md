@@ -73,14 +73,14 @@ Note: if running a connection reliability test, adding Pooling=false to the conn
 ### Batch File Return Codes 
 If you run DBtest in a batch file these return codes can help control your execution flow.  
 
-0   Success
--1  Argument Error
--2  SQL Exception
+0   Success  
+-1  Argument Error  
+-2  SQL Exception  
 
 Requires the StopOnError command line parameter to be specified. 
 
 ```
-DBTEST -type OLEDB -connect "Provider=MSOLEDBSQL;Data Source=.;Initial Catalog=master;Integrated Security=SSPI" -stoponerror 
+DBTEST -connect "Data Source=.;Initial Catalog=master;Integrated Security=SSPI" -stoponerror 
 if %errorlevel% == -2 goto endcap
 if %errorlevel% == -1 goto endcap 
 
