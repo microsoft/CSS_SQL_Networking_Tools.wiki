@@ -32,6 +32,7 @@ Note: The ODBC Driver was chosen because the ODBC API was simpler than the OLE D
 * ODBC Driver 11 for SQL Server
 * ODBC Driver 13 for SQL Server
 * ODBC Driver 17 for SQL Server
+* ODBC Driver 18 for SQL Server
 
 2. Enter the server name in the box provided. This can be in a number of formats including those below:
 
