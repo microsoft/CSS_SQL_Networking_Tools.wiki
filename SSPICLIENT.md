@@ -12,7 +12,7 @@ The application GUI consists of of a single form:
 
 ### Installation
 
-Download version [2021.08.13.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/2021.08.13.0/SSPI_CLIENT.zip) and unzip the executable into a folder, such as c:\temp. No other installation is required.  
+Download version [2022.10.07.03](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/2022.10.07.3/SSPI_CLIENT.zip) and unzip the executable into a folder, such as c:\temp. No other installation is required.  
 
 Launch by double-clicking on SSPIClient.exe in Windows Explorer. The log file (SSPIClient.log) will be written into the same folder where the executable is located. If run several times, the log will be appended to the existing file.
 
