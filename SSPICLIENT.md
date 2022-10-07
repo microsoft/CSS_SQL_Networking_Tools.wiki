@@ -47,9 +47,11 @@ Note: The ODBC Driver was chosen because the ODBC API was simpler than the OLE D
 
 5. Click the "Run SSPI Connection Test" button to start the logging. A message box will be displayed on both success or error.
 
+6. ENCRYPT=NO is used explicitly since the ODBC Driver 18 and later have encryption turned on if the setting is not specified.
+
 ### Run Client Certificate Test
 
-This test is the same as the one above, but ENCRYPT=YES is added to the connection string, so the certificate is validated in addition to the other SSPI API logs.
+This test is the same as the one above but ENCRYPT=YES is added to the connection string, so the certificate is validated in addition to the other SSPI API logs.
 
 The additional checks test whether the server name entered matches the Subject Name or one of the Subject Alternative Names on the certificate, and whether the certificate CA root is in the trusted root store.
 
