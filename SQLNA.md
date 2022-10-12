@@ -121,19 +121,19 @@ Many of the reports will contain a packet visualization of either the first 20 o
 | SYN failure to make TCP 3-way handshake | `>S >S >S`    or just   `>S` |
 | WinsockListenBacklog is full | `>S <AR >S <AR >S <AR` |
 | Keep-Alive failure | `>BAT >KA >KA >KA >KA >KA >KA >KA >KA >KA >KA >AR`       No response from the server |
-| SQL closes the connection first | `>S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A` |
-| Login progress | `>S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A`    Diffie-Hellman stopping point |
+| SQL closes the connection first | `>S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A` Server ACK+FIN comes before the client's one. |
+| Login progress | `>S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A`    Diffie-Hellman stopping point; Server ACK+FIN after the Key Exchange. |
 | Unknown reset connection | `>BAT <DATA >BAT <DATA >A >BAT <DATA >A >AR`     Maybe a 3rd-party client that closes using >AR instead of >AF, especially if all the connections end this way without Keep-Alive packets or retransmit packets. |
 
 Legend:
-* > packet from the client
-* < packet from the server
-* S A AS AF AR R AP – generic packet showing the TCP flags (Syn, Ack, Fin, Reset, and Push)
-* PL PR CH SH CE KE AD NC NR SS LA ERR - SQL login packets: Prelogin and response, TLS Client Hello, Server hello, Cipher Change Spec, Key Exchange, encrypted Login Packet or other encrypted packet (App Data), NTLM Challenge and Response, Login Ack, Login Error
-* BAT RPC ATTN DATA - SQL post-login packets: SQL Batch, RPC request, Attention, Tabular Data result
-* SmpA, SmpS, SmpF – MARS flow control packets
-* RET - retransmitted packet
-* KA - idle connection Keep-Alive packet
+* `>` packet from the client
+* `<` packet from the server
+* `S A AS AF AR R AP` – generic packet showing the TCP flags (Syn, Ack, Fin, Reset, and Push)
+* `PL PR CH SH CE KE AD NC NR SS LA ERR` - SQL login packets: Prelogin and response, TLS Client Hello, Server hello, Cipher Change Spec, Key Exchange, encrypted Login Packet or other encrypted packet (App Data), NTLM Challenge and Response, Login Ack, Login Error
+* `BAT RPC ATTN DATA` - SQL post-login packets: SQL Batch, RPC request, Attention, Tabular Data result
+* `SmpA, SmpS, SmpF` – MARS flow control packets
+* `RET` - retransmitted packet
+* `KA` - idle connection Keep-Alive packet
 
 ## Reports In-Depth
 
