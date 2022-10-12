@@ -129,7 +129,7 @@ Legend:
 * `>` packet from the client
 * `<` packet from the server
 * `S A AS AF AR R AP` – generic packet showing the TCP flags (Syn, Ack, Fin, Reset, and Push)
-* `PL PR CH SH CE KE AD NC NR SS LA ERR` - SQL login packets: Prelogin and response, TLS Client Hello, Server hello, Cipher Change Spec, Key Exchange, encrypted Login Packet or other encrypted packet (App Data), NTLM Challenge and Response, Login Ack, Login Error
+* `PL PR CH SH CE KE AD NC NR SS LA ERR` - SQL login packets: Prelogin and response, TLS Client Hello, Server hello, Cipher Change Spec, Key Exchange, encrypted Login Packet or other encrypted packet (App Data), NTLM Challenge and Response, SSPI, Login Ack, Login Error
 * `BAT RPC ATTN DATA` - SQL post-login packets: SQL Batch, RPC request, Attention, Tabular Data result
 * `SmpA, SmpS, SmpF` – MARS flow control packets
 * `RET` - retransmitted packet
