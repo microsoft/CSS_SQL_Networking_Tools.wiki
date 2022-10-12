@@ -120,10 +120,10 @@ Many of the reports will contain a packet visualization of either the first 20 o
 | Probe Connection | `>S <AS >A >AF <A <AF >A`   TCP open and close |
 | SYN failure to make TCP 3-way handshake | `>S >S >S`    or just   `>S` |
 | WinsockListenBacklog is full | `>S <AR >S <AR >S <AR` |
-| Keep-Alive failure | >BAT >KA >KA >KA >KA >KA >KA >KA >KA >KA >KA >AR       No response from the server |
-| SQL closes the connection first | >S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A |
-| Login progress | >S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A    Diffie-Hellman stopping point |
-| Unknown reset connection | >BAT <DATA >BAT <DATA >A >BAT <DATA >A >AR     Maybe a 3rd-party client that closes using >AR instead of >AF, especially if all the connections end this way without Keep-Alive packets or retransmit packets. |
+| Keep-Alive failure | `>BAT >KA >KA >KA >KA >KA >KA >KA >KA >KA >KA >AR`       No response from the server |
+| SQL closes the connection first | `>S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A` |
+| Login progress | `>S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A`    Diffie-Hellman stopping point |
+| Unknown reset connection | `>BAT <DATA >BAT <DATA >A >BAT <DATA >A >AR`     Maybe a 3rd-party client that closes using >AR instead of >AF, especially if all the connections end this way without Keep-Alive packets or retransmit packets. |
 
 Legend:
 * > packet from the client
