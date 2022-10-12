@@ -78,7 +78,7 @@ Note: SQL Network Analyzer **only analyzes TCP traffic**, not Named Pipes or Sha
 
 ### Software Requirements
 
-This is a C# application and requires the full .NET 4.x framework on Windows.
+This is a C# application and requires the full .NET 4.x framework on Windows. .NET 4.7+ is recommended.
 
 ### Graphical Command Builder
 
@@ -95,6 +95,8 @@ The .log file lists a rich set of data points:
 * All Domain Controllers found and how many DNS, Kerberos, LDAP, and MSRPC conversations are seen for them.
 * Optional, off by default: Statistics about all successful connections that execute queries.
 * All SQL conversations that end with a reset connection, along with statistics.
+* All SQL conversations where the SQL Server closes the connection with an ACK+FIN packet before the client does.
+* All TCP conversations that are SYN failures, probe connections, or otherwise do not contain any packets with a payload.
 * All SQL conversations that do not complete a login, or where the LoginAck comes after the connection was closed.
 * All connections to the DC that are not responded to.
 * All Named Pipes connections found.
@@ -108,6 +110,30 @@ The .log file lists a rich set of data points:
 * Failed DNS requests.
 * A CSV file with statistics on each TCP and UDP conversation that you can filter and pivot in Excel.
 * A diagnostic file containing the console window output plus additional information.
+
+### Packet Visualization
+
+Many of the reports will contain a packet visualization of either the first 20 or last 20 packets in the conversation.
+
+| Scenario | visualization |
+| :--------- | :--------------- |
+| Probe Connection | >S <AS >A >AF <A <AF >A   TCP open and close |
+| SYN failure to make TCP 3-way handshake | >S >S >S    or just   >S |
+| WinsockListenBacklog is full | >S <AR >S <AR >S <AR |
+| Keep-Alive failure | >BAT >KA >KA >KA >KA >KA >KA >KA >KA >KA >KA >AR       No response from the server |
+| SQL closes the connection first | >S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A |
+| Login progress | >S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A    Diffie-Hellman stopping point |
+| Unknown reset connection | >BAT <DATA >BAT <DATA >A >BAT <DATA >A >AR     Maybe a 3rd-party client that closes using >AR instead of >AF, especially if all the connections end this way without Keep-Alive packets or retransmit packets. |
+
+Legend:
+* > packet from the client
+* < packet from the server
+* S A AS AF AR R AP – generic packet showing the TCP flags (Syn, Ack, Fin, Reset, and Push)
+* PL PR CH SH CE KE AD NC NR SS LA ERR - SQL login packets: Prelogin and response, TLS Client Hello, Server hello, Cipher Change Spec, Key Exchange, encrypted Login Packet or other encrypted packet (App Data), NTLM Challenge and Response, Login Ack, Login Error
+* BAT RPC ATTN DATA - SQL post-login packets: SQL Batch, RPC request, Attention, Tabular Data result
+* SmpA, SmpS, SmpF – MARS flow control packets
+* RET - retransmitted packet
+* KA - idle connection Keep-Alive packet
 
 ## Reports In-Depth
 
