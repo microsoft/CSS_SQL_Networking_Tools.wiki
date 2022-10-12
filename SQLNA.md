@@ -117,9 +117,9 @@ Many of the reports will contain a packet visualization of either the first 20 o
 
 | Scenario | visualization |
 | :--------- | :--------------- |
-| Probe Connection | >S <AS >A >AF <A <AF >A   TCP open and close |
-| SYN failure to make TCP 3-way handshake | >S >S >S    or just   >S |
-| WinsockListenBacklog is full | >S <AR >S <AR >S <AR |
+| Probe Connection | `>S <AS >A >AF <A <AF >A`   TCP open and close |
+| SYN failure to make TCP 3-way handshake | `>S >S >S`    or just   `>S` |
+| WinsockListenBacklog is full | `>S <AR >S <AR >S <AR` |
 | Keep-Alive failure | >BAT >KA >KA >KA >KA >KA >KA >KA >KA >KA >KA >AR       No response from the server |
 | SQL closes the connection first | >S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A |
 | Login progress | >S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A    Diffie-Hellman stopping point |
