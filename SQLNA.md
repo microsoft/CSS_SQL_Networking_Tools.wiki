@@ -209,6 +209,22 @@ This histogram shows clustered resets. This could be due to an overloaded switch
 
 ![Clustered Resets Example Histogram](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_RESETS_HISTOGRAM.jpg)
 
+### Server Closes Connection Report
+
+This report displays all the connections where SQL Server closes the connection before the client. Normally, the client initiates all closing of connections. However, in certain abnormal circumstances, the server may do so.
+
+![Server Closing Connection Example](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_SERVER_CLOSE.jpg)
+
+### SYN Failure and Probe Connection Report
+
+This report shows **all** TCP connections that do not contain any application payload. Examples are SYN failures, which can be problematic if this is the server you intend to connect to, or it can be benign, in the case of an Always-On secondary in a multi-subnet configuration. Since SQL Network Analyzer relies on user application payloads to determine if a connection is for a SQL Server, all TCP failures are shown, so you may see HTTP failures or SMB failures, as well.
+
+Probe connections will also show in this report. These typically consist of a TCP 3-way handshake followed immediately by the closing handshake.
+
+![SYN Failure Report Example](https://github.com/microsoft/CSS_SQL_Networking_Tools/blob/main/Documentation/Images/SQLNA/REPORT_SYN_FAILURE.jpg)
+
+Other visualizations are shown in a table above.
+
 ### Login Failures and Connection Timeouts Report
 
 This report lists all conversations for which a login sequence was found, but SQL Network analyzer was not able to find the LoginAck packet, i.e. the server response packet containing the LoginAck token. This could represent a login failure, i.e. the connection was closed before the login could be completed, or perhaps a probe connection.
