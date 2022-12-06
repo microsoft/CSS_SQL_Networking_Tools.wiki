@@ -8,7 +8,9 @@ This is a PowerShell script that drives built-in Windows data collectors (LOGMAN
 Download SQL_TRACE.ZIP and extract SQLTrace.ps1 and SQLTrace.ini to a folder of your choice, e.g. C:\MSDATA.  
 Note: It requires an **Administrative PowerShell command-prompt** in order to run. It will not run in CMD.EXE.
 
-Download version [1.0.0083.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0083.0/SQLTrace.zip) and unzip it into a folder, such as C:\MSDATA.
+Download version [1.0.0091.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0091.0/SQLTrace.zip) and unzip it into a folder, such as C:\MSDATA. New SQLTrace.ini format. See below.
+
+Prior version [1.0.0083.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0083.0/SQLTrace.zip).
 
 Prior version [1.0.0.0066](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/9538367/SQLTrace.zip).
 
@@ -51,7 +53,7 @@ SQLTrace is driven by settings in the SQLTrace.ini file. It collects the followi
 * NETSTAT at the start and end of the trace.
 * TASKLIST at the start and end of the trace.
 * NETSH / LOGMAN network capture.
-* Driver traces for 64-bit .NET apps using System.Data.SqlClient.
+* Driver traces for 64-bit and 32-bit .NET apps using System.Data.SqlClient, such as SQL Server Management Studio (SSMS).
 * Auth traces, including Kerberos, LSA, SSL, NTLM.
 * Windows Event logs for the last 24 hours, including Application, Security, System, CAPI2, and Kerberos.
 * SQL Server ERRORLOG files.
@@ -69,12 +71,12 @@ The default SQLTrace.ini file is given below. It is divided into 3 parts: BID Tr
 ## For more information on BID Tracing, including Linux, see: https://github.com/microsoft/CSS_SQL_Networking_Tools/wiki/Collect-a-SQL-Driver-BID-Trace
 ##
 
-BIDTrace        = Yes                                   # Controls the overall category of collection
-BIDWOW          = No                                    # No | Only | Both     (whether 32-bit apps are traced)
-BIDProviderList = System.Data System.Data.SNI
+BIDTrace          = Yes                                   # Controls the overall category of collection
+BIDWOW            = Both                                  # No | Only | Both     (whether 32-bit apps are traced)
+BIDProviderList   = System.Data System.Data.SNI
 
-# BIDProviderList = OLEDB SQLOLEDB DBNETLIB MSOLEDBSQL MSOLEDBSQL19                         # These are the currently supported OLE DB Providers
-# BIDProviderList = ODBC SQLSRV32 DBNETLIB MSODBCSQL11 MSODBCSQL13 MSODBCSQL17 MSODBCSQL18  # These are the currently supported ODBC Drivers
+# BIDProviderList   = OLEDB SQLOLEDB DBNETLIB SQLNCLI11 MSOLEDBSQL MSOLEDBSQL19               # These are the currently supported OLE DB Providers
+# BIDProviderList   = ODBC SQLSRV32 DBNETLIB MSODBCSQL11 MSODBCSQL13 MSODBCSQL17 MSODBCSQL18  # These are the currently supported ODBC Drivers
 ```
 
 * This section is turned on or off by the BIDTrace=Yes|No line.
@@ -88,11 +90,12 @@ BIDProviderList = System.Data System.Data.SNI
 ## For more information on network tracing, see: https://github.com/microsoft/CSS_SQL_Networking_Tools/wiki/Collect-a-Network-Trace
 ##
 
-NETTrace   = Yes      # Controls the overall category of collection
-NETSH      = Yes      # Default for Windows; built-in
-NETMON     = No       # Must be installed separately
-WIRESHARK  = No       # WireShark can see VPN traffic, must be installed separately
-Pktmon     = No       # Windows 2019 and later, Windows 11 and later, Windows 10 builds equivalent to Windows 2019.
+NETTrace          = Yes      # Controls the overall category of collection
+NETSH             = Yes      # Default for Windows; built-in
+NETMON            = No       # Must be installed separately
+WIRESHARK         = No       # WireShark can see VPN traffic, must be installed separately
+Pktmon            = No       # Windows 2019 and later, Windows 11 and later, Windows 10 builds equivalent to Windows 2019.
+TruncatePackets   = No       # Whether to capture full packet payload or just the beginning portion
 ```
 
 * NETTrace controls the overall section.
@@ -100,6 +103,7 @@ Pktmon     = No       # Windows 2019 and later, Windows 11 and later, Windows 10
 * Pktmon is not currently implemented.
 * NETMON and/or WireShark must be installed separately in order to be used.
 * Selecting more than one network trace provider is allowed, but not recommended because of performance and storage issues.
+* The TruncatePackets setting causes the network trace to only capture the beginning ~ 200 bytes of each packet to conserve disk space during long captures. This applies to NETMON.
 
 ```
 ################## AUTH TRACE #############
@@ -112,12 +116,27 @@ ssl            = Yes    # Certificate logs
 credssp_ntlm   = Yes    # NTLM logs
 KERBEROS       = Yes    # Kerberos logs
 LSA            = Yes    # Local security authority logs
-EventViewer    = Yes    # Application, System, and Security event logs
 ```
 
 * AuthTrace controls the overall section.
 * Various security providers can be individually enabled or disabled, but this is not recommended.
+
+```
+################## MISC #############
+##
+## Other Collection Settings
+##
+
+EventViewer       = Yes    # Application, System, and Security event logs
+SQLErrorLog       = Yes
+SQLXEventLog      = No
+DeleteOldFiles    = No     # Only keep the last 30 minutes of trace files - this affects all chained collectors
+```
+
 * The EventViewer setting collects the last 24 hours of various event logs.
+* The SQLErorLog setting collects the SQL Server ERRORLOG files.
+* The SQLXEventLog setting collects the SQL Server XEvent files. Off by default.
+* The DeleteOldfiles setting deletes BID Trace and NETSH/NETMON chained files older than 30 minutes to conserve disk space.
 
 ### Disclaimers
 
