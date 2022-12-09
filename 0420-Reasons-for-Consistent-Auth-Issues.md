@@ -50,6 +50,7 @@ This page lists known issues grouped by category. Some items may appear in more 
 | :--------- | :--------------- |
 | NTLM Peer Login | When communicating between computers that are either both workstations or in domains that don't trust each other, you can set up identical accounts on both machines and use NTLM peer authentication. Logins only work if both the user account and the password match on both machines. |
 | Loopback Protection | Loopback protect is designed to prohibit applications from calling other services on the same machine. You can either set the DisableLoopbackCheck or BackConnectionHostNames (preferred) registry keys to allow this.<br/><https://support.microsoft.com/en-us/help/926642/error-message-when-you-try-to-access-a-server-locally-by-using-its-fqd> |
+| Always-On Listener Loopback Protection | When connecting to the Always-On Listener from the Primary node, the connection will be NTLM. This will engage the Loopback Check and result in a Login failed error message stating that the user is from an untrusted domain. Enter the Listener NETBIOS name and fully-qualified name into the BackConnectionHostNames registry key.<br><https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/accessing-server-locally-with-fqdn-cname-alias-denied> |
 | Double Hop | Performing a double-hop will fail using NTLM credentials. Kerberos credentials are required. |
 | Lanman Compatibility Level | This usually happens between older computers (pre Windows 2008) and newer computers. Switching to Kerberos avoids this issue. |
 
