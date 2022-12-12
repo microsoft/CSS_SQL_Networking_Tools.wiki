@@ -1,16 +1,18 @@
 # SQL Connectivity Settings Check (SQLCHECK)
 
-This is a command-line tool that will examine the current computer settings and service account settings and produce a text report to the Console window that is useful in determining why a connection may be failing. Normal usage is to redirect the output to a file, e.g.
+This is a command-line tool that will examine the current computer settings and service account settings and produce a text report to the Console window that is useful in determining why a connection may be failing. Just type the name of the executable into an Admin command console (cmd.exe) or double-click the executable in Windows Explorer (you will be prompted to run as Administrator).
 
 ### Usage
 ```
-     SQLCHECK > c:\temp\SQLCHECK.LOG
+     SQLCHECK
 ```
+
+This will create a file in the current folder with the following format: SQLCheck.computername.datetimestamp.txt, e.g. SQLCheck.SQLPROD01.20221212150526.txt
+
 ### Installation
 
 This is a C# application that requires the full .NET 4x framework on Windows.  
 Download SQL_CHECK.ZIP and extract SQLCHECK.EXE to a folder of your choice, e.g. C:\TOOLS. It is ready to use.  
-Note: It requires an **Administrative command-line** (to read the SQL ERRORLOG file).
 
 Download version [1.0.1255.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/10211676/SQL_CHECK.zip)
 
