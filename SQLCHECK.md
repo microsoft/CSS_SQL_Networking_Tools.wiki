@@ -7,7 +7,8 @@ This is a command-line tool that will examine the current computer settings and 
      SQLCHECK
 ```
 
-This will create a file in the current folder with the following format: SQLCheck.computername.datetimestamp.txt, e.g. SQLCheck.SQLPROD01.20221212150526.txt
+This will create a file in the current folder with the following format: SQLCheck.computername.datetimestamp.txt  
+e.g. SQLCheck.SQLPROD01.20221212150526.txt
 
 ### Installation
 
