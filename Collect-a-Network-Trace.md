@@ -53,6 +53,7 @@ StartChainedCap.cmd
 These commands clear various caches before starting the trace. A TASKLIST helps correlate process ID's in the trace to application names.  
 Pasting the commands directly into the command window won't work because of the % symbols in the command are treated differently.
 ```
+cd /d %~dp0
 IPCONFIG /flushdns
 NBTSTAT -R
 Powershell -command "Get-WmiObject Win32_LogonSession | Where-Object {$_.AuthenticationPackage -ne 'NTLM'} | ForEach-Object {c:\windows\system32\klist.exe purge -li ([Convert]::ToString($_.LogonId, 16))}"
@@ -61,11 +62,13 @@ logman start ndiscap -p Microsoft-Windows-NDIS-PacketCapture -mode newfile -max 
 tasklist > .\TasklistAtStart.txt
 ```
 
+Note: The CD command moves the "current directory" to the location of the cmd file.  
 The NETSH command starts the capture into a small circular file called deleteme.etl. LOGMAN piggy-backs this and logs to the computername file with a numeric suffix every 200MB (-max 200). Keep this size small to allow faster opening and filtering. Both files are stored in the current directory.
 
 StopChainedCap.cmd  
 Delete the temporary etl file created by NETSH and give the CAB file a better name.
 ```
+cd /d %~dp0
 tasklist > .\TasklistAtEnd.txt
 logman stop ndiscap -ets
 netsh trace stop
