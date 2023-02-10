@@ -68,7 +68,7 @@ Get the process ID and start the trace. If you have multiple applications, choos
 dotnet-trace ps
 8734  DBCoreTest  /home/Gandalf/dbcoretest/DBCoreTest
 
-dotnet-trace collect –process-id 8734 --providers Microsoft.Data.SqlClient.EventSource
+dotnet-trace collect -–process-id 8734 --providers Microsoft.Data.SqlClient.EventSource
 ```
 
 #### Application Window
