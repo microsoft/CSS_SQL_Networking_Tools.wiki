@@ -10,7 +10,8 @@ BID Traces rely on the Event Tracing for Windows (ETW) infrastructure. This is w
 
 ## Trace Event Name
 
-* The name of the trace event is **Microsoft.Data.SqlClient.EventSource**.
+* The name of the trace event is **Microsoft.Data.SqlClient.EventSource**.  
+* To include DNS tracing, use **Microsoft.Data.SqlClient.EventSource,System.Net.NameResolution**
 * You can use this in PerfView on Windows to trace .NET Core apps on Windows.  
 PerfView Guide: https://docs.microsoft.com/en-us/sql/connect/ado-net/enable-eventsource-tracing?view=sql-server-ver16#use-perfview-to-collect-trace-log
 * This is also the trace name used in the examples below.
