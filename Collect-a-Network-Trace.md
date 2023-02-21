@@ -76,6 +76,8 @@ del .\deleteme.etl
 rename .\deleteme.cab network_settings.cab
 ```
 
+[Additional NETSH and LOGMAN command ideas](https://github.com/microsoft/CSS_SQL_Networking_Tools/wiki/Cookbook-Scripts#chained-netsh-scripts)
+
 ### Sample NMCAP Commands
 Note: NMCAP gets installed with NETMON.  
 Note: NMCAP must be run from an Admin command prompt.
