@@ -89,7 +89,7 @@ Example of what you might see in the packet HEX data for a good login:
 ```
 
 ### Commands
-Commands are sent as either a TDS:SQLBatch or a TDS:RPSRequest packet. The former executes plain SQL Statements and the latter executes stored procedures. You may see TCP Continuation packets if the command is lengthy or in the Response packet if more than a few rows are returned.
+Commands are sent as either a TDS:SQLBatch or a TDS:RPCRequest packet. The former executes plain SQL Statements and the latter executes stored procedures. You may see TCP Continuation packets if the command is lengthy or in the Response packet if more than a few rows are returned.
 
 ### TCP 4-Way Closing Handshake
 Microsoft drivers use the 4-way handshake to close connections.  
