@@ -8,11 +8,12 @@ This is a PowerShell script that drives built-in Windows data collectors (LOGMAN
 Download SQL_TRACE.ZIP and extract SQLTrace.ps1 and SQLTrace.ini to a folder of your choice, e.g. C:\MSDATA.  
 Note: It requires an **Administrative PowerShell command-prompt** in order to run. It will not run in CMD.EXE.
 
-Download version [1.0.0091.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0091.0/SQLTrace.zip) and unzip it into a folder, such as C:\MSDATA. New SQLTrace.ini format. See below.
 
-Prior version [1.0.0083.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0083.0/SQLTrace.zip).
 
-Prior version [1.0.0.0066](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/9538367/SQLTrace.zip).
+Download version [1.0.0150.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0150.0/SQLTrace.zip) and unzip it into a folder, such as C:\MSDATA. New SQLTrace.ini format. See below.
+
+Prior version [1.0.0091.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0091.0/SQLTrace.zip).
+
 
 ### Usage
 SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and 64-bit driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). See the **INI Configuration** section below for how to customize the trace.
@@ -91,11 +92,17 @@ BIDProviderList   = System.Data System.Data.SNI
 ##
 
 NETTrace          = Yes      # Controls the overall category of collection
-NETSH             = Yes      # Default for Windows; built-in
-NETMON            = No       # Must be installed separately
-WIRESHARK         = No       # WireShark can see VPN traffic, must be installed separately
-Pktmon            = No       # Windows 2019 and later, Windows 11 and later, Windows 10 builds equivalent to Windows 2019.
+NETSH             = Yes      # Default for Windows; built-in                                                               Supports TruncatePackets, FilterString, TCPEvents
+NETMON            = No       # Must be installed separately                                                                Supports TruncatePackets, FilterString
+WIRESHARK         = No       # WireShark can see VPN traffic, must be installed separately                                 Supports TruncatePackets, FilterString
+Pktmon            = No       # Windows 2019 and later, Windows 11 and later, Windows 10 builds equivalent to Windows 2019. Supports TruncatePackets, FilterString, TCPEvents
 TruncatePackets   = No       # Whether to capture full packet payload or just the beginning portion
+TCPEvents         = No       # For NETSH: collect TCPIP and Winsock AFD events
+
+# FilterString      = IPv4.Address=10.10.10.10 Ethernet.Type=IPv4             # NETSH    filter string example; no port filtering; only a single = used in comparisons; For help: netsh trace show CaptureFilterHelp
+# FilterString      = ipv4.address==10.10.10.10 and tcp.port==1433            # NETMON   filter string example; double == used in comparisons
+# FilterString      = -f "host 10.10.10.10 and port 1433"                     # WIRSHARK filter string example; no = signs; for help run Wireshark | Capture | Capture Filters ... menu
+# FilterString      = –t tcp –i 10.10.10.10 –p 1433                           # PKTMON   filter string example; not expression-based; spaces separate multiple values for IP addresses and ports
 ```
 
 * NETTrace controls the overall section.
@@ -103,7 +110,9 @@ TruncatePackets   = No       # Whether to capture full packet payload or just th
 * Pktmon is not currently implemented.
 * NETMON and/or WireShark must be installed separately in order to be used.
 * Selecting more than one network trace provider is allowed, but not recommended because of performance and storage issues.
-* The TruncatePackets setting causes the network trace to only capture the beginning ~ 200 bytes of each packet to conserve disk space during long captures. This applies to NETMON.
+* The TruncatePackets setting causes the network trace to only capture the beginning ~ 200 bytes of each packet to conserve disk space during long captures. This applies to all network providers.
+* TCPEvents controls whether additional TCP events are captured with NETSH or PKTMON go give insight into internal stack and firewall issues.
+* FilterString allows you to filter while capturing. Each provider has a different format for the string and other limitations, e.g. NETSH does not allow filtering on port numbers. Copy from the examples (minus the # symbol) and change the values that you want to enable filtering during the packet capture.
 
 ```
 ################## AUTH TRACE #############
@@ -127,16 +136,22 @@ LSA            = Yes    # Local security authority logs
 ## Other Collection Settings
 ##
 
+FlushTickets      = No     # Are we going to flush Kerberos tickets; not needed for pure network issues; may take a while
 EventViewer       = Yes    # Application, System, and Security event logs
 SQLErrorLog       = Yes
 SQLXEventLog      = No
-DeleteOldFiles    = No     # Only keep the last 30 minutes of trace files - this affects all chained collectors
+DeleteOldFiles    = No     # Only keep the last so many minutes and number of trace files - this affects all chained collectors
+MinFiles          = 20     # Only delete files beyond this limit that are more than MinMinutes old
+MinMinutes        = 60     # Only delete files older than this number of minutes (LastWriteTime) has elapsed
 ```
 
+* The FlushTickets setting controls whether Kerberos tickets get flushed. This can add up to a minute of start-up time and is not required for plain network errors.
 * The EventViewer setting collects the last 24 hours of various event logs.
 * The SQLErorLog setting collects the SQL Server ERRORLOG files.
 * The SQLXEventLog setting collects the SQL Server XEvent files. Off by default.
-* The DeleteOldfiles setting deletes BID Trace and NETSH/NETMON chained files older than 30 minutes to conserve disk space.
+* The DeleteOldfiles setting deletes old chained files based on the settings below. This is to conserve disk space if the computer is low on free space. You need to terminate the capture in a timely manner to prevent losing data. You may want to adjust the cut-off numbers depending on how fast your traces increase and how much free disk space you have.
+* The MinFiles setting prevents deleting old files until we reach this threshold, i.e. once we have 21 or more files.
+* The MinMinutes setting prevents deleting files that have been updated less than 60 minutes ago.
 
 ### Disclaimers
 
