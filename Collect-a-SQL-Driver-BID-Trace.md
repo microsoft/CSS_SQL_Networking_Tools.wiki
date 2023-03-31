@@ -298,12 +298,12 @@ Edit the file and add entries as the example shows below:
 ["ODBC Driver 17 for SQL Server"]
 BIDTrace=yes
 BIDTraceFile=/home/myappuser/bidtrace.log
-BIDTraceFileSize=100240
+BIDTraceFileSize=10240000
 ```
 
 Note: this is a different location than where you would enable ODBC tracing, which goes in the [ODBC] section. Make sure ODBC tracing is turned off.
 
-The output file is a text file rather than an ETL file.
+The output file is a text file rather than an ETL file. The BIDTRaceFileSize is in bytes (10MB).
 
 Remove the trace settings from the odbcinst.ini file when you are finished tracing. Restart your application
 
