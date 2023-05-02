@@ -16,8 +16,7 @@ Prior version [1.0.0091.0](https://github.com/microsoft/CSS_SQL_Networking_Tools
 
 
 ### Running SQLTrace on PowerShell 7
-SQLTrace is written for PowerShell 3-5 and uses the Windows-specific Write-EventLog command that is not available in PowerShell 7.  
-To run from a PowerShell 7 Administrator command-prompt, first launch the PowerShell 5.0 command prompt and check the version:
+SQLTrace is written for PowerShell 3-5 and uses the Windows-specific Write-EventLog command that is not available in PowerShell 7. To run from a PowerShell 7 Administrator command-prompt, first launch the PowerShell 5.0 command prompt and check the version:
 
 ```
 powershell -version 5.0
