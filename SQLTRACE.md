@@ -15,6 +15,16 @@ Download version [1.0.0150.0](https://github.com/microsoft/CSS_SQL_Networking_To
 Prior version [1.0.0091.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0091.0/SQLTrace.zip).
 
 
+### Running SQLTrace on PowerShell 7
+SQLTrace is written for PowerShell 3-5 and uses the Windows-specific Write-EventLog command that is not available in PowerShell 7.  
+To run from a PowerShell 7 Administrator command-prompt, first launch the PowerShell 5.0 command prompt and check the version:
+
+```
+powershell -version 5.0
+$PSVersionTable.PSVersion
+```
+
+
 ### Usage
 SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and 64-bit driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). See the **INI Configuration** section below for how to customize the trace.
 
