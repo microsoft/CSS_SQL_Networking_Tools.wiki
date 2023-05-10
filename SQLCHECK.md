@@ -20,12 +20,12 @@ Download version [1.0.1285.0](https://github.com/microsoft/CSS_SQL_Networking_To
 ### Disclaimers
 
 Note: This tool reads local system settings; it does not make any changes.  
-Note: This tool does not save the report anywhere. You must redirect the output to a file.  
 Note: This tool does not communicate with any external systems.  
 Note: This tool does not make a connection to SQL Server, IIS, or other application services.  
+Note: This tool saves the report in the same folder as the application.  
 Note: This tool **DOES** make some LDAP queries regarding service account properties and to determine related domains that may be used in a cross-domain database connection.
 
-For best results, run this tool on the SQL Server and on the client machine.
+For best results, run this tool on the SQL Server and on the client machine. If using a web-based app, please run on the web server, as well.
 
 ### Reports
 
