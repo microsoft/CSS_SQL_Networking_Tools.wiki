@@ -20,4 +20,6 @@ Frame Time Offset Source IP   Dest IP     Description
 The SYN packet is met with an ACK+RESET packet.  
 This can happen multiple times in a row when the server is flooded with new connection requests.
 
-Sometimes this can be alleviated in a client application, such as a web server, by enabling connection pooling to reduce the number of new connection requests to the server.
+Sometimes this can be alleviated in a client application, such as a web server, by enabling connection pooling to reduce the number of new connection requests to the server. A performance evaluation of the SQL Server would also be warranted.
+
+However, if you can find no successful connections to this address and port, it means that you may have the wrong server or that SQL Server is listening on a different port than you were expecting. This is not likely a firewall issue since the SYN packet is typically dropped silently and there is no response at all.
