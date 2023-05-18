@@ -114,9 +114,10 @@ TCPEvents         = No       # For NETSH: collect TCPIP and Winsock AFD events
 
 * NETTrace controls the overall section.
 * Specific network trace providers can be enabled on the following lines. We recommend NETSH except for special circumstances.
-* Pktmon is not currently implemented.
+* Pktmon is only available on Window 2019 and later and equivalent versions of Windows 10 and 11.
 * NETMON and/or WireShark must be installed separately in order to be used.
 * Selecting more than one network trace provider is allowed, but not recommended because of performance and storage issues.
+* Do not save trace data to a network source as that adds to the data collected and may overload the capture.
 * The TruncatePackets setting causes the network trace to only capture the beginning ~ 200 bytes of each packet to conserve disk space during long captures. This applies to all network providers.
 * TCPEvents controls whether additional TCP events are captured with NETSH or PKTMON go give insight into internal stack and firewall issues.
 * FilterString allows you to filter while capturing. Each provider has a different format for the string and other limitations, e.g. NETSH does not allow filtering on port numbers. Copy from the examples (minus the # symbol) and change the values that you want to enable filtering during the packet capture.
@@ -143,7 +144,7 @@ LSA            = Yes    # Local security authority logs
 ## Other Collection Settings
 ##
 
-FlushTickets      = No     # Are we going to flush Kerberos tickets; not needed for pure network issues; may take a while
+FlushTickets      = No     # Are we going to flush Kerberos tickets; not needed for pure network issues
 EventViewer       = Yes    # Application, System, and Security event logs
 SQLErrorLog       = Yes
 SQLXEventLog      = No
@@ -152,8 +153,8 @@ MinFiles          = 20     # Only delete files beyond this limit that are more t
 MinMinutes        = 60     # Only delete files older than this number of minutes (LastWriteTime) has elapsed
 ```
 
-* The FlushTickets setting controls whether Kerberos tickets get flushed. This can add up to a minute of start-up time and is not required for plain network errors.
-* The EventViewer setting collects the last 24 hours of various event logs.
+* The FlushTickets setting controls whether Kerberos tickets get flushed. This can add up to a minute or two of start-up time and is not required for plain network errors.
+* The EventViewer setting collects the last 24 hours of various event logs. This can add a minute or two of shut-down time.
 * The SQLErorLog setting collects the SQL Server ERRORLOG files.
 * The SQLXEventLog setting collects the SQL Server XEvent files. Off by default.
 * The DeleteOldfiles setting deletes old chained files based on the settings below. This is to conserve disk space if the computer is low on free space. You need to terminate the capture in a timely manner to prevent losing data. You may want to adjust the cut-off numbers depending on how fast your traces increase and how much free disk space you have.
