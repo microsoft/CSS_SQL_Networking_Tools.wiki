@@ -2,7 +2,7 @@
 
 When the server binds to a port, the TCP layer sets aside a buffer to hold incoming connection requests and queue them for the server to handle. In Windows 2000 and 2003, this was controlled by the WinSockListenBacklog registry key. On newer versions of Windows there is not a setting to adjust this.
 
-Once the buffer is full, new connection requests are rejected immediately.
+Once the buffer is full, new connection requests are rejected immediately, but it is typically 200.
 
 ```
 Frame Time Offset Source IP   Dest IP     Description
