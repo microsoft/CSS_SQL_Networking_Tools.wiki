@@ -15,7 +15,7 @@ e.g. SQLCheck.SQLPROD01.20221212150526.txt
 This is a C# application that requires the full .NET 4x framework on Windows.  
 Download SQL_CHECK.ZIP and extract SQLCHECK.EXE to a folder of your choice, e.g. C:\TOOLS. It is ready to use.  
 
-Download version [1.0.1309.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1309.0/SQL_CHECK.zip)
+Download version [1.0.1310.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/12254196/SQL_CHECK.zip)
 
 ### Disclaimers
 
