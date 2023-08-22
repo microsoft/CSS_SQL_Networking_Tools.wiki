@@ -125,6 +125,7 @@ Many of the reports will contain a packet visualization of either the first 20 o
 | SQL closes the connection first | `>S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A` Server ACK+FIN comes before the client's one. |
 | Login progress | `>S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A`    Diffie-Hellman stopping point; Server ACK+FIN after the Key Exchange. |
 | Unknown reset connection | `>BAT <DATA >BAT <DATA >A >BAT <DATA >A >AR`     Maybe a 3rd-party client that closes using >AR instead of >AF, especially if all the connections end this way without Keep-Alive packets or retransmit packets. |
+| Reset after Zero Window | `>A >A >ZW <ZWP >ZW <ZWP <ZWP <ZWP <ZWP <AR`    Client issues Zero Window because the receive buffer is full and the Server probes the client to see if it is consuming data. If not, the connection is reset. |
 
 Legend:
 * `>` packet from the client
