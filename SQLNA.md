@@ -96,6 +96,7 @@ The .log file lists a rich set of data points:
 * Optional, off by default: Statistics about all successful connections that execute queries.
 * All SQL conversations that end with a reset connection, along with statistics.
 * All SQL conversations where the SQL Server closes the connection with an ACK+FIN packet before the client does.
+* All SQL Conversations where there is one or more Zero Windows packet.
 * All TCP conversations that are SYN failures, probe connections, or otherwise do not contain any packets with a payload.
 * All SQL conversations that do not complete a login, or where the LoginAck comes after the connection was closed.
 * All connections to the DC that are not responded to.
@@ -134,6 +135,7 @@ Legend:
 * `SmpA, SmpS, SmpF` – MARS flow control packets
 * `RET` - retransmitted packet
 * `KA` - idle connection Keep-Alive packet
+* `ZW ZWP` - Zero Window packet and Zero Window Probe packet
 
 ## Reports In-Depth
 
