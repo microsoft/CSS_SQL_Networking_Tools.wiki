@@ -52,6 +52,7 @@ SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/
   - PKTMON
   - Windows Firewall Packet Capture (WPF)
   - Linux Cooked Capture
+  - WireShark loopback Capture
 
 #### Supported protocols:
   - IPV4
