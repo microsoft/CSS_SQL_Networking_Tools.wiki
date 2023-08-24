@@ -73,7 +73,7 @@ Note: SQL Network Analyzer **only analyzes TCP traffic**, not Named Pipes or Sha
 
 ### Installation
 
-1. Download version [1.5.2118.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.5.2118.0/SQLNA.zip)
+1. Download version [1.5.2129.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.5.2129.0/SQLNA.zip)
 1. Extract (unzip) to a folder of your choice. It is ready to use.  
 
 ### Software Requirements
