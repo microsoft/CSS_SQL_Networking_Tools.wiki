@@ -70,7 +70,7 @@ SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/
   - DNS
 
 
-Note: SQL Network Analyzer **only analyzes TCP traffic**, not Named Pipes or Shared Memory. The client and server need to be on different machines for conversations to show in the network trace.
+Note: SQL Network Analyzer **only analyzes TCP traffic**, not Named Pipes or Shared Memory. The client and server need to be on different machines for conversations to show in the network trace or use WireShark loopback tracing.
 
 ### Installation
 
