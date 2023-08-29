@@ -32,7 +32,7 @@ SQLBENCH.EXE [-n timestorun] [-cpu] [[-file "folderpath"]...] [[-sql "connection
     -output the output path where various output files are written (MathTests.csv, Database.csv, File.csv). The path must already exist.
 
 ## Installation
-1. Download [SQL_BENCH.ZIP v1.0.239.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/7333148/SQL_BENCH.zip) 
+1. Download [SQL_BENCH.ZIP v1.0.240.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.240.0/SQLBench.zip) 
 1. Extract SQLBENCH.EXE to a folder of your choice. It is ready to use.  
 
 ## Software requirements
