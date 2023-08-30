@@ -49,7 +49,6 @@ This report lists information about the local computer system, such as:
 * Computer role and whether it is part of a domain
 * Information on the current domain
 * Related domains and trusts and whether Selective Authentication is in use
-* Are there any DNS aliases for this computer
 * Are the Program Files or Common Files folders located on a drive other than C:
 * Is there any low disk condition
 * Filter drivers and network mini drivers.
