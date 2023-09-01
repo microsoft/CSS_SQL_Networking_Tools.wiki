@@ -23,7 +23,7 @@ $PSVersionTable.PSVersion
 ```
 
 ### Usage
-SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and 64-bit driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). See the **INI Configuration** section below for how to customize the trace.
+SQLTrace is driven by settings in the SQLTrace.ini file. The downloaded INI file is configured to capture a network trace using NETSH, Auth traces, and driver traces for Windows Full Framework .NET drivers for SQL Server (System.Data.SqlClient). See the **INI Configuration** section below for how to customize the trace.
 
 ```
    .\SQLTrace.ps1 -Help
@@ -61,7 +61,7 @@ SQLTrace is driven by settings in the SQLTrace.ini file. It collects the followi
 * NETSTAT at the start and end of the trace.
 * TASKLIST at the start and end of the trace.
 * NETSH / LOGMAN network capture.
-* Driver traces for 64-bit and 32-bit .NET apps using System.Data.SqlClient, such as SQL Server Management Studio (SSMS).
+* Driver traces for 64-bit and 32-bit .NET apps using System.Data.SqlClient, such as SQL Server Management Studio (SSMS) up through version 18.
 * Auth traces, including Kerberos, LSA, SSL, NTLM.
 * Windows Event logs for the last 24 hours, including Application, Security, System, CAPI2, and Kerberos.
 * SQL Server ERRORLOG files.
@@ -100,27 +100,30 @@ BIDProviderList   = System.Data System.Data.SNI
 
 NETTrace          = Yes      # Controls the overall category of collection
 NETSH             = Yes      # Default for Windows; built-in                                                               Supports TruncatePackets, FilterString, TCPEvents
+PSNETCAPTURE      = No       # PowerShell New-NetEvent NDIS capture; built-in                                              Supports TruncatePackets, FilterString, TCPEvents
 NETMON            = No       # Must be installed separately                                                                Supports TruncatePackets, FilterString
 WIRESHARK         = No       # WireShark can see VPN traffic, must be installed separately                                 Supports TruncatePackets, FilterString
 Pktmon            = No       # Windows 2019 and later, Windows 11 and later, Windows 10 builds equivalent to Windows 2019. Supports TruncatePackets, FilterString, TCPEvents
 TruncatePackets   = No       # Whether to capture full packet payload or just the beginning portion
-TCPEvents         = No       # For NETSH: collect TCPIP and Winsock AFD events
+TCPEvents         = NO       # For NETSH, PSNETCAPTURE, PkyMon: collect TCPIP, Winsock AFD, Firewall, and DNS events
 
-# FilterString      = IPv4.Address=10.10.10.10 Ethernet.Type=IPv4             # NETSH    filter string example; no port filtering; only a single = used in comparisons; For help: netsh trace show CaptureFilterHelp
-# FilterString      = ipv4.address==10.10.10.10 and tcp.port==1433            # NETMON   filter string example; double == used in comparisons
-# FilterString      = -f "host 10.10.10.10 and port 1433"                     # WIRSHARK filter string example; no = signs; for help run Wireshark | Capture | Capture Filters ... menu
-# FilterString      = –t tcp –i 10.10.10.10 –p 1433                           # PKTMON   filter string example; not expression-based; spaces separate multiple values for IP addresses and ports
+# FilterString      = IPv4.Address=10.10.10.10 Ethernet.Type=IPv4                    # NETSH        filter string example; no port filtering; single = used in comparisons; For help: netsh trace show CaptureFilterHelp
+# FilterString      = -EtherType 0x0800 -IPAddresses 10.10.10.10 -IpProtocols 6,17   # PSNETCAPTURE filter string example; 0x800 = IPV4, 0x86DD = IPV6, 6 = TCP, 17 = UDP - omit to not filter on a particular item
+# FilterString      = ipv4.address==10.10.10.10 and tcp.port==1433                   # NETMON       filter string example; double == used in comparisons
+# FilterString      = -f "host 10.10.10.10 and port 1433"                            # WIRSHARK     filter string example; not expression-based; for help run Wireshark | Capture | Capture Filters ... menu
+# FilterString      = -t tcp -i 10.10.10.10 -p 1433                                  # PKTMON       filter string example; not expression-based; spaces separate multiple values for IP addresses and ports
 ```
 
 * NETTrace controls the overall section.
 * Specific network trace providers can be enabled on the following lines. We recommend NETSH except for special circumstances.
+* PSNETCAPTURE captures NDIS traffic using the NetEventSession PowerShell module.
 * Pktmon is only available on Window 2019 and later and equivalent versions of Windows 10 and 11.
 * NETMON and/or WireShark must be installed separately in order to be used.
-* Selecting more than one network trace provider is allowed, but not recommended because of performance and storage issues.
-* Do not save trace data to a network source as that adds to the data collected and may overload the capture.
+* Selecting more than one network trace provider is allowed, but not recommended because of performance and storage issues or other unexpected issues.
+* Do not save trace data to a network share as that adds to the data collected and may overload the capture.
 * The TruncatePackets setting causes the network trace to only capture the beginning ~ 200 bytes of each packet to conserve disk space during long captures. This applies to all network providers.
-* TCPEvents controls whether additional TCP events are captured with NETSH or PKTMON go give insight into internal stack and firewall issues.
-* FilterString allows you to filter while capturing. Each provider has a different format for the string and other limitations, e.g. NETSH does not allow filtering on port numbers. Copy from the examples (minus the # symbol) and change the values that you want to enable filtering during the packet capture.
+* TCPEvents controls whether additional TCP events are captured with NETSH, PSNETCAPTURE, or PKTMON go give insight into internal stack and firewall issues.
+* FilterString allows you to filter while capturing. Each provider has a different format for the string and other limitations, e.g. NETSH and PSNETEVENT do not allow filtering on port numbers. Copy from the examples (minus the # symbol) and change the values that you want to enable filtering during the packet capture. Omit parameters that you are not interested in.
 
 ```
 ################## AUTH TRACE #############
@@ -146,9 +149,9 @@ LSA            = Yes    # Local security authority logs
 
 FlushTickets      = No     # Are we going to flush Kerberos tickets; not needed for pure network issues
 EventViewer       = Yes    # Application, System, and Security event logs
-SQLErrorLog       = Yes
-SQLXEventLog      = No
-DeleteOldFiles    = No     # Only keep the last so many minutes and number of trace files - this affects all chained collectors
+SQLErrorLog       = Yes    # All ERRORLOG.* files for all SQL instances on the machine.
+SQLXEventLog      = No     # All *.XEL XEvent logs for all SQL instances on the machine. This can be very large.
+DeleteOldFiles    = No     # Only keep the last so many minutes and number of trace files - this affects collectors and is a minimum amount.
 MinFiles          = 20     # Only delete files beyond this limit that are more than MinMinutes old
 MinMinutes        = 60     # Only delete files older than this number of minutes (LastWriteTime) has elapsed
 ```
@@ -157,7 +160,7 @@ MinMinutes        = 60     # Only delete files older than this number of minutes
 * The EventViewer setting collects the last 24 hours of various event logs. This can add a minute or two of shut-down time.
 * The SQLErorLog setting collects the SQL Server ERRORLOG files.
 * The SQLXEventLog setting collects the SQL Server XEvent files. Off by default.
-* The DeleteOldfiles setting deletes old chained files based on the settings below. This is to conserve disk space if the computer is low on free space. You need to terminate the capture in a timely manner to prevent losing data. You may want to adjust the cut-off numbers depending on how fast your traces increase and how much free disk space you have.
+* The DeleteOldfiles setting deletes old chained files based on the settings below. This is to conserve disk space if the computer is low on free space. You need to terminate the capture in a timely manner to prevent losing data. You may want to adjust the cut-off numbers depending on how fast your traces increase and how much free disk space you have. The evaluation is done every 5 minutes, files may grow between evaluations.
 * The MinFiles setting prevents deleting old files until we reach this threshold, i.e. once we have 21 or more files.
 * The MinMinutes setting prevents deleting files that have been updated less than 60 minutes ago.
 
