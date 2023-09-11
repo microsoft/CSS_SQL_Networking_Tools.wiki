@@ -98,11 +98,11 @@ The client terminates the connection.
 
 # Explanation
 
-When the client requests data encryption (Encrypt=yes or Use Encryption for Data=True) or the server requires data encryption (Force Encryption=Yes), then the client driver will try to validate the server certificate.
+When the client requests data encryption (Encrypt=yes or Use Encryption for Data=True) or the server requires data encryption (Force Encryption=Yes for newer drivers only), then the client driver will try to validate the server certificate.
 
 Note: If encryption is not requested, then the Login packet is still encrypted but the certificate is not validated.
 
-In order to validate the server certificate, the client's computer (CA) certificate store must contain a copy of the server certificate or a trusted root certificate or a trusted intermediate certificate. When you buy a certificate from a 3rd-party certificate authority, Windows usually comes preinstalled with the root certificate and you normally don't have to do anything.
+In order to validate the server certificate, the client's computer (CA) certificate store must contain a copy of the server certificate or a trusted root certificate or a trusted intermediate certificate. When you buy a certificate from a 3rd-party certificate authority, Windows usually comes preinstalled with the root certificate and you don't have to do anything.
 
 If your company has a certificate authority, then you need to push out the root or intermediate certificates via a Group Policy or add them manually.
 
