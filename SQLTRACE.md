@@ -96,6 +96,7 @@ BIDProviderList   = System.Data System.Data.SNI
 * This section is turned on or off by the BIDTrace=Yes|No line.
 * 32-bit apps can be traced via the BIDWOW line. No=64-bit, Only=32-bit, Both=32-bit and 64-bit.
 * What specific drivers are traced is controlled by the BIDProviderList. This is space delimited. There are 5 versions of this line - four are commented out, and **only one** can be active at a time. You can customize or combine the lines to include only the providers you want, mixing and matching from multiple lists, or create an additional line with your own provider list. If you are unsure of the driver being used, use the "Combined Drivers" list.
+* BID Traces also capture Name Resolution/DNS events as these are often a cause for a slow connection or timeout or of a network connection that "appears" to terminate early.
 
 ```
 ################## NETWORK TRACE ##########
