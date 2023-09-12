@@ -9,9 +9,9 @@ Download SQL_TRACE.ZIP and extract SQLTrace.ps1 and SQLTrace.ini to a folder of 
 Note: It requires an **Administrative PowerShell command-prompt** in order to run. It will not run in CMD.EXE.
 
 
-Download version [1.0.0197.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0197.0/SQLTrace.zip) and unzip it into a folder, such as C:\MSDATA.
+Download version [1.0.0198.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0198.0/SQLTrace.zip) and unzip it into a folder, such as C:\MSDATA.
 
-Prior version [1.0.0183.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/11887655/SQLTrace.zip).
+Prior version [1.0.0197.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0197.0/SQLTrace.zip).
 
 
 ### Running SQLTrace on PowerShell 7
@@ -85,6 +85,12 @@ BIDProviderList   = System.Data System.Data.SNI
 
 # BIDProviderList   = OLEDB SQLOLEDB DBNETLIB SQLNCLI11 MSOLEDBSQL MSOLEDBSQL19               # These are the currently supported OLE DB Providers
 # BIDProviderList   = ODBC SQLSRV32 DBNETLIB MSODBCSQL11 MSODBCSQL13 MSODBCSQL17 MSODBCSQL18  # These are the currently supported ODBC Drivers
+
+# Combined drivers
+# BIDProviderList   = System.Data System.Data.SNI System.Data.OracleClient OLEDB MSDASQL SQLOLEDB DBNETLIB SQLNCLI SQLNCLI10 SQLNCLI11 MSOLEDBSQL MSOLEDBSQL19 ODBC SQLSRV32 MSODBCSQL11 MSODBCSQL13 MSODBCSQL17 MSODBCSQL18
+
+# All BID trace points - not SQL Server BID Tracing - use XEvent tracing
+# BIDProviderList   = System.Data System.Data.SNI System.Data.OracleClient OLEDB SQLOLEDB DBNETLIB SQLNCLI SQLNCLI10 SQLNCLI11 MSOLEDBSQL MSOLEDBSQL19 ODBC SQLSRV32 MSODBCSQL11 MSODBCSQL13 MSODBCSQL17 MSODBCSQL18 MSDADIAG ADODB ADOMD BCP BCP10 MSADCE MSADCF MSADCO MSADDS MSADOX MSDAORA MSDAPRST MSDAREM MSDART MSDATL3 ODBCBCP RowsetHelper SQLBROWSER System.Data.Entity SQLJDBC_XA
 ```
 
 * This section is turned on or off by the BIDTrace=Yes|No line.
