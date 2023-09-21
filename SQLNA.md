@@ -2,6 +2,11 @@
 
 SQL Network Analyzer (SQLNA) is a command-line tool that will read a network packet capture file or a series of chained files and produce a report highlighting potential areas of interest.
 
+### Installation
+
+1. Download version [1.5.2143.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.5.2143.0/SQLNA.zip)
+1. Extract (unzip) to a folder of your choice. It is ready to use.  
+
 ### Usage
 ```
 SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/filterFmt NETMON | WireShark | Auto]
@@ -71,11 +76,6 @@ SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/
 
 
 Note: SQL Network Analyzer **only analyzes TCP traffic**, not Named Pipes or Shared Memory. The client and server need to be on different machines for conversations to show in the network trace or use WireShark loopback tracing.
-
-### Installation
-
-1. Download version [1.5.2143.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.5.2143.0/SQLNA.zip)
-1. Extract (unzip) to a folder of your choice. It is ready to use.  
 
 ### Software Requirements
 
