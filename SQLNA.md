@@ -7,6 +7,14 @@ SQL Network Analyzer (SQLNA) is a command-line tool that will read a network pac
 1. Download version [1.5.2143.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.5.2143.0/SQLNA.zip)
 1. Extract (unzip) to a folder of your choice. It is ready to use.  
 
+### Software Requirements
+
+This is a C# application and requires the full .NET 4.x framework on Windows. .NET 4.7+ is recommended.
+
+### Graphical Command Builder
+
+[[SQL Server Network Analyzer UI|SQLNAUI]] provides a graphical interface to select files for parsing and setting options. SQLNAUI.EXE must reside in the same folder as SQLNA.EXE. It will build the command-line and execute SQLNA.EXE from the GUI interface.
+
 ### Usage
 ```
 SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/filterFmt NETMON | WireShark | Auto]
@@ -76,15 +84,6 @@ SQLNA captureFile [/output outputFile] [[/sql ipaddress,port]...] [/listConv] [/
 
 
 Note: SQL Network Analyzer **only analyzes TCP traffic**, not Named Pipes or Shared Memory. The client and server need to be on different machines for conversations to show in the network trace or use WireShark loopback tracing.
-
-### Software Requirements
-
-This is a C# application and requires the full .NET 4.x framework on Windows. .NET 4.7+ is recommended.
-
-### Graphical Command Builder
-
-[[SQL Server Network Analyzer UI|SQLNAUI]] provides a graphical interface to select files for parsing and setting options. SQLNAUI.EXE must reside in the same folder as SQLNA.EXE. It will build the command-line and execute SQLNA.EXE from the GUI interface.
-
 
 ### Reports
 
