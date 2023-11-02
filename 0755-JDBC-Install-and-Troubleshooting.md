@@ -91,7 +91,7 @@ or
 ```
  Set Path=%Path%;C:\sqljdbc_12.4.1.0_enu\sqljdbc_12.4\enu\auth\x86\mssql-jdbc_auth-12.4.1.x64.dll
 ```
-You have to create a Jaas.conf file. This file does not come with the driver by default and does not get installed with Java. You will also need to tell the environment where to file this file. You can do this by either modifying the Java.Security File or adding the file via parameter when you load your environment or appliciation.
+You also have to create a Jaas.conf file. This file does not come with the driver by default and does not get installed with Java. You will also need to tell the environment where to file this file. You can do this by either modifying the Java.Security File or adding the file via parameter when you load your environment or application.
 
 In the Java.Security file you will need to modify the following line
 ```
@@ -135,7 +135,7 @@ import java.sql.Statement;
 public class JDBC_native {
     public static void main(String[] args) {
 
-        // Create a variable for the connection string. Base the connection string on the previous exampled supplied in the above documentation.
+        // Create a variable for the connection string. Base the connection string on the previous examples supplied in the above documentation.
         String connectionUrl = "jdbc:sqlserver://ServerName:Port;user=SQLAuthAccount;password=SomePassword;trustServerCertificate=true;";
 
         try (Connection con = DriverManager.getConnection(connectionUrl); Statement stmt = con.createStatement();) 
