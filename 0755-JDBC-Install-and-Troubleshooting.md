@@ -57,7 +57,7 @@ String connectionUrl
 ="jdbc:sqlserver://ServerName:Port;user=myADAuthAccount;password=myPassword;Domain=mydomain;trustServerCertificate=true;javaAuthentication=JavaKerberos";
 ```
 
-## Integrated JDBC connection
+## Integrated NTLM connection
 
 #### Additional requirements
 The client machine _MUST_ be on a windows domain.
@@ -75,7 +75,7 @@ Connection String
 String connectionUrl
 ="jdbc:sqlserver://ServerName:Port;integratedSecurity=true;Domain=mydomain;trustServerCertificate=true;javaAuthentication=NTLM";
 ```
-### Kerberos connections
+## Integrated Kerberos connections
 
 #### Prerequisites
 
