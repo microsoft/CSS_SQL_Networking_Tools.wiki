@@ -154,3 +154,5 @@ public class ConnectURL {
   }
 }
 ```
+
+## JDBC Driver Tracing
