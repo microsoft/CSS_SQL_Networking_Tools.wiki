@@ -124,6 +124,7 @@ String connectionUrl
 
 
 #### Sample Code
+create a file called ConnectURL.java or use the ConnectURL.java from the sampled suppled with the driver.
 ```
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -132,7 +133,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 
-public class JDBC_native {
+public class ConnectURL {
     public static void main(String[] args) {
 
         // Create a variable for the connection string. Base the connection string on the previous examples supplied in the above documentation.
