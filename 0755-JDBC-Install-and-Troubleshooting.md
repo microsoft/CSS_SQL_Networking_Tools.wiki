@@ -91,7 +91,7 @@ or
 ```
  Set Path=%Path%;C:\sqljdbc_12.4.1.0_enu\sqljdbc_12.4\enu\auth\x86\mssql-jdbc_auth-12.4.1.x64.dll
 ```
-You also have to create a Jaas.conf file. This file does not come with the driver by default and does not get installed with Java. You will also need to tell the environment where to file this file. You can do this by either modifying the Java.Security File or adding the file via parameter when you load your environment or application.
+You also have to create a Jaas.conf file. This file does not come with the driver by default and does not get installed with Java. You will also need to tell the environment where to find this file. You can do this by either modifying the Java.Security File or adding the file via parameter when you load your environment or application.
 
 In the Java.Security file you will need to modify the following line
 ```
