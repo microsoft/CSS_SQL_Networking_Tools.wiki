@@ -161,4 +161,4 @@ public class ConnectURL {
 }
 ```
 
-## JDBC Driver Tracing
+## [JDBC Driver Tracing](https://learn.microsoft.com/en-us/sql/connect/jdbc/tracing-driver-operation?view=sql-server-ver16)
