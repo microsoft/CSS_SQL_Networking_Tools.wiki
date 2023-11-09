@@ -62,12 +62,14 @@ String connectionUrl
 The client machine _MUST_ be on a windows domain.
 
 mssql-jdbc_auth-<version>-<arch>.dll file must be in the [PATH](https://learn.microsoft.com/en-us/sql/connect/jdbc/building-the-connection-url?view=sql-server-ver16#Connectingintegrated).  You can either modify and add the path or copy the file into an already established path.
+
+64Bit DLL
 ```
 Set Path=%Path%;C:\sqljdbc_12.4.1.0_enu\sqljdbc_12.4\enu\auth\x64\mssql-jdbc_auth-12.4.1.x64.dll
 ```
-or
+32Bit DLL
 ```
- Set Path=%Path%;C:\sqljdbc_12.4.1.0_enu\sqljdbc_12.4\enu\auth\x86\mssql-jdbc_auth-12.4.1.x64.dll
+ Set Path=%Path%;C:\sqljdbc_12.4.1.0_enu\sqljdbc_12.4\enu\auth\x86\mssql-jdbc_auth-12.4.1.x86.dll
 ```
 Connection String
 ```
@@ -83,14 +85,18 @@ String connectionUrl
 * Must have KLIST installed and configured (Linux OS)
 
 mssql-jdbc_auth-<version>-<arch>.dll file must be in the [PATH](https://learn.microsoft.com/en-us/sql/connect/jdbc/building-the-connection-url?view=sql-server-ver16#Connectingintegrated).  You can either modify and add the path or copy the file into an already established path.
+
+64Bit DLL
 ```
 Set Path=%Path%;C:\sqljdbc_12.4.1.0_enu\sqljdbc_12.4\enu\auth\x64\mssql-jdbc_auth-12.4.1.x64.dll
 ```
-or
+32Bit DLL
 ```
- Set Path=%Path%;C:\sqljdbc_12.4.1.0_enu\sqljdbc_12.4\enu\auth\x86\mssql-jdbc_auth-12.4.1.x64.dll
+ Set Path=%Path%;C:\sqljdbc_12.4.1.0_enu\sqljdbc_12.4\enu\auth\x86\mssql-jdbc_auth-12.4.1.x86.dll
 ```
 You also have to create a Jaas.conf file. This file does not come with the driver by default and does not get installed with Java. You will also need to tell the environment where to find this file. You can do this by either modifying the Java.Security file or adding the file via parameter when you load your environment or application.
+
+The Jaas.conf files will allow java to use the current context of the logged in user. It will also tell java to use current cached Kerberos tickets.
 
 In the Java.Security file you will need to modify the following line
 ```
