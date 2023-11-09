@@ -328,3 +328,4 @@ java.util.logging.FileHandler.formatter = java.util.logging.SimpleFormatter
 # com.xyz.foo.level = SEVERE
 com.microsoft.sqlserver.jdbc.level=FINEST
 ```
+After you have reproduced the error you will want to revert the changes to stop the logger from creating files. 
