@@ -37,10 +37,8 @@ Create a new System Variable set Variable Name = CLASSPATH and set Variable Valu
 _Command prompt setting is a temporary setting and will be removed when you close the command prompt window_
 _GUI is a permanent setting and will require a reboot_
 
-#SQL AUTH Sample Code
-All JDBC drivers come with sample code in the "\sqljdbc_12.4\enu\samples\" directory.  The one most commonly used will be in the  "\sqljdbc_12.4\enu\samples\connections\ConnectURR.java".
 
-#### Connection String
+#### Connection Strings with passed in credentials
 ```
 String connectionUrl = "jdbc:sqlserver://ServerName:Port;user=mySQLAuthAccount;password=myPassword;trustServerCertificate=true;";
 ```
@@ -123,6 +121,7 @@ String connectionUrl
 ```
 
 #### Sample Code
+All JDBC drivers come with sample code in the "\sqljdbc_12.4\enu\samples\" directory.  The one most commonly used will be in the  "\sqljdbc_12.4\enu\samples\connections\ConnectURR.java".
 create a file called ConnectURL.java or use the ConnectURL.java from the sampled suppled with the driver.
 ```
 import java.sql.Connection;
