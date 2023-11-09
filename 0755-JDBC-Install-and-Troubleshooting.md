@@ -18,14 +18,14 @@ Microsoft CSS will not troubleshoot JDBC connections where there is a 3rd party 
 [12.4](https://techcommunity.microsoft.com/t5/sql-server-blog/jdbc-driver-12-4-for-sql-server-released/ba-p/38899)
 
 ### JDBC Requirements
-[JRE](https://learn.microsoft.com/en-us/sql/connect/jdbc/system-requirements-for-the-jdbc-driver?view=sql-server-ver16) - the JRE version must match the driver with the JRE version specified in the name.  Example mssql-jdbc-9.4.1.jre8.jar requires JRE1.8 and mssql-jdbc-9.4.1.jre11.jar requires JRE11.
+[JRE](https://learn.microsoft.com/en-us/sql/connect/jdbc/system-requirements-for-the-jdbc-driver?view=sql-server-ver16) - The JRE version must match the driver with the JRE version specified in the name.  Example mssql-jdbc-9.4.1.jre8.jar requires JRE1.8 and mssql-jdbc-9.4.1.jre11.jar requires JRE11.
 
 [CLASSPATH](https://learn.microsoft.com/en-us/sql/connect/jdbc/using-the-jdbc-driver?view=sql-server-ver16#setting-the-classpath) - Is a Java environment variable that contains the directory path and binary jar files Java will need to execute the desired application.  This is a requirement to specify what driver and dependencies binary jar files Java will need to run. The very minimum CLASSPATH includes current working directory ".;" and the location of the JDBC driver jar file. 
 
 CLASSPATHs can be defined in either the operating system environment variable or contained in the application environment itself, like Tomcat.  If the CLASSPATH is defined in the application environment the application vender or developer will have to be engaged to ensure proper CLASSPATH configurations are in place. 
 
 ## JDBC configuration
-based off of the latest 12.4 Driver installed in the root of C drive.
+This document is based off of the latest 12.4 Driver installed in the root of C drive.
 
 #### Set the CLASSPATH
 
@@ -38,18 +38,19 @@ _Command prompt setting is a temporary setting and will be removed when you clos
 _GUI is a permanent setting and will require a reboot_
 
 
-#### Connection Strings with passed in credentials
+### Connection Strings with passed in credentials
+#### SQL Authentication
 ```
 String connectionUrl = "jdbc:sqlserver://ServerName:Port;user=mySQLAuthAccount;password=myPassword;trustServerCertificate=true;";
 ```
 
-#### AD Auth without integrated security
+#### Windows AD Auth without integrated security
 ```
 String connectionUrl
 ="jdbc:sqlserver://ServerName:Port;user=myADAuthAccount;password=myPassword;Domain=mydomain;trustServerCertificate=true;javaAuthentication=NTLM";
 ```
 
-#### AD Authentication with Kerberos and without integrated security
+#### Windows AD Authentication with Kerberos and without integrated security
 ```
 String connectionUrl
 ="jdbc:sqlserver://ServerName:Port;user=myADAuthAccount;password=myPassword;Domain=mydomain;trustServerCertificate=true;javaAuthentication=JavaKerberos";
