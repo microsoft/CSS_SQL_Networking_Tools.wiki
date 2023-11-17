@@ -332,5 +332,5 @@ After you have reproduced the error you will want to revert the changes to stop 
 
 Alternately you can create or copy the text above and save it to a file and add it to the startup command when loading the application.
 ```
-java -Djava.util.logging.config.file=c:\PATHto file\logging.properties myapp
+java -Djava.util.logging.config.file=c:\PATH to file\logging.properties myapp
 ```
