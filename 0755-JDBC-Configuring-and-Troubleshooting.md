@@ -47,13 +47,13 @@ String connectionUrl = "jdbc:sqlserver://ServerName:Port;user=mySQLAuthAccount;p
 #### Windows AD Auth without integrated security
 ```
 String connectionUrl
-="jdbc:sqlserver://ServerName:Port;user=myADAuthAccount;password=myPassword;Domain=mydomain;trustServerCertificate=true;javaAuthentication=NTLM";
+="jdbc:sqlserver://ServerName:Port;user=myADAuthAccount;password=myPassword;Domain=mydomain;trustServerCertificate=true;authenticationScheme=NTLM";
 ```
 
 #### Windows AD Authentication with Kerberos and without integrated security
 ```
 String connectionUrl
-="jdbc:sqlserver://ServerName:Port;user=myADAuthAccount;password=myPassword;Domain=mydomain;trustServerCertificate=true;javaAuthentication=JavaKerberos";
+="jdbc:sqlserver://ServerName:Port;user=myADAuthAccount;password=myPassword;Domain=mydomain;trustServerCertificate=true;authenticationScheme=JavaKerberos";
 ```
 
 ## Integrated NTLM connection
@@ -124,7 +124,7 @@ useTicketCache=true;
 Connection String
 ```
 String connectionUrl
-="jdbc:sqlserver://ServerName:Port;integratedSecurity=true;Domain=mydomain;trustServerCertificate=true;javaAuthentication=JavaKerberos;";
+="jdbc:sqlserver://ServerName:Port;integratedSecurity=true;Domain=mydomain;trustServerCertificate=true;authenticationScheme=JavaKerberos;";
 ```
 
 #### Sample Code
