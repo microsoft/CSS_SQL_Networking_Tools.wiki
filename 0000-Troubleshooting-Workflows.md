@@ -46,6 +46,7 @@ Most issues fall into one of a few types. It is important to determine which cat
 * [[0720 Advanced SSL Data Capture]]
 * [[0750 JDBC and SSL/TLS]]
 * [[0770 SQL Server Certificates]]
+* [[0755 JDBC Configuring and Troubleshooting]]
 * [[0800 Driver Install Checking]]
 * [[0810 ODBC Driver Install Checking]]
 * [[0820 OLE DB Driver Install Checking]]
