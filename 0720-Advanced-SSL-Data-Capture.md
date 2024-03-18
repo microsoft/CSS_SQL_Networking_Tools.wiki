@@ -27,10 +27,10 @@ There will be two files, SQLTrace.ps1 and SQLTrace.ini. The INI file is used to 
 
 1. Open SQLTrace.ini in Notepad and go to the BID Trace section.
 1. Make sure that BIDTrace=yes is set.
-1. Make sure you enable the BIDProviderList that conforms to the driver your application is using.
-1.1. The built-in System.Data.SqlClient .NET drivers are auto-enabled.
-1.1. If these aren't the drivers your application is using, then comment this line using the # character and uncomment one of the others, such as the ODBC section or the OLEDB section.
-1.1. If you aren't sure, ask the DBA or application developer, or use the 4th BIDProviderList, which encompasses all drivers currently in use.
+1. Make sure you enable the BIDProviderList that conforms to the driver your application is using.  
+3.1. The built-in System.Data.SqlClient .NET drivers are auto-enabled.  
+3.2. If these aren't the drivers your application is using, then comment this line using the # character and uncomment one of the others, such as the ODBC section or the OLEDB section.  
+3.3. If you aren't sure, ask the DBA or application developer, or use the 4th BIDProviderList, which encompasses all drivers currently in use.
 1. Save the file.
 
 ### Configure the Network Trace
