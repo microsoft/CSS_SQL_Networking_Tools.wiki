@@ -41,7 +41,7 @@ If you are tracing a local connection, make sure the application is using TCP/IP
 
 WireShark also captures VPN traffic quite well.
 
-Save any chages.
+Save any changes.
 
 ### Configure the Authentication Traces
 
