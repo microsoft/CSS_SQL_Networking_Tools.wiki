@@ -80,6 +80,7 @@ If you run DBtest in a batch file these return codes can help control your execu
 Requires the StopOnError command line parameter to be specified. 
 
 ```
+:begin
 DBTEST -connect "Data Source=.;Initial Catalog=master;Integrated Security=SSPI" -stoponerror 
 if %errorlevel% == -2 goto endcap
 if %errorlevel% == -1 goto endcap 
