@@ -299,7 +299,7 @@ Edit the file and add entries as the example shows below:
 ```
 ["ODBC Driver 17 for SQL Server"]
 BIDTrace=yes
-BIDTraceFile=/home/myappuser/bidtrace.log
+BIDTraceFile=/tmp/bidtrace.log
 BIDTraceFileSize=10240000
 ```
 
