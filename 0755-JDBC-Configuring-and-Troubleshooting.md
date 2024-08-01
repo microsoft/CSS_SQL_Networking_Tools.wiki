@@ -74,7 +74,7 @@ Set Path=%Path%;C:\sqljdbc_12.4.1.0_enu\sqljdbc_12.4\enu\auth\x64\mssql-jdbc_aut
 Connection String
 ```
 String connectionUrl
-="jdbc:sqlserver://ServerName:Port;integratedSecurity=true;Domain=mydomain;trustServerCertificate=true;javaAuthentication=NTLM";
+="jdbc:sqlserver://ServerName:Port;integratedSecurity=true;trustServerCertificate=true;";
 ```
 ## Integrated Kerberos connections
 
@@ -124,7 +124,7 @@ useTicketCache=true;
 Connection String
 ```
 String connectionUrl
-="jdbc:sqlserver://ServerName:Port;integratedSecurity=true;Domain=mydomain;trustServerCertificate=true;authenticationScheme=JavaKerberos;";
+="jdbc:sqlserver://ServerName:Port;integratedSecurity=true;trustServerCertificate=true;";
 ```
 
 #### Sample Code
