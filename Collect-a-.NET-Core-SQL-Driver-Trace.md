@@ -71,6 +71,43 @@ dotnet-trace ps
 
 dotnet-trace collect -–process-id 8734 --providers Microsoft.Data.SqlClient.EventSource
 ```
+To override build in application tracing and verbos level
+
+.net trace [flags](https://learn.microsoft.com/en-us/sql/connect/ado-net/enable-eventsource-tracing?view=sql-server-ver16)
+The trace flags are not cumulative and the values have to be added together per trace flag that is wanted to be collected. 
+
+|Key Name |Flag Value | Description |
+|:--|:--|:--|
+|ExecutionTrace | 1 | Turns on Captureing Start/Stop events before and after command execution|
+|Trace|2| Turns on capturing basic application flow trace events. |
+|Scope|4| Turns on capturing enter and exit events |
+|NotificationTrace|8| Turns on capturing SqlNotification trace events |
+|NotificationScope|16| Turns on capturing SqlNotification scope enter and exit events |
+|PoolerTrace|32| Turns on capturing connection pooling flow trace events. |
+|PoolerScope|64| Turns on capturing connection pooling scope trace events. |
+|AdvancedTrace|128| Turns on capturing advanced flow trace events. |
+|AdvancedTraceBin|256| Turns on capturing advanced flow trace events with additional information. |
+|CorrelationTrace|512| Turns on capturing correlation flow trace events. |
+|StateDump|1024| Turns on capturing full state dump of SqlConnection |
+|SNITrace|2048| Turns on capturing flow trace events from Managed Networking implementation (only applicable in .NET Core) |
+|SNIScope|4096| Turns on capturing scope events from Managed Networking implementation (only applicable in .NET Core) |
+
+Verbose [level](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-trace#options-1) determine the level of logging desired.
+|String Value| Numeric Value|
+|:--|:--|
+|logalways|0|
+|critical|1|
+|error|2|
+|warning|3|
+|informational|4|
+|verbos|5|
+
+```
+dotnet-trace ps
+8734  DBCoreTest  /home/Gandalf/dbcoretest/DBCoreTest
+
+dotnet-trace collect -–process-id 8734 --providers Microsoft.Data.SqlClient.EventSource:8191:5
+```
 
 #### Application Window
 Press ENTER to un-pause the application. This step is only for testing a paused Console app. A service would not require this step.
