@@ -11,7 +11,8 @@ BID Traces rely on the Event Tracing for Windows (ETW) infrastructure. This is w
 ## Trace Event Name
 
 * The name of the trace event is **Microsoft.Data.SqlClient.EventSource**.  
-* To include DNS tracing, use **Microsoft.Data.SqlClient.EventSource,System.Net.NameResolution**
+* **To get a verbose trace**, decorate the name with :1FFF:5, e.g. **Microsoft.Data.SqlClient.EventSource:1FFF:5**
+* To include DNS tracing, use **Microsoft.Data.SqlClient.EventSource:1FFF:5,System.Net.NameResolution:FFFF:5**
 * You can use this in PerfView on Windows to trace .NET Core apps on Windows.  
 PerfView Guide: https://docs.microsoft.com/en-us/sql/connect/ado-net/enable-eventsource-tracing?view=sql-server-ver16#use-perfview-to-collect-trace-log
 * This is also the trace name used in the examples below.
@@ -69,28 +70,28 @@ Get the process ID and start the trace. If you have multiple applications, choos
 dotnet-trace ps
 8734  DBCoreTest  /home/Gandalf/dbcoretest/DBCoreTest
 
-dotnet-trace collect -–process-id 8734 --providers Microsoft.Data.SqlClient.EventSource
+dotnet-trace collect -–process-id 8734 --providers Microsoft.Data.SqlClient.EventSource:1FFF:5
 ```
-To override build in application tracing and verbos level
+To override build in application tracing and verbose level
 
 .net trace [flags](https://learn.microsoft.com/en-us/sql/connect/ado-net/enable-eventsource-tracing?view=sql-server-ver16)
 The trace flags are not cumulative and the values have to be added together per trace flag that is wanted to be collected. 
 
-|Key Name |Flag Value | Description |
-|:--|:--|:--|
-|ExecutionTrace | 1 | Turns on Captureing Start/Stop events before and after command execution|
-|Trace|2| Turns on capturing basic application flow trace events. |
-|Scope|4| Turns on capturing enter and exit events |
-|NotificationTrace|8| Turns on capturing SqlNotification trace events |
-|NotificationScope|16| Turns on capturing SqlNotification scope enter and exit events |
-|PoolerTrace|32| Turns on capturing connection pooling flow trace events. |
-|PoolerScope|64| Turns on capturing connection pooling scope trace events. |
-|AdvancedTrace|128| Turns on capturing advanced flow trace events. |
-|AdvancedTraceBin|256| Turns on capturing advanced flow trace events with additional information. |
-|CorrelationTrace|512| Turns on capturing correlation flow trace events. |
-|StateDump|1024| Turns on capturing full state dump of SqlConnection |
-|SNITrace|2048| Turns on capturing flow trace events from Managed Networking implementation (only applicable in .NET Core) |
-|SNIScope|4096| Turns on capturing scope events from Managed Networking implementation (only applicable in .NET Core) |
+|Key Name |Flag Value | Hex | Description |
+|:--|:--|:--|:--|
+| ExecutionTrace | 1 | 0001 | Turns on Captureing Start/Stop events before and after command execution|
+| Trace | 2 | 0002 | Turns on capturing basic application flow trace events. |
+| Scope | 4 | 0004 | Turns on capturing enter and exit events |
+| NotificationTrace | 8 | 0008 | Turns on capturing SqlNotification trace events |
+| NotificationScope | 16 | 0010 | Turns on capturing SqlNotification scope enter and exit events |
+| PoolerTrace | 32 | 0020 | Turns on capturing connection pooling flow trace events. |
+| PoolerScope | 64 | 0040 | Turns on capturing connection pooling scope trace events. |
+| AdvancedTrace | 128 | 0080 | Turns on capturing advanced flow trace events. |
+| AdvancedTraceBin | 256 | 0100 | Turns on capturing advanced flow trace events with additional information. |
+| CorrelationTrace | 512 | 0200 | Turns on capturing correlation flow trace events. |
+| StateDump | 1024 | 0400 | Turns on capturing full state dump of SqlConnection |
+| SNITrace | 2048 | 0800 | Turns on capturing flow trace events from Managed Networking implementation (only applicable in .NET Core) |
+| SNIScope | 4096 | 1000 | Turns on capturing scope events from Managed Networking implementation (only applicable in .NET Core) |
 
 Verbose [level](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-trace#options-1) determine the level of logging desired.
 |String Value| Numeric Value|
@@ -106,7 +107,7 @@ Verbose [level](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet
 dotnet-trace ps
 8734  DBCoreTest  /home/Gandalf/dbcoretest/DBCoreTest
 
-dotnet-trace collect -–process-id 8734 --providers Microsoft.Data.SqlClient.EventSource:8191:5
+dotnet-trace collect -–process-id 8734 --providers Microsoft.Data.SqlClient.EventSource:1FFF:5
 ```
 
 #### Application Window
