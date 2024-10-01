@@ -11,11 +11,13 @@ BID Traces rely on the Event Tracing for Windows (ETW) infrastructure. This is w
 ## Trace Event Name
 
 * The name of the trace event is **Microsoft.Data.SqlClient.EventSource**.  
-* **To get a verbose trace**, decorate the name with :1FFF:5, e.g. **Microsoft.Data.SqlClient.EventSource:1FFF:5**
+* **To get a verbose trace of all events**, decorate the name with :1FFF:5, e.g. **Microsoft.Data.SqlClient.EventSource:1FFF:5**
 * To include DNS tracing, use **Microsoft.Data.SqlClient.EventSource:1FFF:5,System.Net.NameResolution:FFFF:5**
 * You can use this in PerfView on Windows to trace .NET Core apps on Windows.  
 PerfView Guide: https://docs.microsoft.com/en-us/sql/connect/ado-net/enable-eventsource-tracing?view=sql-server-ver16#use-perfview-to-collect-trace-log
 * This is also the trace name used in the examples below.
+
+Note: The maximum possible value for event flags is FFFFFFFFFFFFFFFF
 
 ## Prerequisites for Linux Tracing
 
@@ -142,10 +144,10 @@ Once both sessions are open ...
 #### Trace Window
 Set up the trace port:
 ```
-dotnet-trace collect --diagnostic-port test.sock --providers Microsoft.Data.SqlClient.EventSource
+dotnet-trace collect --diagnostic-port test.sock --providers Microsoft.Data.SqlClient.EventSource:1FFF:5
 
 Provider Name                           Keywords            Level               Enabled By
-Microsoft.Data.SqlClient.EventSource    0xFFFFFFFFFFFFFFFF  Verbose(5)          --providers
+Microsoft.Data.SqlClient.EventSource    0x1FFF              Verbose(5)          --providers
 
 Waiting for connection on /home/Gandalf/test.sock
 Start an application with the following environment variable: DOTNET_DiagnosticPorts=/home/Gandalf/test.sock
