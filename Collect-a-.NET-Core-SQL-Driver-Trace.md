@@ -92,6 +92,7 @@ The trace flags are not cumulative and the values have to be added together per 
 | StateDump | 1024 | 0400 | Turns on capturing full state dump of SqlConnection |
 | SNITrace | 2048 | 0800 | Turns on capturing flow trace events from Managed Networking implementation (only applicable in .NET Core) |
 | SNIScope | 4096 | 1000 | Turns on capturing scope events from Managed Networking implementation (only applicable in .NET Core) |
+| All On | 8191 | 1FFF | Capture all events. |
 
 Verbose [level](https://learn.microsoft.com/en-us/dotnet/core/diagnostics/dotnet-trace#options-1) determine the level of logging desired.
 |String Value| Numeric Value|
