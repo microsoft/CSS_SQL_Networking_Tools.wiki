@@ -122,8 +122,8 @@ Many of the reports will contain a packet visualization of either the first 20 o
 | SYN failure to make TCP 3-way handshake | `>S >S >S`    or just   `>S` |
 | WinsockListenBacklog is full | `>S <AR >S <AR >S <AR` |
 | Keep-Alive failure | `>BAT >KA >KA >KA >KA >KA >KA >KA >KA >KA >KA >AR`       No response from the server |
-| SQL closes the connection first | `>S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A` Server ACK+FIN comes before the client's one. |
-| Login progress | `>S <AS >A >PL <PR >CH <SH <AP >A >KE <AF >A >AF <A`    Diffie-Hellman stopping point; Server ACK+FIN after the Key Exchange. |
+| SQL closes the connection first | `>S <AS >A >PL <PR >CH <SH <CONT >A >KE <AF >A >AF <A` Server ACK+FIN comes before the client's one. |
+| Login progress | `>S <AS >A >PL <PR >CH <SH <CONT >A >KE <AF >A >AF <A`    Diffie-Hellman stopping point; Server ACK+FIN after the Key Exchange. |
 | Unknown reset connection | `>BAT <DATA >BAT <DATA >A >BAT <DATA >A >AR`     Maybe a 3rd-party client that closes using >AR instead of >AF, especially if all the connections end this way without Keep-Alive packets or retransmit packets. |
 | Reset after Zero Window | `>A >A >ZW <ZWP >ZW <ZWP <ZWP <ZWP <ZWP <AR`    Client issues Zero Window because the receive buffer is full and the Server probes the client to see if it is consuming data. If not, the connection is reset. |
 
@@ -137,6 +137,7 @@ Legend:
 * `RET` - retransmitted packet
 * `KA` - idle connection Keep-Alive packet
 * `ZW ZWP` - Zero Window packet and Zero Window Probe packet
+* `CONT` - continuation Frame; seen when a large packet spans more than one Frame
 
 ## Reports In-Depth
 
