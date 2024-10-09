@@ -4,7 +4,7 @@ SQL Network Analyzer (SQLNA) is a command-line tool that will read a network pac
 
 ### Installation
 
-1. Download version [1.5.2194.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.5.2194.0/SQL_NETWORK_ANALYZER.zip)
+1. Download version [1.5.2197.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.5.2197.0/SQL_NETWORK_ANALYZER.zip)
 1. Extract (unzip) to a folder of your choice. It is ready to use.  
 
 ### Software Requirements
