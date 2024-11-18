@@ -1,6 +1,5 @@
 # 0015 Self-Help Articles and Troubleshooters
 
-This is an interactive troubleshooter: 
 [SQL Server Troubleshooting home page](https://learn.microsoft.com/en-us/troubleshoot/sql/welcome-sql-server)  
 [SQL Server Connectivity Troubleshooting home page](https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/resolve-connectivity-errors-overview)
 
