@@ -1,7 +1,8 @@
 # 0015 Self-Help Articles and Troubleshooters
 
 This is an interactive troubleshooter: 
-[Solving Connectivity Errors to SQL Server](https://support.microsoft.com/en-us/help/4009936/solving-connectivity-errors-to-sql-server)
+[SQL Server Troubleshooting home page](https://learn.microsoft.com/en-us/troubleshoot/sql/welcome-sql-server)  
+[SQL Server Connectivity Troubleshooting home page](https://learn.microsoft.com/en-us/troubleshoot/sql/database-engine/connect/resolve-connectivity-errors-overview)
 
 These are Knowledge Base articles:
 
