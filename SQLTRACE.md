@@ -161,6 +161,8 @@ SQLXEventLog      = No     # All *.XEL XEvent logs for all SQL instances on the 
 DeleteOldFiles    = No     # Only keep the last so many minutes and number of trace files - this affects collectors and is a minimum amount.
 MinFiles          = 20     # Only delete files beyond this limit that are more than MinMinutes old
 MinMinutes        = 60     # Only delete files older than this number of minutes (LastWriteTime) has elapsed
+SQLCheck          = Yes      # Run SQLCheck if it's in the SQLTrace.ps1 folder and redirect the output to the log folder
+SQLCheckPath      = .\       # SQLCheck.exe location - defaults to the current folder
 ```
 
 * The FlushTickets setting controls whether Kerberos tickets get flushed. This can add up to a minute or two of start-up time and is not required for plain network errors.
@@ -170,6 +172,7 @@ MinMinutes        = 60     # Only delete files older than this number of minutes
 * The DeleteOldfiles setting deletes old chained files based on the settings below. This is to conserve disk space if the computer is low on free space. You need to terminate the capture in a timely manner to prevent losing data. You may want to adjust the cut-off numbers depending on how fast your traces increase and how much free disk space you have. The evaluation is done every 5 minutes, files may grow between evaluations.
 * The MinFiles setting prevents deleting old files until we reach this threshold, i.e. once we have 21 or more files.
 * The MinMinutes setting prevents deleting files that have been updated less than 60 minutes ago.
+* The SQLCheck setting is whether to attempt to run SQLCheck.exe if it is present in the folder designated by SQLCheckPath. This defaults to the current path but could be set to a specific drive and folder.
 
 ### Disclaimers
 
