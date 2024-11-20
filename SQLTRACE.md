@@ -58,6 +58,7 @@ Taking a trace requires several steps:
 
 ### What is Collected
 SQLTrace is driven by settings in the SQLTrace.ini file. It collects the following items by default. Changing the INI file can enable or disable specific items for capture.
+* If [SQLCheck] is installed, run it and collect the output.
 * NETSTAT at the start and end of the trace.
 * TASKLIST at the start and end of the trace.
 * NETSH / LOGMAN network capture.
