@@ -8,10 +8,9 @@ This is a PowerShell script that drives built-in Windows data collectors (LOGMAN
 Download SQL_TRACE.ZIP and extract SQLTrace.ps1 and SQLTrace.ini to a folder of your choice, e.g. C:\MSDATA.  
 Note: It requires an **Administrative PowerShell command-prompt** in order to run. It will not run in CMD.EXE.
 
+Download version [1.0.0234.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0234.0/SQL_TRACE.zip) and unzip it into a folder, such as C:\MSDATA.
 
-Download version [1.0.0215.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/14041956/SQL_TRACE.zip) and unzip it into a folder, such as C:\MSDATA.
-
-Prior version [1.0.211.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/13591114/SQLTrace.zip).
+Prior version [1.0.0215.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/14041956/SQL_TRACE.zip).
 
 
 ### Running SQLTrace on PowerShell 7
