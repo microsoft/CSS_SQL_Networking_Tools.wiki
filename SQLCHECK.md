@@ -15,11 +15,11 @@ e.g. SQLCheck.SQLPROD01.20221212150526.txt
 This is a C# application that requires the full .NET 4x framework on Windows.  
 Download SQL_CHECK.ZIP and extract SQLCHECK.EXE to a folder of your choice, e.g. C:\TOOLS. It is ready to use.  
 
-Download latest version [1.0.1437.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1437.0/SQL_CHECK.zip)
+Download latest version [1.0.1482.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1482.0/SQL_CHECK.zip)
 
 Download combined [SQLTrace 1.0.0234.0 and SQLCheck 1.0.1437.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0234.0/SQLCHECK_SQLTRACE.zip) 
 
-Download prior version [1.0.1435.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1435.0/SQLCheck.zip)
+Download prior version [1.0.1437.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1437.0/SQL_CHECK.zip)
 
 
 ### Disclaimers
