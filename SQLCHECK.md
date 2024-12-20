@@ -20,6 +20,7 @@ Download latest version [1.0.1485.0](https://github.com/microsoft/CSS_SQL_Networ
 Download combined [SQLTrace 1.0.0234.0 and SQLCheck 1.0.1485.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1485.0/SQL_CHECK_SQLTRACE.zip) 
 
 Download prior version [1.0.1482.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1482.0/SQL_CHECK.zip)
+
 Download prior version [1.0.1437.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1437.0/SQL_CHECK.zip)
 
 
