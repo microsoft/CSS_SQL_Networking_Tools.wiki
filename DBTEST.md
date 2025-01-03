@@ -26,6 +26,8 @@ EXAMPLES:
      DBTEST -connect "server=SQLProd01;database=NorthWind;integrated security=sspi" -command "select * from customers"
      DBTEST -type ODBC -connect "DSN=Accounting;trusted_connection=yes" -command "select * from customers" -cursor dataset -top 20
      DBTEST -type OLEDB -connect "Provider=SQLNCLI11;Data Source=SQLProd01;Initial Catalog=NorthWind;Integrated Security=SSPI" -repeat 100 -stoponerror
+    
+     DBTEST -type OLEDB -connect "Provider=MSOLEDBSQL;Data Source=SQLProd02;Initial Catalog=Test;User ID=sqluser;Password=sqluserPWD;"
 
 Pipe Results to a File:
 
