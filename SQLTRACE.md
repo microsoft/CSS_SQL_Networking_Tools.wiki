@@ -10,7 +10,7 @@ Note: It requires an **Administrative PowerShell command-prompt** in order to ru
 
 Download version [1.0.0234.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.0234.0/SQL_TRACE.zip) and unzip it into a folder, such as C:\MSDATA.
 
-Download combined [SQLTrace 1.0.0234.0 and SQLCheck 1.0.1482.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1482.0/SQLCHECK_SQLTRACE.zip) 
+Download combined [SQLTrace 1.0.0234.0 and SQLCheck 1.0.1487.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/releases/download/1.0.1487.0/SQL_CHECK_SQLTrace.zip) 
 
 Prior version [1.0.0215.0](https://github.com/microsoft/CSS_SQL_Networking_Tools/files/14041956/SQL_TRACE.zip).
 
