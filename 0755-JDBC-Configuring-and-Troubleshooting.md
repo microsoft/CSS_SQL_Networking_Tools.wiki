@@ -169,7 +169,7 @@ Generally we want to set tracing to FINEST for the most detail. There are 2 meth
 
 If you choose to use the logging.properties file, you must find the correct environment logging.properties file, either $JAVA_HOME\conf\ or $JAVA_HOME\jre\lib .
 Modify the logging.properties files to look like the following
-Global Properties
+Global Properties:
 ```
 
 # "handlers" specifies a comma-separated list of log Handler
@@ -190,7 +190,7 @@ handlers= java.util.logging.ConsoleHandler
 # setting to limit messages printed to the console.
 .level= INFO
 ```
-handlers tells java where to export the output.  There are 2 locations FileHandler writes to a file and ConsoleHandler writes to a console window.  There is going to be a lot of data coming from the output so we really want to just write the output to a file. 
+Handlers tells java where to export the output.  There are 2 locations FileHandler writes to a file, and ConsoleHandler writes to a console window.  There is going to be a lot of data coming from the output so we really want to just write the output to a file. 
 Comment line
 ```
 #handlers= java.util.logging.ConsoleHandler
@@ -199,7 +199,7 @@ Uncomment line
 ```
 handlers= java.util.logging.FileHandler
 ``` 
-we also want to set the .level to OFF so we don't see messages on the console window. 
+We also want to set the .level to OFF so we don't see messages on the console window. 
 ```
 .level=OFF
 ```
@@ -262,6 +262,7 @@ com.microsoft.sqlserver.jdbc.level=FINEST
 Save the changes made.
 
 The file should look like the following
+#### Sample logging.properties
 ```
 ############################################################
 #  	Default Logging Configuration File
