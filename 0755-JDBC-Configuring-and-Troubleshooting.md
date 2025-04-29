@@ -167,9 +167,9 @@ public class ConnectURL {
 
 Generally we want to set tracing to FINEST for the most detail. There are 2 methods of driver tracing; programmatically, and enabling it by using the logging.properties file.
 
-If you choose to use the logging.proprties file, you must find the correct environment logging.properties file, either $JAVA_HOME\conf\ or $JAVA_HOME\jre\lib .
-Modify the logging.Properties files to look like the following:
-Global Properies
+If you choose to use the logging.properties file, you must find the correct environment logging.properties file, either $JAVA_HOME\conf\ or $JAVA_HOME\jre\lib .
+Modify the logging.properties files to look like the following
+Global Properties
 ```
 
 # "handlers" specifies a comma-separated list of log Handler
