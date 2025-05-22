@@ -224,6 +224,7 @@ java.util.logging.FileHandler.formatter = java.util.logging.XMLFormatter
 # Limit the messages that are printed on the console to INFO and above.
 java.util.logging.ConsoleHandler.level = INFO
 java.util.logging.ConsoleHandler.formatter = java.util.logging.SimpleFormatter
+java.util.logging.FileHandler.level = FINEST
 
 # Example to customize the SimpleFormatter output format
 # to print one-line log message like this:
@@ -308,6 +309,7 @@ java.util.logging.FileHandler.count = 1
 # implemented by incrementing the unique field %u as per FileHandler API documentation.
 java.util.logging.FileHandler.maxLocks = 100
 java.util.logging.FileHandler.formatter = java.util.logging.SimpleFormatter
+java.util.logging.FileHandler.level = FINEST
 
 # Limit the messages that are printed on the console to INFO and above.
 #java.util.logging.ConsoleHandler.level = INFO
